@@ -12,6 +12,7 @@ Manage Zigbee2MQTT without leaving Home Assistant: devices, batteries, firmware 
 ## Contents
 
 - [Features](#features)
+- [New in 1.6.0](#new-in-160)
 - [New in 1.5.1](#new-in-151)
 - [New in 1.5.0](#new-in-150)
 - [New in 1.4.0](#new-in-140)
@@ -72,6 +73,14 @@ Further points:
 - **Zoom:** `zoom` scales the whole card.
 - **Languages:** German, English, Dutch, French and Spanish (following the Home Assistant language).
 - **Diagnostics download** with anonymized names and IEEE addresses.
+
+## New in 1.6.0
+
+- **Experimental features are always visible and active.** The main switch, `show_experimental` and the per-feature switches are gone; stored values are ignored. This replaces the description under “New in 1.4.0”.
+- **“Experimental” badge** with tick (works) and cross (problem); all experimental features are listed under **Settings** and in [EXPERIMENTELL.md](EXPERIMENTELL.md) (German).
+- The **Bridge** tab is now called **Settings**, with feedback, wishes, categories and “Meine smarte Welt”.
+- **Statistics** is a regular tab (`show_statistics`). Wide cards show several columns (`list_columns: 1` turns this off).
+- **Setting numeric values** now asks for confirmation.
 
 ## New in 1.5.1
 
@@ -363,6 +372,7 @@ All write actions (rename, options, toggling features, remove, firmware, groups,
 
 | Version | Changes |
 |---|---|
+| **1.6.0** | Experimental features always visible, tick and cross for feedback, “Settings” tab, `show_statistics`, confirmation when setting numbers. |
 | **1.5.1** | Fixed: statistics show **Unknown** and an availability hint instead of only "0 online, 0 offline"; **Take photo** opens the camera view on Android; **Functions (Expose)** without a second scrollbar and with a readable label for number fields. |
 | **1.5.0** | Fixed: **network map** follows the reported parents (issue #31). Numbers with **slider and direct entry**, also negative (issue #26). New (experimental): **Statistics** tab, **custom device pictures** (upload or camera). New: icon **`zmm:logo`**. Merged: Serbian in the card (PR #29), Romanian README (PR #30). |
 | **1.4.0** | New (experimental, off by default): set **numeric values** of writable functions in the popup (issue #26) and **device list in several columns** (issue #24), controlled by a main switch, the card key `show_experimental` and a switch per function (see `EXPERIMENTELL.md`). New: language **Italian** (PR #25, Salvatore Scalzi), **Serbian** in the Notification Center (PR #28, Brano). |
@@ -382,19 +392,27 @@ Every `.py`, `.js` and `.yaml` file carries a SHA-256 hash of its content from l
 
 | File | SHA-256 |
 |---|---|
-| `custom_components/zigbee2mqtt_manager/manifest.json` | `e391b66993328473e0d5be2f2e55e1a9acbc9d64790852f4e4099f7fe14577a7` |
-| `custom_components/zigbee2mqtt_manager/strings.json` | `aeccde74558be3f9956f75012d6b641a2dcfc767820ec94238484738431c6771` |
+| `custom_components/zigbee2mqtt_manager/manifest.json` | `b3ad9eb0c917d1710af913b707336ad31d2026904c460ef755178d04fb5d8fd0` |
+| `custom_components/zigbee2mqtt_manager/strings.json` | `8e2b01d215a0f00f2e7d2a5465b4e05287bcb7d25047a709dd378bbbc130d895` |
 | `custom_components/zigbee2mqtt_manager/icons.json` | `7edb380606df1bfbae5954235fcab84bed87d0b0d5a1c40834653dbd1a7c3d7e` |
-| `custom_components/zigbee2mqtt_manager/translations/de.json` | `aeccde74558be3f9956f75012d6b641a2dcfc767820ec94238484738431c6771` |
-| `custom_components/zigbee2mqtt_manager/translations/en.json` | `156ed4810d8669cf7902636b448d67324f0bb62c5fc126e4d8fa31abf7c8447c` |
-| `custom_components/zigbee2mqtt_manager/translations/nl.json` | `9e43b07849b258ef69c4b3f82c2d4998c1c95ef4c85932d1621cfefcf8a21762` |
-| `custom_components/zigbee2mqtt_manager/translations/fr.json` | `71149bccf71eb7dc0f76c7e5c5f8b481fff648788df480919e54378d29d758f0` |
-| `custom_components/zigbee2mqtt_manager/translations/es.json` | `b9de6d40aa8a6d9c905843f26e332055584c14dde4e98b27cb8caa8bf2898166` |
-| `custom_components/zigbee2mqtt_manager/translations/sr.json` | `53a6c405a41276e4215524df283f8c296290c67563c5748c1989f058432f007a` |
-| `custom_components/zigbee2mqtt_manager/translations/ro.json` | `d01f64e5b3e368d0fe8a684cf22279159d851a58ef72d484da487bd045dc6582` |
-| `custom_components/zigbee2mqtt_manager/translations/it.json` | `8983ec8962217c1985769261a9c3e64cb2842b005c9045613e44c918cbe5ec38` |
-| `custom_components/zigbee2mqtt_manager/translations/sr-Latn.json` | `6d156b4dee22f211910aad8e591bfe62952337d5e4b2e470a79617db234a31e7` |
+| `custom_components/zigbee2mqtt_manager/translations/de.json` | `8e2b01d215a0f00f2e7d2a5465b4e05287bcb7d25047a709dd378bbbc130d895` |
+| `custom_components/zigbee2mqtt_manager/translations/en.json` | `6b0ea4a19cb342cfcf85a2e7c2d2f7740b5a279615bf22b03a16822fb4df55f1` |
+| `custom_components/zigbee2mqtt_manager/translations/nl.json` | `b95b3a6de01432d8489034233acb31d2f2f9ece4177e26ad74d3f58853eaec43` |
+| `custom_components/zigbee2mqtt_manager/translations/fr.json` | `647237d11b75e524dce617b90f9e364d45f9bf0ac0c709d8d80e8994b03bd06b` |
+| `custom_components/zigbee2mqtt_manager/translations/es.json` | `721a83e69d1ebf8024bc36246552b7b03faf039b384993cc0b46bc1840b934a0` |
+| `custom_components/zigbee2mqtt_manager/translations/sr.json` | `6dee411c70c2dabc5f7a2d4bd82a8720c1a7fc92cae8a5ef3930b3d5aebaa390` |
+| `custom_components/zigbee2mqtt_manager/translations/ro.json` | `8a5ad3a3041edf8e9e15a64b09d0f618313369edf567dd03f64167f009fa768c` |
+| `custom_components/zigbee2mqtt_manager/translations/it.json` | `a046d5564256689bba98b0b7faffbf013834a3e6c3fed9d94107c403f359f3d1` |
+| `custom_components/zigbee2mqtt_manager/translations/sr-Latn.json` | `66161f887d877b9b0d10853cab4d8a1c47767069789a1d597dbb8d42a430b55d` |
 | `hacs.json` | `8939982e245783f7a41fb7f76e3da661b7250b5cec9385085ab68f19cea5cfda` |
+
+## Privacy and feedback
+
+Nothing is sent without a click. The tick first shows what is sent (project, version, feature, Home Assistant version) and sends it to https://feedback.meinesmartewelt.de/. The window for problems, feedback and wishes loads the page on feedback.meinesmartewelt.de only after a click; project, version, feature and Home Assistant version are part of the address. Individual help: [my tickets](https://meinesmartewelt.de/meine-tickets).
+
+## Meine smarte Welt
+
+Following supports my work: [YouTube](https://www.youtube.com/@meinesmartewelt) · [Facebook](https://www.facebook.com/meinesmartewelt) · [Instagram](https://www.instagram.com/meinesmartewelt) · [TikTok](https://www.tiktok.com/@meinesmartewelt) · [GitHub](https://github.com/meine-smarte-welt) · [Blog](https://meinesmartewelt.de)
 
 ## License
 

@@ -16,6 +16,7 @@ Zigbee2MQTT verwalten, ohne Home Assistant zu verlassen: Geräte, Batterien, Fir
 ## Inhalt
 
 - [Funktionsumfang](#funktionsumfang)
+- [Neu in 1.6.0](#neu-in-160)
 - [Neu in 1.5.1](#neu-in-151)
 - [Neu in 1.5.0](#neu-in-150)
 - [Neu in 1.4.0](#neu-in-140)
@@ -51,7 +52,7 @@ Die Karte hat sieben Kategorien in einer Symbolleiste (unter ca. 480 px Kartenbr
 | **Gruppen** | Anlegen, umbenennen, löschen; Mitglieder hinzufügen und entfernen |
 | **Bindings** | Übersicht aller Geräte-Verknüpfungen; Lösen; Neu verknüpfen im Geräte-Popup |
 | **Netzwerk** | **Netzwerkkarte** aus den Nachbartabellen der Router: oben Coordinator, Router und Endgeräte als Wolken, darunter je Router ein Akkordeon mit seinen Verbindungen; Knopf zur Zigbee2MQTT-Oberfläche |
-| **Bridge** (Zahnrad) | **App- und Zigbee2MQTT-Version** (automatischer Update-Check, farbiger Release-Link und persistente HA-Benachrichtigung), Status, Koordinator, Pairing, Bridge-Optionen, Neustart, Ereignisprotokoll, **Notification Center** |
+| **Einstellungen** (Zahnrad) | **App- und Zigbee2MQTT-Version** (automatischer Update-Check, farbiger Release-Link und persistente HA-Benachrichtigung), Status, Koordinator, Pairing, Bridge-Optionen, Neustart, Ereignisprotokoll, **Notification Center** |
 
 **Geräte-Popup** (Tipp auf eine Zeile) mit Akkordeon-Abschnitten: Informationen · **Funktionen (Expose)** · **Entitäten (für Automationen)** · Umbenennen (mit Liste der betroffenen HA-Entitäten) · Geräteoptionen (Formular aus dem Z2M-Optionsschema) · Firmware · Bindings · Gruppen · Entfernen.
 
@@ -76,6 +77,14 @@ Weitere Punkte:
 - **Zoom:** `zoom` skaliert die ganze Karte.
 - **Sprachen:** Deutsch, Englisch, Niederländisch, Französisch und Spanisch (nach Home-Assistant-Sprache).
 - **Diagnose-Download** mit anonymisierten Namen und IEEE-Adressen.
+
+## Neu in 1.6.0
+
+- **Experimentelles ist immer sichtbar und aktiv.** Der Hauptschalter in den Optionen, `show_experimental` und die Schalter je Funktion entfallen. Alte gespeicherte Werte werden ignoriert. Das ersetzt die Beschreibung unter „Neu in 1.4.0“.
+- **Badge „Experimentell“** mit Haken (funktioniert) und Kreuz (Fehler); alle experimentellen Funktionen stehen als Liste unter **Einstellungen** und in [EXPERIMENTELL.md](EXPERIMENTELL.md).
+- Der Reiter **Bridge** heißt jetzt **Einstellungen**, mit Rückmeldung, Wunsch, Kategorien und „Meine smarte Welt“.
+- **Statistik** ist ein normaler Reiter (`show_statistics`). Die Geräteliste ist auf breiten Karten mehrspaltig (`list_columns: 1` schaltet das ab).
+- **Zahlenwerte setzen** fragt jetzt vor dem Senden nach.
 
 ## Neu in 1.5.1
 
@@ -367,6 +376,7 @@ Alle schreibenden Aktionen (Umbenennen, Optionen, Schalten von Funktionen, Entfe
 
 | Version | Änderungen |
 |---|---|
+| **1.6.0** | Experimentelle Funktionen immer sichtbar, Haken und Kreuz zur Rückmeldung, Reiter „Einstellungen“, `show_statistics`, Bestätigung beim Setzen von Zahlenwerten. |
 | **1.5.1** | Behoben: Statistik zeigt **Unbekannt** und einen Hinweis zur Verfügbarkeit statt nur „0 Online, 0 Offline“; **Foto aufnehmen** öffnet auf Android die Kameraansicht; **Funktionen (Expose)** ohne zweiten Scrollbalken und mit lesbarer Beschriftung bei Zahlenfeldern. |
 | **1.5.0** | Behoben: **Netzwerkkarte** folgt den gemeldeten Eltern-Knoten (Issue #31). Zahlenwerte mit **Regler und Direkteingabe**, auch negativ (Issue #26). Neu (experimentell): **Statistik**-Reiter, **eigene Gerätebilder** (Upload oder Kamera). Neu: Symbol **`zmm:logo`**. Übernommen: Serbisch in der Karte (PR #29), rumänische README (PR #30). |
 | **1.4.0** | Neu (experimentell, standardmäßig aus): **Zahlenwerte** schreibbarer Funktionen im Popup setzen (Issue #26) und **Geräteliste in mehreren Spalten** (Issue #24), schaltbar über Hauptschalter, Kartenschlüssel `show_experimental` und Schalter je Funktion (siehe `EXPERIMENTELL.md`). Neu: Sprache **Italienisch** (PR #25, Salvatore Scalzi), **Serbisch** im Notification Center (PR #28, Brano). |
@@ -386,19 +396,27 @@ Jede `.py`-, `.js`- und `.yaml`-Datei trägt in der ersten Zeile einen SHA-256-H
 
 | Datei | SHA-256 |
 |---|---|
-| `custom_components/zigbee2mqtt_manager/manifest.json` | `e391b66993328473e0d5be2f2e55e1a9acbc9d64790852f4e4099f7fe14577a7` |
-| `custom_components/zigbee2mqtt_manager/strings.json` | `aeccde74558be3f9956f75012d6b641a2dcfc767820ec94238484738431c6771` |
+| `custom_components/zigbee2mqtt_manager/manifest.json` | `b3ad9eb0c917d1710af913b707336ad31d2026904c460ef755178d04fb5d8fd0` |
+| `custom_components/zigbee2mqtt_manager/strings.json` | `8e2b01d215a0f00f2e7d2a5465b4e05287bcb7d25047a709dd378bbbc130d895` |
 | `custom_components/zigbee2mqtt_manager/icons.json` | `7edb380606df1bfbae5954235fcab84bed87d0b0d5a1c40834653dbd1a7c3d7e` |
-| `custom_components/zigbee2mqtt_manager/translations/de.json` | `aeccde74558be3f9956f75012d6b641a2dcfc767820ec94238484738431c6771` |
-| `custom_components/zigbee2mqtt_manager/translations/en.json` | `156ed4810d8669cf7902636b448d67324f0bb62c5fc126e4d8fa31abf7c8447c` |
-| `custom_components/zigbee2mqtt_manager/translations/nl.json` | `9e43b07849b258ef69c4b3f82c2d4998c1c95ef4c85932d1621cfefcf8a21762` |
-| `custom_components/zigbee2mqtt_manager/translations/fr.json` | `71149bccf71eb7dc0f76c7e5c5f8b481fff648788df480919e54378d29d758f0` |
-| `custom_components/zigbee2mqtt_manager/translations/es.json` | `b9de6d40aa8a6d9c905843f26e332055584c14dde4e98b27cb8caa8bf2898166` |
-| `custom_components/zigbee2mqtt_manager/translations/sr.json` | `53a6c405a41276e4215524df283f8c296290c67563c5748c1989f058432f007a` |
-| `custom_components/zigbee2mqtt_manager/translations/ro.json` | `d01f64e5b3e368d0fe8a684cf22279159d851a58ef72d484da487bd045dc6582` |
-| `custom_components/zigbee2mqtt_manager/translations/it.json` | `8983ec8962217c1985769261a9c3e64cb2842b005c9045613e44c918cbe5ec38` |
-| `custom_components/zigbee2mqtt_manager/translations/sr-Latn.json` | `6d156b4dee22f211910aad8e591bfe62952337d5e4b2e470a79617db234a31e7` |
+| `custom_components/zigbee2mqtt_manager/translations/de.json` | `8e2b01d215a0f00f2e7d2a5465b4e05287bcb7d25047a709dd378bbbc130d895` |
+| `custom_components/zigbee2mqtt_manager/translations/en.json` | `6b0ea4a19cb342cfcf85a2e7c2d2f7740b5a279615bf22b03a16822fb4df55f1` |
+| `custom_components/zigbee2mqtt_manager/translations/nl.json` | `b95b3a6de01432d8489034233acb31d2f2f9ece4177e26ad74d3f58853eaec43` |
+| `custom_components/zigbee2mqtt_manager/translations/fr.json` | `647237d11b75e524dce617b90f9e364d45f9bf0ac0c709d8d80e8994b03bd06b` |
+| `custom_components/zigbee2mqtt_manager/translations/es.json` | `721a83e69d1ebf8024bc36246552b7b03faf039b384993cc0b46bc1840b934a0` |
+| `custom_components/zigbee2mqtt_manager/translations/sr.json` | `6dee411c70c2dabc5f7a2d4bd82a8720c1a7fc92cae8a5ef3930b3d5aebaa390` |
+| `custom_components/zigbee2mqtt_manager/translations/ro.json` | `8a5ad3a3041edf8e9e15a64b09d0f618313369edf567dd03f64167f009fa768c` |
+| `custom_components/zigbee2mqtt_manager/translations/it.json` | `a046d5564256689bba98b0b7faffbf013834a3e6c3fed9d94107c403f359f3d1` |
+| `custom_components/zigbee2mqtt_manager/translations/sr-Latn.json` | `66161f887d877b9b0d10853cab4d8a1c47767069789a1d597dbb8d42a430b55d` |
 | `hacs.json` | `8939982e245783f7a41fb7f76e3da661b7250b5cec9385085ab68f19cea5cfda` |
+
+## Datenschutz und Rückmeldung
+
+Ohne Klick wird nichts gesendet. Der Haken zeigt vorher, was übertragen wird (Projekt, Version, Funktion, Home-Assistant-Version), und sendet es an https://feedback.meinesmartewelt.de/. Das Popup für Fehler, Rückmeldung und Wunsch lädt erst nach einem Klick die Seite auf feedback.meinesmartewelt.de; Projekt, Version, Funktion und Home-Assistant-Version stehen dabei in der Adresse. Individuelle Hilfe: [meine Tickets](https://meinesmartewelt.de/meine-tickets).
+
+## Meine smarte Welt
+
+Folgen unterstützt meine Arbeit: [YouTube](https://www.youtube.com/@meinesmartewelt) · [Facebook](https://www.facebook.com/meinesmartewelt) · [Instagram](https://www.instagram.com/meinesmartewelt) · [TikTok](https://www.tiktok.com/@meinesmartewelt) · [GitHub](https://github.com/meine-smarte-welt) · [Blog](https://meinesmartewelt.de)
 
 ## Lizenz
 

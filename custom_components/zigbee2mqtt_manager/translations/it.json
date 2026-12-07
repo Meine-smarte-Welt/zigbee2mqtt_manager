@@ -49,7 +49,7 @@
     "step": {
       "init": {
         "title": "Zigbee2MQTT Manager – impostazioni",
-        "description": "Versione installata: **{version}**\n\nTopic di base di questa istanza: **{base_topic}**\n\n{update_info}",
+        "description": "Versione installata: **{version}**\n\nTopic di base di questa istanza: **{base_topic}**\n\n{update_info}\n\nRiscontri e desideri: {feedback_url}",
         "data": {
           "low_battery_threshold": "Soglia per “batteria scarica” (%)",
           "critical_battery_threshold": "Soglia per “batteria critica” (%)",
@@ -62,8 +62,7 @@
           "problem_include_stale": "“Nessun segnale” conta come problema",
           "sidebar_panel": "Voce nella barra laterale",
           "sidebar_title": "Nome nella barra laterale",
-          "network_url": "Indirizzo della mappa di rete (facoltativo)",
-          "experimental_enabled": "Mostra le funzioni sperimentali"
+          "network_url": "Indirizzo della mappa di rete (facoltativo)"
         },
         "data_description": {
           "critical_battery_threshold": "Deve essere minore o uguale alla soglia di “batteria scarica”.",
@@ -76,8 +75,7 @@
           "problem_include_stale": "Il sensore “Problema” si attiva anche quando un dispositivo tace più a lungo del tempo impostato. Attenzione ai dispositivi che trasmettono di rado.",
           "sidebar_panel": "Mostra la scheda come pagina a sé nella barra laterale (solo amministratori), così non serve costruire una plancia.",
           "sidebar_title": "Etichetta della voce nella barra laterale (predefinita: “Zigbee2MQTT Manager”). Utile se lì c'è anche l'app Z2M con la stessa icona. Ha effetto subito.",
-          "network_url": "Dove porta il pulsante “Rete”, ad es. la mappa di rete della tua interfaccia di Zigbee2MQTT (http://… o un percorso come /hassio/ingress/…). Lascia vuoto per usare l'indirizzo dalla configurazione di Z2M o dall'app Zigbee2MQTT nella barra laterale.",
-          "experimental_enabled": "Sblocca funzioni non verificate (modifica dei valori numerici, elenco dispositivi su più colonne). Disattivato per impostazione predefinita. Ogni funzione si attiva poi separatamente nella scheda, in Impostazioni → Sperimentale, e nella scheda deve essere attivo «Mostra le funzioni sperimentali»."
+          "network_url": "Dove porta il pulsante “Rete”, ad es. la mappa di rete della tua interfaccia di Zigbee2MQTT (http://… o un percorso come /hassio/ingress/…). Lascia vuoto per usare l'indirizzo dalla configurazione di Z2M o dall'app Zigbee2MQTT nella barra laterale."
         }
       }
     },

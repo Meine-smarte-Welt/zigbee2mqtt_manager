@@ -1,10 +1,10 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 2981aeab213ad39b7cbd629947fcf48225a2fc3136b8eef71dd44579b8e11e76
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 11789973a48c2d371f6442e5cf9e5c39a556ca37b838d183e9921d0a59e7ba87
 """Konstanten für Zigbee2MQTT Manager."""
 
 from datetime import timedelta
 
 DOMAIN = "zigbee2mqtt_manager"
-VERSION = "1.5.1"
+VERSION = "1.6.0"
 
 CONF_BASE_TOPIC = "base_topic"
 CONF_LOW_BATTERY = "low_battery_threshold"
@@ -28,7 +28,6 @@ CONF_BROKER_USERNAME = "broker_username"
 CONF_BROKER_PASSWORD = "broker_password"
 CONF_BROKER_TLS = "broker_tls"
 DEFAULT_BROKER_PORT = 1883
-DEFAULT_EXPERIMENTAL = False
 
 DEFAULT_BASE_TOPIC = "zigbee2mqtt"
 DEFAULT_LOW_BATTERY = 20
@@ -127,16 +126,20 @@ def clean_title(value: object, default: str, limit: int) -> str:
     text = "".join(c for c in str(value or "") if c.isprintable() and c not in "<>").strip()
     return text[:limit] if text else default
 
-# Experimentelle Funktionen (Stand 1.4.0): ungeprüft, standardmäßig ausgeblendet, jede mit eigenem Schalter
-# (Standard aus). Die Registry steht schlüsselgleich in der Karte (EXPERIMENTAL). Siehe EXPERIMENTELL.md.
+# Experimentelle Funktionen (noch nicht bestätigt): immer aktiv, in der Karte mit Badge. Die Registry steht
+# schlüsselgleich in der Karte (EXPERIMENTAL). Siehe EXPERIMENTELL.md.
 FEATURE_NUMERIC_EDIT = "expose_numeric_edit"
 FEATURE_LIST_COLUMNS = "list_columns"
 FEATURE_DEVICE_IMAGES = "device_images"
 FEATURE_STATISTICS = "statistics_tab"
 EXPERIMENTAL_FEATURES: tuple[dict[str, str], ...] = (
     {"key": FEATURE_NUMERIC_EDIT, "since": "1.4.0", "icon": "mdi:numeric"},
-    {"key": FEATURE_LIST_COLUMNS, "since": "1.4.0", "icon": "mdi:view-column-outline"},
     {"key": FEATURE_DEVICE_IMAGES, "since": "1.5.0", "icon": "mdi:image-plus-outline"},
+    {"key": FEATURE_LIST_COLUMNS, "since": "1.4.0", "icon": "mdi:view-column-outline"},
     {"key": FEATURE_STATISTICS, "since": "1.5.0", "icon": "mdi:chart-box-outline"},
+    {"key": "network_parents", "since": "1.5.0", "icon": "mdi:graph-outline"},
+    {"key": "category_toggles", "since": "1.6.0", "icon": "mdi:eye-outline"},
+    {"key": "notification_center", "since": "1.1.1", "icon": "mdi:bell-ring-outline"},
+    {"key": "external_broker", "since": "1.3.0", "icon": "mdi:server-network"},
 )
 EXPERIMENTAL_KEYS: tuple[str, ...] = tuple(f["key"] for f in EXPERIMENTAL_FEATURES)

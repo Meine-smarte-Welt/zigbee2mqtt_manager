@@ -11,6 +11,13 @@ Gestisci Zigbee2MQTT senza lasciare Home Assistant: dispositivi, batterie, aggio
 
 [![Apri il repository in Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Meine-smarte-Welt&repository=zigbee2mqtt_manager&category=integration)
 
+## Novità della 1.6.0
+
+- **Le funzioni sperimentali sono sempre visibili e attive**; gli interruttori precedenti non esistono più.
+- **Etichetta «Sperimentale»** con spunta e croce per il riscontro; elenco in **Impostazioni** e in [EXPERIMENTELL.md](EXPERIMENTELL.md).
+- La scheda **Bridge** si chiama ora **Impostazioni**; **Statistiche** è una scheda normale (`show_statistics`).
+- **Impostare valori numerici** richiede ora una conferma.
+
 ## Novità della 1.5.1
 
 - **Statistiche, online/offline:** se Zigbee2MQTT non segnala la disponibilità, ora compare una tessera **Sconosciuto** e un'indicazione per attivare `availability: true` in Zigbee2MQTT.
@@ -49,9 +56,18 @@ Gestisci Zigbee2MQTT senza lasciare Home Assistant: dispositivi, batterie, aggio
 
 | Versione | Modifiche |
 |---|---|
+| **1.6.0** | Funzioni sperimentali sempre visibili, spunta e croce, scheda «Impostazioni», conferma per i valori numerici. |
 | **1.5.1** | Corretto: statistiche con **Sconosciuto** e indicazione sulla disponibilità; **Scattare una foto** apre la fotocamera su Android; **Funzioni (Expose)** senza seconda barra di scorrimento. |
 | **1.5.0** | Corretto: mappa di rete con i genitori segnalati (#31). Valori numerici con cursore e immissione diretta, anche negativi (#26). Nuovo (sperimentale): **Statistiche**, **immagini dei dispositivi** (caricamento o fotocamera). Nuovo: icona `zmm:logo`. Ripresi: serbo nella scheda (#29), README rumeno (#30). |
 | **1.4.0** | Nuovo (sperimentale, spento di default): valori numerici nella finestra (#26), elenco su più colonne (#24); lingua italiana (PR #25). |
+
+## Privacy e riscontri
+
+Senza un clic non viene inviato nulla. La spunta mostra prima i dati (progetto, versione, funzione, versione di Home Assistant) e li invia a https://feedback.meinesmartewelt.de/. La finestra per problemi e desideri carica la pagina solo dopo un clic. Aiuto: [i miei ticket](https://meinesmartewelt.de/meine-tickets).
+
+## Meine smarte Welt
+
+Seguirmi sostiene il mio lavoro: [YouTube](https://www.youtube.com/@meinesmartewelt) · [Facebook](https://www.facebook.com/meinesmartewelt) · [Instagram](https://www.instagram.com/meinesmartewelt) · [TikTok](https://www.tiktok.com/@meinesmartewelt) · [GitHub](https://github.com/meine-smarte-welt) · [Blog](https://meinesmartewelt.de)
 
 ## Licenza
 

@@ -20,6 +20,7 @@ Administrează Zigbee2MQTT fără să părăsești Home Assistant: dispozitive, 
 ## Cuprins
 
 - [Funcții](#funcții)
+- [Noutăți în 1.6.0](#noutăți-în-160)
 - [Noutăți în 1.5.1](#noutăți-în-151)
 - [Noutăți în 1.5.0](#noutăți-în-150)
 - [Noutăți în 1.4.0](#noutăți-în-140)
@@ -55,6 +56,13 @@ Alte funcții:
 - **Zoom:** `zoom` scalează întregul card.
 - **Limbi:** germană, engleză, olandeză, franceză, spaniolă, italiană, sârbă și **română** (conform limbii Home Assistant).
 - **Descărcare diagnostic** cu nume și adrese IEEE anonimizate.
+
+## Noutăți în 1.6.0
+
+- **Funcțiile experimentale sunt mereu vizibile și active**; comutatoarele vechi au dispărut.
+- **Eticheta „Experimental”** cu bifă și cruce pentru păreri; lista este în **Setări** și în [EXPERIMENTELL.md](EXPERIMENTELL.md).
+- Fila **Bridge** se numește acum **Setări**; **Statistici** este o filă obișnuită (`show_statistics`).
+- **Setarea valorilor numerice** cere acum confirmare.
 
 ## Noutăți în 1.5.1
 
@@ -139,12 +147,21 @@ Lista completă a opțiunilor, serviciile, evenimentele pentru automatizări, se
 
 | Versiune | Modificări |
 |---|---|
+| **1.6.0** | Funcții experimentale mereu vizibile, bifă și cruce, fila „Setări”, confirmare pentru valori numerice. |
 | **1.5.1** | Corectat: statistici cu **Necunoscut** și indiciu despre disponibilitate; **Fotografiere** deschide camera pe Android; **Funcții (Expose)** fără a doua bară de derulare. |
 | **1.5.0** | Corectat: harta rețelei urmează părinții raportați (#31). Valori numerice cu cursor și introducere directă, inclusiv negative (#26). Nou (experimental): **Statistici**, **imagini ale dispozitivelor** (încărcare sau cameră). Nou: pictograma `zmm:logo`. Preluate: sârbă în card (#29), README în română (#30). |
 | **1.4.0** | Nou (experimental, oprit implicit): **valori numerice** ale funcțiilor scriibile în fereastra dispozitivului (#26) și **listă de dispozitive pe mai multe coloane** (#24), controlate de un comutator principal, cheia `show_experimental` și un comutator pe funcție. Nou: limba **italiană** (PR #25), **sârbă** în Notification Center (PR #28). |
 | **1.3.1** | Corectat: **lista de dispozitive sărea înapoi sus în timpul derulării**. |
 | **1.3.0** | Nou: **harta rețelei** cu zoom și tragere cu mouse-ul, **descrierea** dispozitivului din Zigbee2MQTT în listă și în fereastră, **dispozitive pierdute**, **ignorarea stării offline**, **broker MQTT extern** (experimental), **verificarea actualizărilor Zigbee2MQTT**, **pictograma integrării lângă titlu**, **editor de card în mai multe limbi** (issue #22) și limba **română** (PR #21, mulțumiri @robex2005). |
 | 1.2.2 și mai vechi | Vezi [istoricul versiunilor din versiunea engleză](README.en.md#version-history). |
+
+## Confidențialitate și păreri
+
+Fără clic nu se trimite nimic. Bifa arată întâi datele (proiect, versiune, funcție, versiunea Home Assistant) și le trimite la https://feedback.meinesmartewelt.de/. Fereastra pentru probleme și dorințe încarcă pagina doar după un clic. Ajutor: [tichetele mele](https://meinesmartewelt.de/meine-tickets).
+
+## Meine smarte Welt
+
+Urmărirea îmi susține munca: [YouTube](https://www.youtube.com/@meinesmartewelt) · [Facebook](https://www.facebook.com/meinesmartewelt) · [Instagram](https://www.instagram.com/meinesmartewelt) · [TikTok](https://www.tiktok.com/@meinesmartewelt) · [GitHub](https://github.com/meine-smarte-welt) · [Blog](https://meinesmartewelt.de)
 
 ## Licență
 

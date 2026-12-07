@@ -12,6 +12,7 @@ Gérer Zigbee2MQTT sans quitter Home Assistant : appareils, batteries, mises à 
 ## Sommaire
 
 - [Fonctionnalités](#fonctionnalités)
+- [Nouveau dans la 1.6.0](#nouveau-dans-la-160)
 - [Nouveau dans la 1.5.1](#nouveau-dans-la-151)
 - [Nouveau dans la 1.5.0](#nouveau-dans-la-150)
 - [Nouveau dans la 1.4.0](#nouveau-dans-la-140)
@@ -72,6 +73,14 @@ Autres points :
 - **Zoom :** `zoom` met toute la carte à l'échelle.
 - **Langues :** allemand, anglais, néerlandais, français et espagnol (selon la langue de Home Assistant).
 - **Téléchargement de diagnostic** avec noms et adresses IEEE anonymisés.
+
+## Nouveau dans la 1.6.0
+
+- **Les fonctions expérimentales sont toujours visibles et actives.** L'interrupteur principal, `show_experimental` et les interrupteurs par fonction disparaissent ; les valeurs enregistrées sont ignorées. Ceci remplace la description de la 1.4.0.
+- **Badge « Expérimental »** avec coche (fonctionne) et croix (problème) ; la liste complète figure dans **Paramètres** et dans [EXPERIMENTELL.md](EXPERIMENTELL.md) (en allemand).
+- L'onglet **Bridge** s'appelle désormais **Paramètres**, avec retours, souhaits, catégories et « Meine smarte Welt ».
+- **Statistiques** est un onglet normal (`show_statistics`). Les cartes larges affichent plusieurs colonnes (`list_columns: 1` pour désactiver).
+- **La saisie de valeurs numériques** demande maintenant une confirmation.
 
 ## Nouveau dans la 1.5.1
 
@@ -363,6 +372,7 @@ Toutes les actions en écriture (renommer, options, commuter des fonctions, supp
 
 | Version | Modifications |
 |---|---|
+| **1.6.0** | Fonctions expérimentales toujours visibles, coche et croix pour les retours, onglet « Paramètres », `show_statistics`, confirmation des valeurs numériques. |
 | **1.5.1** | Corrigé : les statistiques affichent **Inconnu** et une indication sur la disponibilité au lieu de seulement « 0 en ligne, 0 hors ligne » ; **Prendre une photo** ouvre la vue caméra sur Android ; **Fonctions (Expose)** sans deuxième barre de défilement et avec une étiquette lisible pour les champs numériques. |
 | **1.5.0** | Corrigé : la **carte du réseau** suit les parents signalés (issue #31). Nombres avec **curseur et saisie directe**, aussi négatifs (issue #26). Nouveau (expérimental) : onglet **Statistiques**, **images d'appareils personnalisées** (envoi ou caméra). Nouveau : icône **`zmm:logo`**. Repris : serbe dans la carte (PR #29), README roumain (PR #30). |
 | **1.4.0** | Nouveau (expérimental, désactivé par défaut) : définir les **valeurs numériques** des fonctions modifiables dans la fenêtre (issue #26) et **liste des appareils sur plusieurs colonnes** (issue #24) ; interrupteur principal, clé `show_experimental` et interrupteur par fonction (voir `EXPERIMENTELL.md`). Nouveau : langue **italien** (PR #25, Salvatore Scalzi), **serbe** dans le Notification Center (PR #28, Brano). |
@@ -382,19 +392,27 @@ Chaque fichier `.py`, `.js` et `.yaml` porte en première ligne un hash SHA-256 
 
 | Fichier | SHA-256 |
 |---|---|
-| `custom_components/zigbee2mqtt_manager/manifest.json` | `e391b66993328473e0d5be2f2e55e1a9acbc9d64790852f4e4099f7fe14577a7` |
-| `custom_components/zigbee2mqtt_manager/strings.json` | `aeccde74558be3f9956f75012d6b641a2dcfc767820ec94238484738431c6771` |
+| `custom_components/zigbee2mqtt_manager/manifest.json` | `b3ad9eb0c917d1710af913b707336ad31d2026904c460ef755178d04fb5d8fd0` |
+| `custom_components/zigbee2mqtt_manager/strings.json` | `8e2b01d215a0f00f2e7d2a5465b4e05287bcb7d25047a709dd378bbbc130d895` |
 | `custom_components/zigbee2mqtt_manager/icons.json` | `7edb380606df1bfbae5954235fcab84bed87d0b0d5a1c40834653dbd1a7c3d7e` |
-| `custom_components/zigbee2mqtt_manager/translations/de.json` | `aeccde74558be3f9956f75012d6b641a2dcfc767820ec94238484738431c6771` |
-| `custom_components/zigbee2mqtt_manager/translations/en.json` | `156ed4810d8669cf7902636b448d67324f0bb62c5fc126e4d8fa31abf7c8447c` |
-| `custom_components/zigbee2mqtt_manager/translations/nl.json` | `9e43b07849b258ef69c4b3f82c2d4998c1c95ef4c85932d1621cfefcf8a21762` |
-| `custom_components/zigbee2mqtt_manager/translations/fr.json` | `71149bccf71eb7dc0f76c7e5c5f8b481fff648788df480919e54378d29d758f0` |
-| `custom_components/zigbee2mqtt_manager/translations/es.json` | `b9de6d40aa8a6d9c905843f26e332055584c14dde4e98b27cb8caa8bf2898166` |
-| `custom_components/zigbee2mqtt_manager/translations/sr.json` | `53a6c405a41276e4215524df283f8c296290c67563c5748c1989f058432f007a` |
-| `custom_components/zigbee2mqtt_manager/translations/ro.json` | `d01f64e5b3e368d0fe8a684cf22279159d851a58ef72d484da487bd045dc6582` |
-| `custom_components/zigbee2mqtt_manager/translations/it.json` | `8983ec8962217c1985769261a9c3e64cb2842b005c9045613e44c918cbe5ec38` |
-| `custom_components/zigbee2mqtt_manager/translations/sr-Latn.json` | `6d156b4dee22f211910aad8e591bfe62952337d5e4b2e470a79617db234a31e7` |
+| `custom_components/zigbee2mqtt_manager/translations/de.json` | `8e2b01d215a0f00f2e7d2a5465b4e05287bcb7d25047a709dd378bbbc130d895` |
+| `custom_components/zigbee2mqtt_manager/translations/en.json` | `6b0ea4a19cb342cfcf85a2e7c2d2f7740b5a279615bf22b03a16822fb4df55f1` |
+| `custom_components/zigbee2mqtt_manager/translations/nl.json` | `b95b3a6de01432d8489034233acb31d2f2f9ece4177e26ad74d3f58853eaec43` |
+| `custom_components/zigbee2mqtt_manager/translations/fr.json` | `647237d11b75e524dce617b90f9e364d45f9bf0ac0c709d8d80e8994b03bd06b` |
+| `custom_components/zigbee2mqtt_manager/translations/es.json` | `721a83e69d1ebf8024bc36246552b7b03faf039b384993cc0b46bc1840b934a0` |
+| `custom_components/zigbee2mqtt_manager/translations/sr.json` | `6dee411c70c2dabc5f7a2d4bd82a8720c1a7fc92cae8a5ef3930b3d5aebaa390` |
+| `custom_components/zigbee2mqtt_manager/translations/ro.json` | `8a5ad3a3041edf8e9e15a64b09d0f618313369edf567dd03f64167f009fa768c` |
+| `custom_components/zigbee2mqtt_manager/translations/it.json` | `a046d5564256689bba98b0b7faffbf013834a3e6c3fed9d94107c403f359f3d1` |
+| `custom_components/zigbee2mqtt_manager/translations/sr-Latn.json` | `66161f887d877b9b0d10853cab4d8a1c47767069789a1d597dbb8d42a430b55d` |
 | `hacs.json` | `8939982e245783f7a41fb7f76e3da661b7250b5cec9385085ab68f19cea5cfda` |
+
+## Confidentialité et retours
+
+Rien n'est envoyé sans clic. La coche montre d'abord ce qui est transmis (projet, version, fonction, version de Home Assistant) puis l'envoie à https://feedback.meinesmartewelt.de/. La fenêtre des problèmes, retours et souhaits ne charge la page de feedback.meinesmartewelt.de qu'après un clic ; ces informations figurent dans l'adresse. Aide individuelle : [mes tickets](https://meinesmartewelt.de/meine-tickets).
+
+## Meine smarte Welt
+
+Vous abonner soutient mon travail: [YouTube](https://www.youtube.com/@meinesmartewelt) · [Facebook](https://www.facebook.com/meinesmartewelt) · [Instagram](https://www.instagram.com/meinesmartewelt) · [TikTok](https://www.tiktok.com/@meinesmartewelt) · [GitHub](https://github.com/meine-smarte-welt) · [Blog](https://meinesmartewelt.de)
 
 ## Licence
 

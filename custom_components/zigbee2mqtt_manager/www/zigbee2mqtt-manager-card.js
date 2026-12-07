@@ -1,4 +1,4 @@
-// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): dc00b61b06a4122d8170c53d93f03527870e0f34768fde7f99dcdd099b970826
+// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 10839aba766c24c881b46a2ce779393a8d863ea37c3adbc8494e64a10d12e5b1
 /**
  * zigbee2mqtt-manager-card
  * -------------------------
@@ -50,7 +50,7 @@
  * Kartentyp: custom:zigbee2mqtt-manager-card
  */
 
-const CARD_VERSION = "1.5.1";
+const CARD_VERSION = "1.6.0";
 
 // Logo als Symbol "zmm:logo": eigener Symbolsatz für Home Assistant (nutzbar in jedem ha-icon,
 // Symbolauswahl, Dashboards, Skripten). Der Satz "mdi:" selbst ist fest in Home Assistant eingebaut
@@ -136,7 +136,7 @@ const RENDER_MIN_MS = 2000;
 const NET_ZOOM_MIN = 0.15, NET_ZOOM_MAX = 3, NET_ZOOM_KEY = "zigbee2mqtt_manager_net_zoom";
 const RELEASES_URL = "https://github.com/Meine-smarte-Welt/zigbee2mqtt_manager/releases";
 
-const TAB_ORDER = ["devices", "battery", "updates", "groups", "bindings", "network", "bridge"];
+const TAB_ORDER = ["devices", "battery", "updates", "groups", "bindings", "network", "statistics", "bridge"];
 
 const TAB_META = {
   devices: { icon: "mdi:zigbee", label: "tab_devices" },
@@ -146,7 +146,6 @@ const TAB_META = {
   bindings: { icon: "mdi:link-variant", label: "tab_bindings" },
   network: { icon: "mdi:graph-outline", label: "network" },
   bridge: { icon: "mdi:cog", label: "tab_bridge" },
-  // Experimentell (seit 1.5.0): nicht in TAB_ORDER, erscheint nur bei eingeschalteter Funktion "statistics_tab"
   statistics: { icon: "mdi:chart-box-outline", label: "tab_statistics" },
 };
 
@@ -299,6 +298,7 @@ const CONFIG_DEFAULTS = {
   show_bindings: true,
   show_bridge: true,
   show_network: true,
+  show_statistics: true,
   default_tab: "devices",
   // Darstellung
   max_rows: 0, // 0 = alle Zeilen
@@ -326,8 +326,7 @@ const CONFIG_DEFAULTS = {
   // Bearbeiten
   read_only: false,
   show_pairing: true,
-  // Experimentell (seit 1.4.0): ungeprüfte Funktionen sichtbar machen; Spalten der Geräteliste (auto, 1 bis 4)
-  show_experimental: false,
+  // Spalten der Geräteliste (auto, 1 bis 4; experimentell seit 1.4.0)
   list_columns: "auto",
   // Knopf "Netzwerk" (Zigbee2MQTT-Netzwerkkarte); network_url überschreibt die Adresse der Integration
   show_network_link: true,
@@ -346,6 +345,7 @@ const CONFIG_DEFAULTS = {
   color_icon_groups: "",
   color_icon_bindings: "",
   color_icon_network: "",
+  color_icon_statistics: "",
   color_icon_bridge: "",
 };
 
@@ -353,15 +353,19 @@ function withDefaults(config) {
   return { ...CONFIG_DEFAULTS, ...(config || {}) };
 }
 
-// Experimentelle Funktionen (ungeprüft, standardmäßig ausgeblendet). Schlüsselgleich mit EXPERIMENTAL_FEATURES in const.py.
-// Sichtbar und wirksam nur, wenn der Kartenschlüssel show_experimental, der Hauptschalter der Integration
-// und der Schalter der Funktion eingeschaltet sind (siehe _expActive). Beschreibung: EXPERIMENTELL.md.
+// Experimentelle Funktionen (noch nicht bestätigt): immer sichtbar und aktiv, mit Badge. Schlüsselgleich mit
+// EXPERIMENTAL_FEATURES in const.py. Beschreibung: EXPERIMENTELL.md.
 const EXPERIMENTAL = [
-  { key: "expose_numeric_edit", since: "1.4.0", icon: "mdi:numeric" },
-  { key: "list_columns", since: "1.4.0", icon: "mdi:view-column-outline" },
-  { key: "device_images", since: "1.5.0", icon: "mdi:image-plus-outline" },
-  { key: "statistics_tab", since: "1.5.0", icon: "mdi:chart-box-outline" },
+  { key: "expose_numeric_edit", since: "1.4.0", icon: "mdi:numeric", gruppe: "devices" },
+  { key: "device_images", since: "1.5.0", icon: "mdi:image-plus-outline", gruppe: "devices" },
+  { key: "list_columns", since: "1.4.0", icon: "mdi:view-column-outline", gruppe: "views" },
+  { key: "statistics_tab", since: "1.5.0", icon: "mdi:chart-box-outline", gruppe: "views" },
+  { key: "network_parents", since: "1.5.0", icon: "mdi:graph-outline", gruppe: "views" },
+  { key: "category_toggles", since: "1.6.0", icon: "mdi:eye-outline", gruppe: "views" },
+  { key: "notification_center", since: "1.1.1", icon: "mdi:bell-ring-outline", gruppe: "background" },
+  { key: "external_broker", since: "1.3.0", icon: "mdi:server-network", gruppe: "background" },
 ];
+const HIDDEN_TABS_KEY = "zigbee2mqtt_manager_hidden_tabs";
 const LIST_COLUMNS_VALUES = ["auto", "1", "2", "3", "4"];
 
 function escapeHtml(value) {
@@ -372,6 +376,220 @@ function escapeHtml(value) {
 }
 
 const esc = escapeHtml;
+
+/* Rückmeldeknöpfe für die Karten von „Meine smarte Welt“ (Vorlage 14, Stand 4.6.0), ohne export in die Karte
+   eingefügt. Gegenüber der Vorlage ergänzt: nur die Texte und die Auswahl der weiteren Projektsprachen. */
+const MSW_ZIEL = 'https://feedback.meinesmartewelt.de/';
+const MSW_TICKETS = 'https://meinesmartewelt.de/meine-tickets';
+// Symbole aus Home Assistant (Material Design Icons). Für TikTok gibt es dort keines, deshalb die Note.
+const MSW_KANAELE = [
+  ['YouTube', 'mdi:youtube', 'https://www.youtube.com/@meinesmartewelt'],
+  ['Facebook', 'mdi:facebook', 'https://www.facebook.com/meinesmartewelt'],
+  ['Instagram', 'mdi:instagram', 'https://www.instagram.com/meinesmartewelt'],
+  ['TikTok', 'mdi:music-note', 'https://www.tiktok.com/@meinesmartewelt'],
+  ['GitHub', 'mdi:github', 'https://github.com/meine-smarte-welt'],
+  ['Blog', 'mdi:web', 'https://meinesmartewelt.de']];
+const MSW_TEXTE = {
+  de: {neu: 'Neu', experimentell: 'Experimentell', ok: 'Funktioniert bei mir', fehler: 'Fehler melden',
+    okTitel: 'Funktion als getestet melden?', fehlerTitel: 'Fehler melden', wunschTitel: 'Dein Wunsch', meldungTitel: 'Deine Rückmeldung',
+    gesendet: 'Das wird an meinesmartewelt.de gesendet:',
+    senden: 'Senden', abbrechen: 'Abbrechen', schliessen: 'Schließen', danke: 'Danke, angekommen.',
+    weg: 'Senden nicht möglich.', formular: 'Im Browser öffnen', rueck: 'Rückmeldung geben', wunsch: 'Wunsch vorschlagen',
+    hilfe: 'Individuelle Hilfe: meine Tickets', folgen: 'Folgen unterstützt meine Arbeit.',
+    liste: "Experimentelle Funktionen", bitte: "Mit der Maus über „Experimentell“ fahren (am Handy antippen): ✓ funktioniert, ✕ Fehler.", keine: "Aktuell gibt es keine experimentellen Funktionen."},
+  en: {neu: 'New', experimentell: 'Experimental', ok: 'Works for me', fehler: 'Report a problem',
+    okTitel: 'Report this feature as tested?', fehlerTitel: 'What happened?', wunschTitel: 'Your wish', meldungTitel: 'Your feedback',
+    gesendet: 'This will be sent to meinesmartewelt.de:',
+    senden: 'Send', abbrechen: 'Cancel', schliessen: 'Close', danke: 'Thank you, received.',
+    weg: 'Could not send.', formular: 'Open in browser', rueck: 'Give feedback', wunsch: 'Request a feature',
+    hilfe: 'Individual help: my tickets', folgen: 'Following supports my work.',
+    liste: "Experimental features", bitte: "Hover over “Experimental” (tap on a phone): ✓ works, ✕ problem.", keine: "There are no experimental features at the moment."},
+  nl: {neu: 'Nieuw', experimentell: 'Experimenteel', ok: 'Werkt bij mij', fehler: 'Probleem melden',
+    okTitel: 'Functie als getest melden?', fehlerTitel: 'Probleem melden', wunschTitel: 'Jouw wens', meldungTitel: 'Jouw feedback',
+    gesendet: 'Dit wordt naar meinesmartewelt.de gestuurd:',
+    senden: 'Versturen', abbrechen: 'Annuleren', schliessen: 'Sluiten', danke: 'Bedankt, ontvangen.',
+    weg: 'Versturen niet mogelijk.', formular: 'In browser openen', rueck: 'Feedback geven', wunsch: 'Wens voorstellen',
+    hilfe: 'Persoonlijke hulp: mijn tickets', folgen: 'Volgen steunt mijn werk.',
+    liste: "Experimentele functies", bitte: "Beweeg de muis over “Experimenteel” (tik op de telefoon): ✓ werkt, ✕ probleem.", keine: "Er zijn momenteel geen experimentele functies."},
+  "fr": {neu: "Nouveau", experimentell: "Expérimental", ok: "Fonctionne chez moi", fehler: "Signaler un problème", okTitel: "Signaler cette fonction comme testée ?", fehlerTitel: "Signaler un problème", wunschTitel: "Votre souhait", meldungTitel: "Votre retour", gesendet: "Ceci sera envoyé à meinesmartewelt.de :", senden: "Envoyer", abbrechen: "Annuler", schliessen: "Fermer", danke: "Merci, bien reçu.", weg: "Envoi impossible.", formular: "Ouvrir dans le navigateur", rueck: "Donner un retour", wunsch: "Proposer un souhait", hilfe: "Aide individuelle : mes tickets", folgen: "Vous abonner soutient mon travail.", liste: "Fonctions expérimentales", bitte: "Survolez « Expérimental » (touchez sur téléphone) : ✓ fonctionne, ✕ problème.", keine: "Il n'y a actuellement aucune fonction expérimentale."},
+  "es": {neu: "Nuevo", experimentell: "Experimental", ok: "A mí me funciona", fehler: "Informar de un problema", okTitel: "¿Informar de que esta función está probada?", fehlerTitel: "Informar de un problema", wunschTitel: "Tu deseo", meldungTitel: "Tu opinión", gesendet: "Esto se enviará a meinesmartewelt.de:", senden: "Enviar", abbrechen: "Cancelar", schliessen: "Cerrar", danke: "Gracias, recibido.", weg: "No se puede enviar.", formular: "Abrir en el navegador", rueck: "Dar opinión", wunsch: "Proponer un deseo", hilfe: "Ayuda individual: mis tickets", folgen: "Seguirme apoya mi trabajo.", liste: "Funciones experimentales", bitte: "Pasa el ratón por «Experimental» (en el móvil, tócalo): ✓ funciona, ✕ problema.", keine: "Ahora mismo no hay funciones experimentales."},
+  "ro": {neu: "Nou", experimentell: "Experimental", ok: "La mine funcționează", fehler: "Raportează o problemă", okTitel: "Raportezi această funcție ca testată?", fehlerTitel: "Raportează o problemă", wunschTitel: "Dorința ta", meldungTitel: "Părerea ta", gesendet: "Aceasta se trimite la meinesmartewelt.de:", senden: "Trimite", abbrechen: "Anulează", schliessen: "Închide", danke: "Mulțumesc, am primit.", weg: "Trimiterea nu este posibilă.", formular: "Deschide în browser", rueck: "Trimite o părere", wunsch: "Propune o dorință", hilfe: "Ajutor individual: tichetele mele", folgen: "Urmărirea îmi susține munca.", liste: "Funcții experimentale", bitte: "Treci cu mouse-ul peste „Experimental” (pe telefon atinge): ✓ funcționează, ✕ problemă.", keine: "Momentan nu există funcții experimentale."},
+  "it": {neu: "Nuovo", experimentell: "Sperimentale", ok: "Da me funziona", fehler: "Segnala un problema", okTitel: "Segnalare questa funzione come provata?", fehlerTitel: "Segnala un problema", wunschTitel: "Il tuo desiderio", meldungTitel: "Il tuo riscontro", gesendet: "Questo verrà inviato a meinesmartewelt.de:", senden: "Invia", abbrechen: "Annulla", schliessen: "Chiudi", danke: "Grazie, ricevuto.", weg: "Invio non possibile.", formular: "Apri nel browser", rueck: "Lascia un riscontro", wunsch: "Proponi un desiderio", hilfe: "Aiuto individuale: i miei ticket", folgen: "Seguirmi sostiene il mio lavoro.", liste: "Funzioni sperimentali", bitte: "Passa il mouse su «Sperimentale» (sul telefono tocca): ✓ funziona, ✕ problema.", keine: "Al momento non ci sono funzioni sperimentali."},
+  "sr": {neu: "Ново", experimentell: "Експериментално", ok: "Код мене ради", fehler: "Пријави проблем", okTitel: "Пријавити ову функцију као испробану?", fehlerTitel: "Пријави проблем", wunschTitel: "Ваша жеља", meldungTitel: "Ваш утисак", gesendet: "Ово се шаље на meinesmartewelt.de:", senden: "Пошаљи", abbrechen: "Откажи", schliessen: "Затвори", danke: "Хвала, стигло је.", weg: "Слање није могуће.", formular: "Отвори у прегледачу", rueck: "Пошаљи утисак", wunsch: "Предложи жељу", hilfe: "Појединачна помоћ: моји тикети", folgen: "Праћење подржава мој рад.", liste: "Експерименталне функције", bitte: "Пређите мишем преко „Експериментално” (на телефону додирните): ✓ ради, ✕ проблем.", keine: "Тренутно нема експерименталних функција."},
+  "sr-Latn": {neu: "Novo", experimentell: "Eksperimentalno", ok: "Kod mene radi", fehler: "Prijavi problem", okTitel: "Prijaviti ovu funkciju kao isprobanu?", fehlerTitel: "Prijavi problem", wunschTitel: "Vaša želja", meldungTitel: "Vaš utisak", gesendet: "Ovo se šalje na meinesmartewelt.de:", senden: "Pošalji", abbrechen: "Otkaži", schliessen: "Zatvori", danke: "Hvala, stiglo je.", weg: "Slanje nije moguće.", formular: "Otvori u pregledaču", rueck: "Pošalji utisak", wunsch: "Predloži želju", hilfe: "Pojedinačna pomoć: moji tiketi", folgen: "Praćenje podržava moj rad.", liste: "Eksperimentalne funkcije", bitte: "Pređite mišem preko „Eksperimentalno” (na telefonu dodirnite): ✓ radi, ✕ problem.", keine: "Trenutno nema eksperimentalnih funkcija."}};
+const mswText = hass => {
+  const l = String(hass?.language || '');
+  return MSW_TEXTE[/^sr[-_]latn/i.test(l) ? 'sr-Latn' : l.slice(0, 2)] || MSW_TEXTE.en;
+};
+
+const MSW_STIL = `
+.msw-marke{display:inline-flex;position:relative;align-items:center;justify-content:center;min-width:96px;min-height:24px;white-space:nowrap}
+.msw-badge{font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;background:#ed8c2a;color:#1a231c}
+.msw-badge.neu{background:#3b6642;color:#fff}
+.msw-knopf{width:24px;height:24px;border-radius:50%;border:1px solid currentColor;background:transparent;cursor:pointer;font-weight:700;line-height:1;padding:0}
+.msw-knopf.ja{color:var(--success-color,#2e7d32);left:calc(50% - 28px)}.msw-knopf.nein{color:var(--error-color,#c62828);left:calc(50% + 4px)}
+.msw-marke>.msw-badge{cursor:pointer}
+.msw-marke>.msw-knopf{position:absolute;top:0;visibility:hidden}
+.msw-marke.offen>.msw-knopf,.msw-marke:has(>:focus-visible)>.msw-knopf{visibility:visible}
+.msw-marke.offen>.msw-badge,.msw-marke:has(>.msw-knopf:focus-visible)>.msw-badge{opacity:0}
+@media (hover:hover) and (pointer:fine){.msw-marke:hover>.msw-knopf{visibility:visible}.msw-marke:hover>.msw-badge{opacity:0;pointer-events:none}}
+.msw-liste{margin-top:12px;border:1px solid var(--divider-color,#ccc);border-radius:8px;padding:8px 12px;flex-basis:100%}
+.msw-liste summary{cursor:pointer;font-weight:700}
+.msw-liste h4{margin:12px 0 2px}
+.msw-zeile{display:flex;align-items:center;gap:8px;padding:4px 0}
+.msw-zeile>span:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.msw-zeile small{opacity:.6}
+.msw-dialog{border:0;border-radius:12px;padding:20px;width:min(420px,92vw);background:var(--card-background-color,#fff);color:var(--primary-text-color,#212121);white-space:normal;font-weight:400}
+.msw-dialog::backdrop{background:rgba(0,0,0,.5)}
+.msw-fenster{box-sizing:border-box;width:min(660px,96vw);max-width:96vw;padding:12px}
+.msw-fenster iframe{display:block;width:100%;height:min(72vh,820px);border:1px solid var(--divider-color,#ccc);border-radius:8px;background:#fff}
+.msw-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-weight:700}
+.msw-welt{margin-top:12px;border:1px solid var(--divider-color,#ccc);border-radius:8px;padding:8px 12px;flex-basis:100%}
+.msw-welt summary{cursor:pointer;font-weight:700}
+.msw-welt p{margin:8px 0 0}
+.msw-welt a{display:inline-flex;align-items:center;gap:6px}
+.msw-welt ha-icon{--mdc-icon-size:20px}
+.msw-dialog pre{white-space:pre-wrap;font-size:12px;opacity:.8}
+.msw-reihe{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.msw-reihe>button,.msw-reihe>a{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--divider-color,#ccc);background:transparent;color:inherit;cursor:pointer;text-decoration:none}
+.msw-reihe>button.haupt{background:#3b6642;border-color:#3b6642;color:#fff}`;
+
+function mswEl(tag, attrs, ...kinder) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) k.startsWith('on') ? el.addEventListener(k.slice(2), v) : el.setAttribute(k, v);
+  el.append(...kinder.filter(x => x !== null && x !== undefined && x !== false));
+  return el;
+}
+
+const mswUmgebung = hass => hass?.config?.version ? 'Home Assistant ' + hass.config.version : '';
+const mswLink = (ziel, ...inhalt) => mswEl('a', {href: ziel, target: '_blank', rel: 'noopener noreferrer'}, ...inhalt);
+const mswSymbol = name => mswEl('ha-icon', {icon: name, 'aria-hidden': 'true'});
+
+function mswZeigen(huelle, dialog) {
+  dialog.addEventListener('cancel', () => setTimeout(() => dialog.remove()));
+  // Klicks und Tasten bleiben im Fenster, damit Akkordeons darunter nicht umschalten.
+  for (const name of ['click', 'keydown']) dialog.addEventListener(name, e => e.stopPropagation());
+  huelle.append(dialog);
+  dialog.showModal();
+}
+
+/* Adresse der Feedback-Seite mit vorausgefüllten Feldern. */
+function mswAdresse(info, art) {
+  const de = String(info.hass?.language || '').startsWith('de');
+  return MSW_ZIEL + '?' + new URLSearchParams({popup: '1', lang: de ? 'de' : 'en', art, projekt: info.projekt,
+    version: info.version || '', funktion: info.funktion || '', umgebung: mswUmgebung(info.hass), quelle: 'karte'});
+}
+
+/* Rotes Kreuz, Rückmeldung und Wunsch: die Seite selbst in einem Fenster. */
+function mswFenster(huelle, info, art) {
+  const t = mswText(info.hass), adresse = mswAdresse(info, art);
+  const dialog = mswEl('dialog', {class: 'msw-dialog msw-fenster', 'aria-label': t[art + 'Titel']});
+  const zu = () => { dialog.close(); dialog.remove(); };
+  dialog.append(
+    mswEl('div', {class: 'msw-kopf'}, mswEl('span', {}, t[art + 'Titel']),
+      mswEl('div', {class: 'msw-reihe', style: 'margin:0'}, mswEl('button', {type: 'button', onclick: zu}, t.schliessen))),
+    mswEl('iframe', {src: adresse, title: t[art + 'Titel'], referrerpolicy: 'no-referrer',
+      sandbox: 'allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox'}),
+    mswEl('div', {class: 'msw-reihe'}, mswLink(adresse, t.formular), mswLink(MSW_TICKETS, t.hilfe)));
+  mswZeigen(huelle, dialog);
+}
+
+/* Grüner Haken: kurze Rückfrage, was gesendet wird. */
+function mswBestaetigen(huelle, info) {
+  const t = mswText(info.hass);
+  const daten = {art: 'ok', projekt: info.projekt, version: info.version || '', funktion: info.funktion || '',
+    umgebung: mswUmgebung(info.hass), quelle: 'karte'};
+  const meldung = mswEl('p', {role: 'status'});
+  const dialog = mswEl('dialog', {class: 'msw-dialog'});
+  const zu = () => { dialog.close(); dialog.remove(); };
+  const senden = mswEl('button', {type: 'button', class: 'haupt', onclick: async () => {
+    senden.disabled = true;
+    try {
+      const r = await fetch(MSW_ZIEL, {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({...daten, text: ''}), credentials: 'omit', referrerPolicy: 'no-referrer'});
+      if (!r.ok) throw new Error(String(r.status));
+      meldung.textContent = t.danke; senden.remove(); setTimeout(zu, 1500);
+    } catch (e) {
+      senden.disabled = false;
+      meldung.replaceChildren(t.weg + ' ', mswLink(mswAdresse(info, 'ok'), t.formular));
+    }
+  }}, t.senden);
+  const angaben = [daten.projekt, daten.version, daten.funktion, daten.umgebung].filter(Boolean).join('\n');
+  dialog.append(mswEl('h3', {}, t.okTitel), mswEl('p', {}, t.gesendet), mswEl('pre', {}, angaben), meldung,
+    mswEl('div', {class: 'msw-reihe'}, senden, mswEl('button', {type: 'button', onclick: zu}, t.abbrechen)));
+  mswZeigen(huelle, dialog);
+}
+
+function mswKnopf(huelle, info, art, klasse, zeichen, titel) {
+  return mswEl('button', {type: 'button', class: klasse, title: titel, 'aria-label': titel,
+    onclick: e => { e.stopPropagation(); e.preventDefault(); (art === 'ok' ? mswBestaetigen : mswFenster)(huelle, info, art); }}, zeichen);
+}
+
+function mswMarke(info) {
+  const t = mswText(info.hass), art = info.art === 'neu' ? 'neu' : 'experimentell';
+  const huelle = mswEl('span', {class: 'msw-marke'}, mswEl('style', {}, MSW_STIL), mswEl('span', {class: 'msw-badge ' + art}, t[art]));
+  huelle.append(mswKnopf(huelle, info, 'ok', 'msw-knopf ja', '✓', t.ok), mswKnopf(huelle, info, 'fehler', 'msw-knopf nein', '✕', t.fehler));
+  mswAufklappen(huelle);
+  return huelle;
+}
+
+/* Antippen und Tastatur: Aus dem Badge werden Haken und Kreuz. Gelauscht wird am ganzen Zeichen, weil manche
+   Handys „hover“ melden und der Klick dann neben dem Badge landet. */
+function mswAufklappen(huelle) {
+  const badge = huelle.querySelector('.msw-badge');
+  badge.setAttribute('role', 'button');
+  badge.setAttribute('tabindex', '0');
+  const auf = e => {
+    if (e.target.closest('.msw-knopf, dialog')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    huelle.getRootNode().querySelectorAll('.msw-marke.offen').forEach(x => x.classList.remove('offen'));
+    huelle.classList.add('offen');
+  };
+  huelle.addEventListener('click', auf);
+  huelle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') auf(e); });
+  // Nur die Maus schließt beim Verlassen; nach dem Antippen bleiben Haken und Kreuz stehen.
+  huelle.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') huelle.classList.remove('offen'); });
+}
+
+/* Alle experimentellen Funktionen, nach Gruppen, für den Einstellungsbereich. Aufgeklappt. */
+function mswExperimentell(info) {
+  const t = mswText(info.hass), de = String(info.hass?.language || '').startsWith('de');
+  const wort = x => typeof x === 'string' ? x : x ? (de ? x.de : x.en || x.de) : '';
+  const alle = info.funktionen || [];
+  const bereich = mswEl('details', {class: 'msw-liste', open: ''},
+    mswEl('summary', {}, t.liste + ' (' + alle.length + ')'), mswEl('p', {}, alle.length ? t.bitte : t.keine));
+  const gruppen = new Map();
+  for (const f of alle) gruppen.set(wort(f.gruppe), [...(gruppen.get(wort(f.gruppe)) || []), f]);
+  for (const [name, liste] of gruppen) {
+    if (name) bereich.append(mswEl('h4', {}, name));
+    for (const f of liste) bereich.append(mswEl('div', {class: 'msw-zeile'},
+      mswEl('span', {}, wort(f.label) || f.key, f.since ? mswEl('small', {}, ' ' + f.since) : null),
+      mswMarke({...info, art: 'experimentell', funktion: f.key})));
+  }
+  bereich.addEventListener('click', e => e.stopPropagation());
+  return bereich;
+}
+
+/* Bereich „Meine smarte Welt“ für den Einstellungsbereich. */
+function mswKanal(info) {
+  const t = mswText(info.hass);
+  const bereich = mswEl('details', {class: 'msw-welt', open: ''}, mswEl('summary', {}, 'Meine smarte Welt'),
+    mswEl('p', {}, t.folgen),
+    mswEl('div', {class: 'msw-reihe'}, ...MSW_KANAELE.map(([name, symbol, ziel]) => mswLink(ziel, mswSymbol(symbol), name))),
+    mswEl('div', {class: 'msw-reihe'}, mswLink(MSW_TICKETS, mswSymbol('mdi:lifebuoy'), t.hilfe)));
+  bereich.addEventListener('click', e => e.stopPropagation());
+  return bereich;
+}
+
+function mswEinstellungen(info) {
+  const t = mswText(info.hass);
+  const huelle = mswEl('div', {class: 'msw-reihe'}, mswEl('style', {}, MSW_STIL));
+  huelle.append(mswKnopf(huelle, info, 'meldung', '', t.rueck, t.rueck), mswKnopf(huelle, info, 'wunsch', '', t.wunsch, t.wunsch));
+  if (info.funktionen) huelle.append(mswExperimentell(info));
+  huelle.append(mswKanal(info));
+  return huelle;
+}
 
 // --- Texte (Deutsch/Englisch, nach Home-Assistant-Sprache) -------------------
 
@@ -425,7 +643,16 @@ const I18N = {
     connecting: "Verbinde …",
     error_generic: "Aktion fehlgeschlagen.",
     tab_devices: "Geräte", tab_battery: "Batterie", tab_updates: "Updates",
-    tab_groups: "Gruppen", tab_bindings: "Bindings", tab_bridge: "Bridge",
+    tab_groups: "Gruppen", tab_bindings: "Bindings", tab_bridge: "Einstellungen",
+    exp_f_network_parents: "Netzwerkbaum nach gemeldeten Eltern-Knoten",
+    exp_f_external_broker: "Externer MQTT-Broker",
+    exp_f_notification_center: "Anbindung an das Notification Center",
+    exp_f_category_toggles: "Kategorien in den Einstellungen ein- und ausblenden",
+    exp_g_devices: "Geräte",
+    exp_g_views: "Ansichten",
+    exp_g_background: "Hintergrund",
+    cat_card_title: "Kategorien",
+    cat_card_hint: "Gilt nur in diesem Browser. Dauerhaft für alle stellst du Kategorien und Darstellung im Karteneditor ein.",
     chip_devices: "Geräte", chip_offline: "Offline", chip_low_battery: "Batterie niedrig", chip_updates: "Updates",
     search: "Name, Modell oder IEEE suchen", sort: "Sortierung",
     sort_name_asc: "Name A–Z", sort_name_desc: "Name Z–A", sort_battery_asc: "Batterie (niedrig zuerst)",
@@ -609,7 +836,16 @@ const I18N = {
     connecting: "Connecting …",
     error_generic: "Action failed.",
     tab_devices: "Devices", tab_battery: "Battery", tab_updates: "Updates",
-    tab_groups: "Groups", tab_bindings: "Bindings", tab_bridge: "Bridge",
+    tab_groups: "Groups", tab_bindings: "Bindings", tab_bridge: "Settings",
+    exp_f_network_parents: "Network tree by reported parent nodes",
+    exp_f_external_broker: "External MQTT broker",
+    exp_f_notification_center: "Notification Center connection",
+    exp_f_category_toggles: "Show or hide categories in the settings",
+    exp_g_devices: "Devices",
+    exp_g_views: "Views",
+    exp_g_background: "Background",
+    cat_card_title: "Categories",
+    cat_card_hint: "Applies to this browser only. Set categories and appearance for everyone in the card editor.",
     chip_devices: "Devices", chip_offline: "Offline", chip_low_battery: "Low battery", chip_updates: "Updates",
     search: "Search name, model or IEEE", sort: "Sort",
     sort_name_asc: "Name A–Z", sort_name_desc: "Name Z–A", sort_battery_asc: "Battery (lowest first)",
@@ -785,7 +1021,16 @@ const I18N = {
     connecting: "Verbinden …",
     error_generic: "Actie mislukt.",
     tab_devices: "Apparaten", tab_battery: "Batterij", tab_updates: "Updates",
-    tab_groups: "Groepen", tab_bindings: "Bindings", tab_bridge: "Bridge",
+    tab_groups: "Groepen", tab_bindings: "Bindings", tab_bridge: "Instellingen",
+    exp_f_network_parents: "Netwerkboom op gemelde bovenliggende knooppunten",
+    exp_f_external_broker: "Externe MQTT-broker",
+    exp_f_notification_center: "Koppeling met het Notification Center",
+    exp_f_category_toggles: "Categorieën in de instellingen tonen of verbergen",
+    exp_g_devices: "Apparaten",
+    exp_g_views: "Weergaven",
+    exp_g_background: "Achtergrond",
+    cat_card_title: "Categorieën",
+    cat_card_hint: "Geldt alleen in deze browser. Categorieën en weergave voor iedereen stel je in de kaarteditor in.",
     chip_devices: "Apparaten", chip_offline: "Offline", chip_low_battery: "Batterij laag", chip_updates: "Updates",
     search: "Zoek op naam, model of IEEE", sort: "Sortering",
     sort_name_asc: "Naam A–Z", sort_name_desc: "Naam Z–A", sort_battery_asc: "Batterij (laagste eerst)",
@@ -968,7 +1213,16 @@ const I18N = {
     connecting: "Connexion …",
     error_generic: "L'action a échoué.",
     tab_devices: "Appareils", tab_battery: "Batterie", tab_updates: "Mises à jour",
-    tab_groups: "Groupes", tab_bindings: "Bindings", tab_bridge: "Bridge",
+    tab_groups: "Groupes", tab_bindings: "Bindings", tab_bridge: "Paramètres",
+    exp_f_network_parents: "Arbre réseau selon les nœuds parents signalés",
+    exp_f_external_broker: "Courtier MQTT externe",
+    exp_f_notification_center: "Liaison avec le Notification Center",
+    exp_f_category_toggles: "Afficher ou masquer les catégories dans les paramètres",
+    exp_g_devices: "Appareils",
+    exp_g_views: "Vues",
+    exp_g_background: "Arrière-plan",
+    cat_card_title: "Catégories",
+    cat_card_hint: "Valable uniquement dans ce navigateur. Pour tous, réglez les catégories et l'affichage dans l'éditeur de la carte.",
     chip_devices: "Appareils", chip_offline: "Hors ligne", chip_low_battery: "Batterie faible", chip_updates: "Mises à jour",
     search: "Rechercher un nom, un modèle ou une adresse IEEE", sort: "Tri",
     sort_name_asc: "Nom A–Z", sort_name_desc: "Nom Z–A", sort_battery_asc: "Batterie (la plus faible d'abord)",
@@ -1151,7 +1405,16 @@ const I18N = {
     connecting: "Conectando …",
     error_generic: "La acción ha fallado.",
     tab_devices: "Dispositivos", tab_battery: "Batería", tab_updates: "Actualizaciones",
-    tab_groups: "Grupos", tab_bindings: "Bindings", tab_bridge: "Bridge",
+    tab_groups: "Grupos", tab_bindings: "Bindings", tab_bridge: "Ajustes",
+    exp_f_network_parents: "Árbol de red según los nodos padre notificados",
+    exp_f_external_broker: "Broker MQTT externo",
+    exp_f_notification_center: "Conexión con Notification Center",
+    exp_f_category_toggles: "Mostrar u ocultar categorías en los ajustes",
+    exp_g_devices: "Dispositivos",
+    exp_g_views: "Vistas",
+    exp_g_background: "Segundo plano",
+    cat_card_title: "Categorías",
+    cat_card_hint: "Solo se aplica en este navegador. Para todos, ajusta categorías y apariencia en el editor de la tarjeta.",
     chip_devices: "Dispositivos", chip_offline: "Sin conexión", chip_low_battery: "Batería baja", chip_updates: "Actualizaciones",
     search: "Buscar nombre, modelo o dirección IEEE", sort: "Orden",
     sort_name_asc: "Nombre A–Z", sort_name_desc: "Nombre Z–A", sort_battery_asc: "Batería (la más baja primero)",
@@ -1337,7 +1600,16 @@ const I18N = {
     connecting: "Conectare …",
     error_generic: "Acțiunea a eșuat.",
     tab_devices: "Dispozitive", tab_battery: "Baterie", tab_updates: "Actualizări",
-    tab_groups: "Grupuri", tab_bindings: "Legături", tab_bridge: "Bridge",
+    tab_groups: "Grupuri", tab_bindings: "Legături", tab_bridge: "Setări",
+    exp_f_network_parents: "Arbore de rețea după nodurile părinte raportate",
+    exp_f_external_broker: "Broker MQTT extern",
+    exp_f_notification_center: "Conexiunea cu Notification Center",
+    exp_f_category_toggles: "Afișarea sau ascunderea categoriilor din setări",
+    exp_g_devices: "Dispozitive",
+    exp_g_views: "Vizualizări",
+    exp_g_background: "Fundal",
+    cat_card_title: "Categorii",
+    cat_card_hint: "Se aplică doar în acest browser. Pentru toți, setează categoriile și aspectul în editorul cardului.",
     chip_devices: "Dispozitive", chip_offline: "Offline", chip_low_battery: "Baterie slabă", chip_updates: "Actualizări",
     search: "Caută după nume, model sau IEEE", sort: "Sortare",
     sort_name_asc: "Nume A–Z", sort_name_desc: "Nume Z–A", sort_battery_asc: "Baterie (cea mai slabă întâi)",
@@ -1519,7 +1791,16 @@ const I18N = {
     connecting: "Connessione …",
     error_generic: "Azione non riuscita.",
     tab_devices: "Dispositivi", tab_battery: "Batteria", tab_updates: "Aggiornamenti",
-    tab_groups: "Gruppi", tab_bindings: "Associazioni", tab_bridge: "Bridge",
+    tab_groups: "Gruppi", tab_bindings: "Associazioni", tab_bridge: "Impostazioni",
+    exp_f_network_parents: "Albero di rete in base ai nodi padre segnalati",
+    exp_f_external_broker: "Broker MQTT esterno",
+    exp_f_notification_center: "Collegamento al Notification Center",
+    exp_f_category_toggles: "Mostrare o nascondere le categorie nelle impostazioni",
+    exp_g_devices: "Dispositivi",
+    exp_g_views: "Viste",
+    exp_g_background: "In background",
+    cat_card_title: "Categorie",
+    cat_card_hint: "Vale solo in questo browser. Per tutti, imposta categorie e aspetto nell'editor della scheda.",
     chip_devices: "Dispositivi", chip_offline: "Offline", chip_low_battery: "Batteria scarica", chip_updates: "Aggiornamenti",
     search: "Cerca nome, modello o IEEE", sort: "Ordina",
     sort_name_asc: "Nome A–Z", sort_name_desc: "Nome Z–A", sort_battery_asc: "Batteria (prima la più bassa)",
@@ -1696,7 +1977,16 @@ const I18N = {
     connecting: "Повезивање …",
     error_generic: "Акција није успела.",
     tab_devices: "Уређаји", tab_battery: "Батерија", tab_updates: "Ажурирања",
-    tab_groups: "Групе", tab_bindings: "Повезивања", tab_bridge: "Мост",
+    tab_groups: "Групе", tab_bindings: "Повезивања", tab_bridge: "Подешавања",
+    exp_f_network_parents: "Стабло мреже по пријављеним родитељским чворовима",
+    exp_f_external_broker: "Спољни MQTT брокер",
+    exp_f_notification_center: "Веза са Notification Center",
+    exp_f_category_toggles: "Приказ и сакривање категорија у подешавањима",
+    exp_g_devices: "Уређаји",
+    exp_g_views: "Прикази",
+    exp_g_background: "У позадини",
+    cat_card_title: "Категорије",
+    cat_card_hint: "Важи само у овом прегледачу. За све, категорије и изглед подесите у едитору картице.",
     chip_devices: "Уређаји", chip_offline: "Ван мреже", chip_low_battery: "Слаба батерија", chip_updates: "Ажурирања",
     search: "Претражи по називу, моделу или IEEE адреси", sort: "Сортирање",
     sort_name_asc: "Назив А–Ш", sort_name_desc: "Назив Ш–А", sort_battery_asc: "Батерија (прво најнижа)",
@@ -1881,7 +2171,16 @@ const I18N = {
     connecting: "Povezivanje …",
     error_generic: "Akcija nije uspela.",
     tab_devices: "Uređaji", tab_battery: "Baterija", tab_updates: "Ažuriranja",
-    tab_groups: "Grupe", tab_bindings: "Povezivanja", tab_bridge: "Most",
+    tab_groups: "Grupe", tab_bindings: "Povezivanja", tab_bridge: "Podešavanja",
+    exp_f_network_parents: "Stablo mreže po prijavljenim roditeljskim čvorovima",
+    exp_f_external_broker: "Spoljni MQTT broker",
+    exp_f_notification_center: "Veza sa Notification Center",
+    exp_f_category_toggles: "Prikaz i sakrivanje kategorija u podešavanjima",
+    exp_g_devices: "Uređaji",
+    exp_g_views: "Prikazi",
+    exp_g_background: "U pozadini",
+    cat_card_title: "Kategorije",
+    cat_card_hint: "Važi samo u ovom pregledaču. Za sve, kategorije i izgled podesite u editoru kartice.",
     chip_devices: "Uređaji", chip_offline: "Van mreže", chip_low_battery: "Slaba baterija", chip_updates: "Ažuriranja",
     search: "Pretraži po nazivu, modelu ili IEEE adresi", sort: "Sortiranje",
     sort_name_asc: "Naziv A–Ž", sort_name_desc: "Naziv Ž–A", sort_battery_asc: "Baterija (prvo najniža)",
@@ -2447,7 +2746,11 @@ function morphNode(oldN, newN, active) {
     if (oldN.nodeValue !== newN.nodeValue) oldN.nodeValue = newN.nodeValue;
     return;
   }
+  // Badges und Rückmeldebereich werden nachträglich eingesetzt: ihren Inhalt nicht abgleichen
+  const slot = (n) => n.dataset?.msw || (n.dataset?.mswSettings !== undefined ? "settings" : "");
+  if (slot(oldN) !== slot(newN)) oldN.textContent = "";
   morphAttrs(oldN, newN);
+  if (slot(newN)) return;
   const tag = oldN.tagName;
   if (tag === "TEXTAREA") {
     if (oldN !== active && oldN.value !== newN.value) oldN.value = newN.value;
@@ -2852,12 +3155,68 @@ class Zigbee2MqttManagerCard extends HTMLElement {
   // ----------------------------------------------------------------- Konfiguration
   _visibleTabs() {
     const cfg = this._config || CONFIG_DEFAULTS;
-    const tabs = TAB_ORDER.filter((tab) => cfg[`show_${tab}`] !== false);
-    if (this._expActive("statistics_tab")) {
-      const at = tabs.indexOf("bridge");
-      tabs.splice(at >= 0 ? at : tabs.length, 0, "statistics");
+    let tabs = TAB_ORDER.filter((tab) => cfg[`show_${tab}`] !== false);
+    // Ausblenden je Browser nur, solange die Einstellungen erreichbar sind (sonst gäbe es keinen Weg zurück)
+    if (tabs.includes("bridge")) {
+      const hidden = this._hiddenTabs();
+      tabs = tabs.filter((tab) => tab === "bridge" || !hidden.includes(tab));
     }
     return tabs.length ? tabs : ["devices"];
+  }
+
+  _hiddenTabs() {
+    if (!this._hidden) {
+      try {
+        const saved = JSON.parse(window.localStorage.getItem(HIDDEN_TABS_KEY) || "[]");
+        this._hidden = Array.isArray(saved) ? saved.filter((x) => TAB_ORDER.includes(x)) : [];
+      } catch (_e) {
+        this._hidden = [];
+      }
+    }
+    return this._hidden;
+  }
+
+  _toggleTab(tab) {
+    if (tab === "bridge" || !TAB_ORDER.includes(tab)) return;
+    const hidden = this._hiddenTabs();
+    this._hidden = hidden.includes(tab) ? hidden.filter((x) => x !== tab) : [...hidden, tab];
+    try {
+      window.localStorage.setItem(HIDDEN_TABS_KEY, JSON.stringify(this._hidden));
+    } catch (_e) {
+      /* ohne localStorage gilt die Wahl nur bis zum Neuladen */
+    }
+    this._render();
+  }
+
+  // Platzhalter füllen: Badge mit Haken/Kreuz und der Rückmeldebereich der Einstellungen
+  _decorate(root) {
+    const base = { projekt: "zigbee2mqtt_manager", version: CARD_VERSION, hass: this._hass };
+    root.querySelectorAll("[data-msw]").forEach((el) => {
+      if (!el.firstChild) el.append(mswMarke({ ...base, art: "experimentell", funktion: el.dataset.msw }));
+    });
+    root.querySelectorAll("[data-msw-settings]").forEach((el) => {
+      if (el.firstChild) return;
+      const funktionen = EXPERIMENTAL.map((f) => ({ key: f.key, since: f.since, label: this._t(`exp_f_${f.key}`), gruppe: this._t(`exp_g_${f.gruppe}`) }));
+      el.append(mswEinstellungen({ ...base, funktionen }));
+    });
+  }
+
+  _expLine(key) {
+    return `<div class="settings-line exp-line"><small>${esc(this._t(`exp_f_${key}`))}</small><span data-msw="${esc(key)}"></span></div>`;
+  }
+
+  _renderCategories() {
+    const cfg = this._config;
+    if (cfg.show_bridge === false) return "";
+    const hidden = this._hiddenTabs();
+    const rows = TAB_ORDER.filter((tab) => tab !== "bridge" && cfg[`show_${tab}`] !== false)
+      .map((tab) => {
+        const label = this._t(TAB_META[tab].label);
+        const on = !hidden.includes(tab);
+        return `<div class="settings-line"><span>${esc(label)}</span><button class="sw ${on ? "on" : ""}" role="switch" aria-checked="${on}" aria-label="${esc(label)}" data-act="cat_toggle" data-cat="${tab}"><span class="knob"></span></button></div>`;
+      })
+      .join("");
+    return this._accordion("bridge:categories", "mdi:eye-outline", this._t("cat_card_title"), `${this._expLine("category_toggles")}${rows}<div class="hint">${esc(this._t("cat_card_hint"))}</div>`);
   }
 
   get _readOnly() {
@@ -3069,6 +3428,8 @@ class Zigbee2MqttManagerCard extends HTMLElement {
 
   _render() {
     if (!this._config || !this._built) return;
+    // Offenes Rückmeldefenster nicht durch Neuzeichnen schließen
+    if (this._contentEl.querySelector("dialog[open]")) return;
     const focus = this._captureFocus();
     const scrollSnap = this._scrollSnapshot();
     const visible = this._visibleTabs();
@@ -3113,6 +3474,7 @@ class Zigbee2MqttManagerCard extends HTMLElement {
       morphInto(this._contentEl, html, this.shadowRoot.activeElement);
     }
 
+    this._decorate(this._contentEl);
     this._restoreFocus(focus);
     this._restoreScroll(scrollSnap);
     this._renderPopup();
@@ -3644,9 +4006,10 @@ class Zigbee2MqttManagerCard extends HTMLElement {
       return `<div class="empty">${esc(this._allDevices().length ? this._t("no_results") : this._t("no_data"))}</div>`;
     }
     const mode = FILTER_TABS.includes(tab) ? this._groupMode() : "none";
-    if (mode !== "none") return this._renderGrouped(tab, list, mode);
+    if (mode !== "none") return `${this._rowsClass() === "rows" ? "" : this._expLine("list_columns")}${this._renderGrouped(tab, list, mode)}`;
     const { shown, hidden } = this._limited(list);
-    return `<div class="${this._rowsClass()}">${shown.map((d) => this._deviceRow(d, tab)).join("")}</div>${
+    const cls = this._rowsClass();
+    return `${cls === "rows" ? "" : this._expLine("list_columns")}<div class="${cls}">${shown.map((d) => this._deviceRow(d, tab)).join("")}</div>${
       hidden
         ? `<div class="more"><button class="btn" data-act="more">${esc(this._t("show_more", { n: hidden }))}</button></div>`
         : ""
@@ -3740,6 +4103,7 @@ class Zigbee2MqttManagerCard extends HTMLElement {
     }
     const summary = t("net_summary", { routers: topo.routers, clients: topo.clients, links: topo.links });
     return `<div class="settings-view nm-view">${toolbar}
+      ${this._expLine("network_parents")}
       ${this._networkZoomBar()}
       ${this._networkSvg(topo)}
       <div class="hint">${esc(summary)}</div>
@@ -4252,7 +4616,7 @@ class Zigbee2MqttManagerCard extends HTMLElement {
       { label: t("st_fw_none"), n: s.ota.none || 0, color: C.none },
     ], fwTotal);
 
-    return `<div class="hint">${esc(t("st_hint"))}</div><div class="settings-view">
+    return `${this._expLine("statistics_tab")}<div class="hint">${esc(t("st_hint"))}</div><div class="settings-view">
       ${sec("overview", "mdi:view-dashboard-outline", t("st_overview"), overview, { open: true, meta: String(s.total) })}
       ${sec("signal", "mdi:signal", t("f_lqi"), signal)}
       ${sec("battery", "mdi:battery-70", t("f_battery"), battery, { meta: String(battTotal) })}
@@ -4335,40 +4699,14 @@ class Zigbee2MqttManagerCard extends HTMLElement {
   // ----------------------------------------------------------------- Experimentell (seit 1.4.0)
   // True, wenn die Funktion sichtbar und wirksam ist: Kartenschlüssel UND Hauptschalter UND Schalter der Funktion.
   _expActive(key) {
-    if (this._config?.show_experimental !== true) return false;
-    const e = this._data?.experimental;
-    if (!e || e.enabled !== true || !Array.isArray(e.features)) return false;
-    return e.features.some((f) => f.key === key && f.enabled === true);
+    return EXPERIMENTAL.some((f) => f.key === key);
   }
 
-  // CSS-Klassen der Zeilenliste: mehrspaltig nur mit eingeschalteter experimenteller Funktion (sonst wie bisher)
+  // CSS-Klassen der Zeilenliste (Spalten nach list_columns)
   _rowsClass() {
     if (!this._expActive("list_columns")) return "rows";
     const c = LIST_COLUMNS_VALUES.includes(String(this._config.list_columns)) ? String(this._config.list_columns) : "auto";
     return c === "1" ? "rows" : `rows cols cols-${c}`;
-  }
-
-  // Akkordeon "Experimentell" im Zahnrad-Tab: eine Zeile mit Schalter je Funktion (erst sichtbar, wenn der Hauptschalter an ist)
-  _renderExperimental() {
-    const e = this._data?.experimental;
-    if (this._config?.show_experimental !== true || !e?.enabled || !Array.isArray(e.features) || !e.features.length) return "";
-    const t = (k, v) => this._t(k, v);
-    const ro = this._readOnly;
-    const sw = (on, attrs, label) =>
-      `<button class="sw ${on ? "on" : ""}" role="switch" aria-checked="${on}" aria-label="${esc(label)}" ${attrs}${ro ? " disabled" : ""}><span class="knob"></span></button>`;
-    const rows = e.features
-      .map((f) => {
-        const label = t(`exp_f_${f.key}`);
-        return `<div class="settings-line nc-type"><span class="nc-label"><ha-icon icon="${esc(f.icon || "mdi:flask-outline")}"></ha-icon>${esc(label)}
-          <span class="pill" style="--c:var(--zmm-color-warning)">${esc(t("exp_badge"))}</span></span>
-          ${sw(f.enabled, `data-act="exp_feature" data-feature="${esc(f.key)}"`, label)}</div>
-          <div class="hint">${esc(t(`exp_f_${f.key}_desc`))}</div>`;
-      })
-      .join("");
-    const active = e.features.filter((f) => f.enabled).length;
-    return this._accordion("bridge:experimental", "mdi:flask-outline", t("exp_title"), `<div class="hint warn">${esc(t("exp_hint"))}</div>${rows}`, {
-      meta: `${active}/${e.features.length}`,
-    });
   }
 
   // Zahlenfeld mit Schieberegler und Direkteingabe (seit 1.5.0). Beide teilen sich einen Entwurf; negative
@@ -4407,7 +4745,7 @@ class Zigbee2MqttManagerCard extends HTMLElement {
     const dk = `exn:${ieee}:${r.property}`;
     const live = typeof r.value === "number" && Number.isFinite(r.value) ? String(r.value) : "";
     const busy = this._pending.has(`${ieee}:${r.property}`);
-    const set = `<button class="btn small primary" data-act="ex_num_set" data-ieee="${esc(ieee)}" data-prop="${esc(r.property)}"${busy ? " disabled" : ""}>${esc(t("ex_num_set"))}</button>`;
+    const set = `<button class="btn small primary" data-act="ex_num_set" data-ieee="${esc(ieee)}" data-prop="${esc(r.property)}"${busy ? " disabled" : ""}>${esc(t(String(this._confirming || "").startsWith(`exnum:${ieee}:${r.property}:`) ? "confirm" : "ex_num_set"))}</button>`;
     return `<span class="ex-num">${this._numControl(dk, { min: r.min, max: r.max, step: r.step, value: live, unit: r.unit, label: r.label, disabled: busy, enter: true }, set)}</span>`;
   }
 
@@ -4539,7 +4877,7 @@ class Zigbee2MqttManagerCard extends HTMLElement {
           ${sw(ty.enabled, `data-act="nc_type" data-nctype="${esc(ty.type)}"`, label)}</div>`;
       })
       .join("");
-    const body = `${nc.available ? "" : `<div class="hint warn">${esc(t("nc_missing_hint"))}</div>`}${master}
+    const body = `${this._expLine("notification_center")}${nc.available ? "" : `<div class="hint warn">${esc(t("nc_missing_hint"))}</div>`}${master}
       <div class="hint">${esc(t("nc_hint"))}</div>
       <div class="nc-types${nc.enabled ? "" : " dim"}"><strong>${esc(t("nc_types"))}</strong>${rows}</div>`;
     return this._accordion("bridge:nc", "mdi:bell-ring-outline", t("nc_title"), body, { meta: nc.available ? "" : "–" });
@@ -4614,9 +4952,10 @@ class Zigbee2MqttManagerCard extends HTMLElement {
       ${this._accordion("bridge:pairing", "mdi:link-plus", this._t("sec_pairing"), pairing)}
       ${this._accordion("bridge:options", "mdi:tune", this._t("sec_options"), `${options}<div class="hint">${esc(this._t("options_hint"))}</div>`)}
       ${this._renderNotificationCenter()}
-      ${this._renderExperimental()}
+      ${this._renderCategories()}
       ${this._accordion("bridge:maintenance", "mdi:wrench-outline", this._t("sec_maintenance"), maintenance)}
       ${this._accordion("bridge:events", "mdi:history", this._t("sec_events"), events, { meta: String(this._data.events.length) })}
+      <div data-msw-settings></div>
     </div>`;
   }
 
@@ -4872,13 +5211,8 @@ class Zigbee2MqttManagerCard extends HTMLElement {
         const cur = (this._data?.nc?.types || []).find((x) => x.type === d.nctype);
         return void (await this._call("nc_set_type", { nc_type: d.nctype, enabled: !(cur && cur.enabled) }));
       }
-      case "exp_feature": {
-        const cur = (this._data?.experimental?.features || []).find((x) => x.key === d.feature);
-        const ok = await this._call("experimental_set_feature", { feature: d.feature, enabled: !(cur && cur.enabled) });
-        // Zwischengespeicherte Gerätedetails kennen die Funktion noch nicht (z. B. "settable"): neu laden lassen
-        if (ok) this._details = {};
-        return;
-      }
+      case "cat_toggle":
+        return void this._toggleTab(d.cat);
       case "img_upload":
         return void this._pickImage(d.ieee || this._selected, false);
       case "img_camera":
@@ -4902,7 +5236,9 @@ class Zigbee2MqttManagerCard extends HTMLElement {
         const value = raw === "" ? NaN : Number(raw);
         const outside = row && ((typeof row.min === "number" && value < row.min) || (typeof row.max === "number" && value > row.max));
         if (!Number.isFinite(value) || outside) return void this._toast(this._t("ex_num_invalid"), true);
-        return void (await this._setNumber(ieee, prop, value));
+        if (!this._confirmed(`exnum:${ieee}:${prop}:${value}`)) return void this._renderPopup(true);
+        await this._setNumber(ieee, prop, value);
+        return;
       }
       case "group_add": {
         const name = String(this._draft("group_new")).trim();
@@ -5211,7 +5547,7 @@ class Zigbee2MqttManagerCard extends HTMLElement {
       rows.length > 8
         ? `<div class="field"><input type="search" data-exfilter data-draft="exf:${esc(ieee)}" data-fk="exf" placeholder="${esc(t("exposes_filter"))}" value="${esc(this._draft(`exf:${ieee}`, ""))}" /></div>`
         : "";
-    return `${searchField}<div class="ex-list">${html}<div class="hint ex-none" hidden>${esc(t("exposes_none_match"))}</div></div>
+    return `${hasNum ? this._expLine("expose_numeric_edit") : ""}${searchField}<div class="ex-list">${html}<div class="hint ex-none" hidden>${esc(t("exposes_none_match"))}</div></div>
       <div class="hint">${esc(t(hasSwitch ? "exposes_hint_switch" : "exposes_hint"))}</div>${hasNum ? `<div class="hint">${esc(t("exposes_hint_numeric"))}</div>` : ""}`;
   }
 
@@ -5274,6 +5610,7 @@ class Zigbee2MqttManagerCard extends HTMLElement {
     const backdrop = this.shadowRoot.getElementById("backdrop");
     const popup = this.shadowRoot.getElementById("popup");
     if (!backdrop || !popup) return;
+    if (this._selected && popup.querySelector("dialog[open]")) return;
     if (!this._selected || !this._data) {
       backdrop.hidden = true;
       return;
@@ -5314,7 +5651,7 @@ class Zigbee2MqttManagerCard extends HTMLElement {
           "p:image",
           "mdi:image-outline",
           t("img_title"),
-          `<div class="img-edit">${preview}<div class="img-actions">${btn("img_upload", "mdi:upload", t("img_upload"))}${btn("img_camera", "mdi:camera", t("img_camera"))}${remove}</div></div><div class="hint">${esc(t("img_hint"))}</div>`,
+          `${this._expLine("device_images")}<div class="img-edit">${preview}<div class="img-actions">${btn("img_upload", "mdi:upload", t("img_upload"))}${btn("img_camera", "mdi:camera", t("img_camera"))}${remove}</div></div><div class="hint">${esc(t("img_hint"))}</div>`,
           { meta: custom ? "✓" : "" }
         )
       );
@@ -5397,7 +5734,7 @@ class Zigbee2MqttManagerCard extends HTMLElement {
       else if (det.error) body = `<div class="hint err">${esc(det.error)}</div>`;
       else if (!det.options_schema.length) body = `<div class="hint">${esc(t("no_options"))}</div>`;
       else
-        body = `${det.options_schema.map((o) => this._optionField(d.ieee, o, det.options?.[o.property])).join("")}
+        body = `${det.options_schema.some((o) => /num/i.test(String(o.type))) ? this._expLine("expose_numeric_edit") : ""}${det.options_schema.map((o) => this._optionField(d.ieee, o, det.options?.[o.property])).join("")}
           <div class="toolbar"><button class="btn primary" data-act="options_save">${esc(t("save"))}</button></div>
           <div class="hint">${esc(t("options_device_hint"))}</div>`;
       sections.push(this._accordion("p:options", "mdi:tune-variant", t("sec_device_options"), body));
@@ -5487,6 +5824,7 @@ class Zigbee2MqttManagerCard extends HTMLElement {
     // Ein frisch gezeichnetes <details open> löst selbst ein "toggle" aus; der zentrale Handler
     // in _build() wertet nur echte Änderungen aus (sonst Endlosschleife beim Neuzeichnen).
     morphInto(popup, popupHtml, this.shadowRoot.activeElement);
+    this._decorate(popup);
     popup.scrollTop = scroll;
     if (this._manualFocus) {
       this._manualFocus = false;
@@ -5523,7 +5861,7 @@ const EDITOR_I18N = {
     title: "Titel", entry_id: "Instanz (Stick)", show_title: "Überschrift (Titel) anzeigen",
     show_title_icon: "Symbol der Integration neben dem Titel anzeigen",
     show_devices: "Kategorie 'Geräte' anzeigen", show_battery: "Kategorie 'Batterie' anzeigen", show_updates: "Kategorie 'Updates' anzeigen",
-    show_groups: "Kategorie 'Gruppen' anzeigen", show_bindings: "Kategorie 'Bindings' anzeigen", show_bridge: "Kategorie 'Bridge' anzeigen",
+    show_groups: "Kategorie 'Gruppen' anzeigen", show_bindings: "Kategorie 'Bindings' anzeigen", show_bridge: "Kategorie 'Einstellungen' anzeigen", show_statistics: "Kategorie 'Statistik' anzeigen",
     show_network: "Kategorie 'Netzwerk' anzeigen", default_tab: "Beim Öffnen anzeigen",
     max_rows: "Max. Zeilen je Liste (0 = alle)", zoom: "Zoomfaktor der Karte (z. B. für Wandtablets)",
     show_stats: "Statistik-Chips (Geräte/Offline/Batterie/Updates) anzeigen", show_images: "Gerätebilder von zigbee2mqtt.io anzeigen",
@@ -5553,9 +5891,6 @@ const EDITOR_I18N = {
     c_color_live_banner: "Banner-Hintergrund (Pairing, Firmware-Auftrag)", cat_icon: "Symbol Kategorie '{t}'",
     cat_note: "Standard: folgt der Tab-Farbe (aktiv/inaktiv) – hier unabhängig vom Tab-Status fest einstellbar. Färbt auch die Zeilen-Symbole der Kategorie.",
     // Experimentell (seit 1.4.0)
-    sec_experimental: "Experimentell",
-    show_experimental: "Experimentelle Funktionen anzeigen",
-    h_show_experimental: "Ungeprüfte Funktionen ({n} vorhanden). Wirkt nur, wenn der Hauptschalter in den Optionen der Integration an ist und die Funktion in der Karte (Zahnrad → Experimentell) eingeschaltet ist.",
     list_columns: "Spalten der Geräteliste (experimentell)",
     h_list_columns: "Automatisch richtet die Spalten nach der Breite; auf schmalen Karten bleibt es eine Spalte.",
     cols_auto: "Automatisch",
@@ -5564,7 +5899,7 @@ const EDITOR_I18N = {
     title: "Title", entry_id: "Instance (stick)", show_title: "Show heading (title)",
     show_title_icon: "Show the integration icon next to the title",
     show_devices: "Show category 'Devices'", show_battery: "Show category 'Battery'", show_updates: "Show category 'Updates'",
-    show_groups: "Show category 'Groups'", show_bindings: "Show category 'Bindings'", show_bridge: "Show category 'Bridge'",
+    show_groups: "Show category 'Groups'", show_bindings: "Show category 'Bindings'", show_bridge: "Show category 'Settings'", show_statistics: "Show category 'Statistics'",
     show_network: "Show category 'Network'", default_tab: "Show on open",
     max_rows: "Max. rows per list (0 = all)", zoom: "Card zoom factor (e.g. for wall tablets)",
     show_stats: "Show statistic chips (devices/offline/battery/updates)", show_images: "Show device images from zigbee2mqtt.io",
@@ -5594,9 +5929,6 @@ const EDITOR_I18N = {
     c_color_live_banner: "Banner background (pairing, firmware job)", cat_icon: "Icon of category '{t}'",
     cat_note: "Default: follows the tab color (active/inactive) – can be fixed here regardless of the tab state. Also colors the row icons of the category.",
     // Experimentell (seit 1.4.0)
-    sec_experimental: "Experimental",
-    show_experimental: "Show experimental features",
-    h_show_experimental: "Untested features ({n} available). Only takes effect if the main switch in the integration options is on and the feature is switched on in the card (gear → Experimental).",
     list_columns: "Device list columns (experimental)",
     h_list_columns: "Automatic adapts the columns to the width; narrow cards keep a single column.",
     cols_auto: "Automatic",
@@ -5605,7 +5937,7 @@ const EDITOR_I18N = {
     title: "Titel", entry_id: "Instantie (stick)", show_title: "Kop (titel) tonen",
     show_title_icon: "Pictogram van de integratie naast de titel tonen",
     show_devices: "Categorie 'Apparaten' tonen", show_battery: "Categorie 'Batterij' tonen", show_updates: "Categorie 'Updates' tonen",
-    show_groups: "Categorie 'Groepen' tonen", show_bindings: "Categorie 'Bindings' tonen", show_bridge: "Categorie 'Bridge' tonen",
+    show_groups: "Categorie 'Groepen' tonen", show_bindings: "Categorie 'Bindings' tonen", show_bridge: "Categorie 'Instellingen' tonen", show_statistics: "Categorie 'Statistieken' tonen",
     show_network: "Categorie 'Netwerk' tonen", default_tab: "Tonen bij openen",
     max_rows: "Max. regels per lijst (0 = alle)", zoom: "Zoomfactor van de kaart (bijv. voor wandtablets)",
     show_stats: "Statistiekchips (apparaten/offline/batterij/updates) tonen", show_images: "Apparaatafbeeldingen van zigbee2mqtt.io tonen",
@@ -5635,9 +5967,6 @@ const EDITOR_I18N = {
     c_color_live_banner: "Bannerachtergrond (pairing, firmwareopdracht)", cat_icon: "Pictogram categorie '{t}'",
     cat_note: "Standaard: volgt de tabkleur (actief/inactief) – hier los van de tabstatus in te stellen. Kleurt ook de regelpictogrammen van de categorie.",
     // Experimentell (seit 1.4.0)
-    sec_experimental: "Experimenteel",
-    show_experimental: "Experimentele functies tonen",
-    h_show_experimental: "Niet-geteste functies ({n} beschikbaar). Werkt alleen als de hoofdschakelaar in de opties van de integratie aan staat en de functie op de kaart (tandwiel → Experimenteel) is ingeschakeld.",
     list_columns: "Kolommen van de apparatenlijst (experimenteel)",
     h_list_columns: "Automatisch past de kolommen aan de breedte aan; op smalle kaarten blijft het één kolom.",
     cols_auto: "Automatisch",
@@ -5646,7 +5975,7 @@ const EDITOR_I18N = {
     title: "Titre", entry_id: "Instance (clé)", show_title: "Afficher l'en-tête (titre)",
     show_title_icon: "Afficher l'icône de l'intégration à côté du titre",
     show_devices: "Afficher la catégorie « Appareils »", show_battery: "Afficher la catégorie « Batterie »", show_updates: "Afficher la catégorie « Mises à jour »",
-    show_groups: "Afficher la catégorie « Groupes »", show_bindings: "Afficher la catégorie « Bindings »", show_bridge: "Afficher la catégorie « Bridge »",
+    show_groups: "Afficher la catégorie « Groupes »", show_bindings: "Afficher la catégorie « Bindings »", show_bridge: "Afficher la catégorie « Paramètres »", show_statistics: "Afficher la catégorie « Statistiques »",
     show_network: "Afficher la catégorie « Réseau »", default_tab: "Afficher à l'ouverture",
     max_rows: "Lignes max. par liste (0 = toutes)", zoom: "Facteur de zoom de la carte (p. ex. pour tablettes murales)",
     show_stats: "Afficher les puces de statistiques (appareils/hors ligne/batterie/mises à jour)", show_images: "Afficher les images des appareils depuis zigbee2mqtt.io",
@@ -5676,9 +6005,6 @@ const EDITOR_I18N = {
     c_color_live_banner: "Fond de la bannière (appairage, tâche de firmware)", cat_icon: "Icône de la catégorie « {t} »",
     cat_note: "Par défaut : suit la couleur de l'onglet (actif/inactif) – réglable ici indépendamment de l'état de l'onglet. Colore aussi les icônes de ligne de la catégorie.",
     // Experimentell (seit 1.4.0)
-    sec_experimental: "Expérimental",
-    show_experimental: "Afficher les fonctions expérimentales",
-    h_show_experimental: "Fonctions non testées ({n} disponibles). N'agit que si l'interrupteur principal des options de l'intégration est activé et que la fonction est activée dans la carte (roue dentée → Expérimental).",
     list_columns: "Colonnes de la liste d'appareils (expérimental)",
     h_list_columns: "Automatique adapte les colonnes à la largeur ; sur les cartes étroites, il reste une seule colonne.",
     cols_auto: "Automatique",
@@ -5687,7 +6013,7 @@ const EDITOR_I18N = {
     title: "Título", entry_id: "Instancia (stick)", show_title: "Mostrar encabezado (título)",
     show_title_icon: "Mostrar el icono de la integración junto al título",
     show_devices: "Mostrar categoría 'Dispositivos'", show_battery: "Mostrar categoría 'Batería'", show_updates: "Mostrar categoría 'Actualizaciones'",
-    show_groups: "Mostrar categoría 'Grupos'", show_bindings: "Mostrar categoría 'Bindings'", show_bridge: "Mostrar categoría 'Bridge'",
+    show_groups: "Mostrar categoría 'Grupos'", show_bindings: "Mostrar categoría 'Bindings'", show_bridge: "Ajustesrar categoría 'Ajustes'", show_statistics: "Mostrar categoría 'Estadísticas'",
     show_network: "Mostrar categoría 'Red'", default_tab: "Mostrar al abrir",
     max_rows: "Máx. filas por lista (0 = todas)", zoom: "Factor de zoom de la tarjeta (p. ej. para tabletas de pared)",
     show_stats: "Mostrar chips de estadísticas (dispositivos/sin conexión/batería/actualizaciones)", show_images: "Mostrar imágenes de dispositivos de zigbee2mqtt.io",
@@ -5717,9 +6043,6 @@ const EDITOR_I18N = {
     c_color_live_banner: "Fondo del banner (emparejamiento, tarea de firmware)", cat_icon: "Icono de la categoría '{t}'",
     cat_note: "Predeterminado: sigue el color de la pestaña (activa/inactiva); aquí se puede fijar independientemente del estado. También colorea los iconos de fila de la categoría.",
     // Experimentell (seit 1.4.0)
-    sec_experimental: "Experimental",
-    show_experimental: "Mostrar funciones experimentales",
-    h_show_experimental: "Funciones no probadas ({n} disponibles). Solo actúa si el interruptor principal de las opciones de la integración está activado y la función está activada en la tarjeta (engranaje → Experimental).",
     list_columns: "Columnas de la lista de dispositivos (experimental)",
     h_list_columns: "Automático adapta las columnas al ancho; en tarjetas estrechas queda una sola columna.",
     cols_auto: "Automático",
@@ -5728,7 +6051,7 @@ const EDITOR_I18N = {
     title: "Titlu", entry_id: "Instanță (stick)", show_title: "Afișează antetul (titlul)",
     show_title_icon: "Afișează pictograma integrării lângă titlu",
     show_devices: "Afișează categoria „Dispozitive”", show_battery: "Afișează categoria „Baterie”", show_updates: "Afișează categoria „Actualizări”",
-    show_groups: "Afișează categoria „Grupuri”", show_bindings: "Afișează categoria „Legături”", show_bridge: "Afișează categoria „Bridge”",
+    show_groups: "Afișează categoria „Grupuri”", show_bindings: "Afișează categoria „Legături”", show_bridge: "Afișează categoria „Setări”", show_statistics: "Afișează categoria „Statistici”",
     show_network: "Afișează categoria „Rețea”", default_tab: "Afișat la deschidere",
     max_rows: "Rânduri max. per listă (0 = toate)", zoom: "Factor de zoom al cardului (de ex. pentru tablete de perete)",
     show_stats: "Afișează chip-urile de statistici (dispozitive/offline/baterie/actualizări)", show_images: "Afișează imaginile dispozitivelor de pe zigbee2mqtt.io",
@@ -5758,9 +6081,6 @@ const EDITOR_I18N = {
     c_color_live_banner: "Fundalul bannerului (asociere, sarcină firmware)", cat_icon: "Pictograma categoriei „{t}”",
     cat_note: "Implicit: urmează culoarea filei (activă/inactivă) – aici se poate fixa independent de starea filei. Colorează și pictogramele de rând ale categoriei.",
     // Experimentell (seit 1.4.0)
-    sec_experimental: "Experimental",
-    show_experimental: "Afișează funcțiile experimentale",
-    h_show_experimental: "Funcții netestate ({n} disponibile). Are efect doar dacă comutatorul principal din opțiunile integrării este activat și funcția este activată în card (roată dințată → Experimental).",
     list_columns: "Coloanele listei de dispozitive (experimental)",
     h_list_columns: "Automat adaptează coloanele la lățime; pe carduri înguste rămâne o singură coloană.",
     cols_auto: "Automat",
@@ -5769,7 +6089,7 @@ const EDITOR_I18N = {
     title: "Titolo", entry_id: "Istanza (chiavetta)", show_title: "Mostra l'intestazione (titolo)",
     show_title_icon: "Mostra l'icona dell'integrazione accanto al titolo",
     show_devices: "Mostra la categoria “Dispositivi”", show_battery: "Mostra la categoria “Batteria”", show_updates: "Mostra la categoria “Aggiornamenti”",
-    show_groups: "Mostra la categoria “Gruppi”", show_bindings: "Mostra la categoria “Associazioni”", show_bridge: "Mostra la categoria “Bridge”",
+    show_groups: "Mostra la categoria “Gruppi”", show_bindings: "Mostra la categoria “Associazioni”", show_bridge: "Impostazionira la categoria “Impostazioni”", show_statistics: "Mostra la categoria “Statistiche”",
     show_network: "Mostra la categoria “Rete”", default_tab: "Mostrata all'apertura",
     max_rows: "Righe max. per elenco (0 = tutte)", zoom: "Fattore di zoom della scheda (ad es. per tablet a muro)",
     show_stats: "Mostra i chip delle statistiche (dispositivi/offline/batteria/aggiornamenti)", show_images: "Mostra le immagini dei dispositivi da zigbee2mqtt.io",
@@ -5799,9 +6119,6 @@ const EDITOR_I18N = {
     c_color_live_banner: "Sfondo del banner (abbinamento, operazione firmware)", cat_icon: "Icona della categoria “{t}”",
     cat_note: "Predefinito: segue il colore della categoria (attiva/inattiva) – qui si può fissare indipendentemente dal suo stato. Colora anche le icone delle righe della categoria.",
     // Experimentell (seit 1.4.0)
-    sec_experimental: "Sperimentale",
-    show_experimental: "Mostra le funzioni sperimentali",
-    h_show_experimental: "Funzioni non verificate ({n} disponibili). Ha effetto solo se l'interruttore principale nelle opzioni dell'integrazione è attivo e la funzione è attivata nella scheda (ingranaggio → Sperimentale).",
     list_columns: "Colonne dell'elenco dispositivi (sperimentale)",
     h_list_columns: "Automatico adatta le colonne alla larghezza; sulle schede strette resta una sola colonna.",
     cols_auto: "Automatico",
@@ -5810,7 +6127,7 @@ const EDITOR_I18N = {
     title: "Наслов", entry_id: "Инстанца (Стик)", show_title: "Прикажи наслов (Title)",
     show_title_icon: "Прикажи икону интеграције поред наслова",
     show_devices: "Прикажи категорију „Уређаји”", show_battery: "Прикажи категорију „Батерија”", show_updates: "Прикажи категорију „Ажурирања”",
-    show_groups: "Прикажи категорију „Групе”", show_bindings: "Прикажи категорију „Повезивања”", show_bridge: "Прикажи категорију „Мост”",
+    show_groups: "Прикажи категорију „Групе”", show_bindings: "Прикажи категорију „Повезивања”", show_bridge: "Прикажи категорију „Подешавања”", show_statistics: "Прикажи категорију „Статистика”",
     show_network: "Прикажи категорију „Мрежа”", default_tab: "Прикажи при отварању",
     max_rows: "Макс. редова по листи (0 = све)", zoom: "Фактор зумирања картице (нпр. за зидне таблете)",
     show_stats: "Прикажи чипове са статистиком (Уређаји/Ван мреже/Батерија/Ажурирања)", show_images: "Прикажи слике уређаја са zigbee2mqtt.io",
@@ -5840,9 +6157,6 @@ const EDITOR_I18N = {
     c_color_live_banner: "Позадина банера уживо (упаривање, задатак фирмвера)", cat_icon: "Иконица категорије „{t}”",
     cat_note: "Подразумевано: прати боју језичка (активан/неактиван) – овде се може трајно поставити независно од статуса језичка. Такође боји и иконице редова те категорије.",
     // Experimentell (seit 1.4.0)
-    sec_experimental: "Експериментално",
-    show_experimental: "Прикажи експерименталне функције",
-    h_show_experimental: "Непроверене функције (доступно их је: {n}). Има ефекта само ако је главни прекидач у опцијама интеграције укључен и ако је функција активирана на самој картици (Зупчаник → Експериментално).",
     list_columns: "Колоне листе уређаја (експериментално)",
     h_list_columns: "Опција „Аутоматски” прилагођава број колона ширини екрана; на уским картицама приказ остаје у једној колони.",
     cols_auto: "Аутоматски",
@@ -5851,7 +6165,7 @@ const EDITOR_I18N = {
     title: "Naslov", entry_id: "Instanca (Stik)", show_title: "Prikaži naslov (Title)",
     show_title_icon: "Prikaži ikonu integracije pored naslova",
     show_devices: "Prikaži kategoriju „Uređaji”", show_battery: "Prikaži kategoriju „Baterija”", show_updates: "Prikaži kategoriju „Ažuriranja”",
-    show_groups: "Prikaži kategoriju „Grupe”", show_bindings: "Prikaži kategoriju „Povezivanja”", show_bridge: "Prikaži kategoriju „Most”",
+    show_groups: "Prikaži kategoriju „Grupe”", show_bindings: "Prikaži kategoriju „Povezivanja”", show_bridge: "Prikaži kategoriju „Podešavanja”", show_statistics: "Prikaži kategoriju „Statistika”",
     show_network: "Prikaži kategoriju „Mreža”", default_tab: "Prikaži pri otvaranju",
     max_rows: "Maks. redova po listi (0 = sve)", zoom: "Faktor zumiranja kartice (npr. za zidne tablete)",
     show_stats: "Prikaži čipove sa statistikom (Uređaji/van mreže/Baterija/Ažuriranja)", show_images: "Prikaži slike uređaja sa zigbee2mqtt.io",
@@ -5881,9 +6195,6 @@ const EDITOR_I18N = {
     c_color_live_banner: "Pozadina banera uživo (uparivanje, zadatak firmvera)", cat_icon: "Ikonica kategorije „{t}”",
     cat_note: "Podrazumevano: prati boju jezička (aktivan/neaktivan) – ovde se može trajno postaviti nezavisno od statusa jezička. Takođe boji i ikonice redova te kategorije.",
     // Experimentell (seit 1.4.0)
-    sec_experimental: "Eksperimentalno",
-    show_experimental: "Prikaži eksperimentalne funkcije",
-    h_show_experimental: "Neproverene funkcije (dostupno ih je: {n}). Ima efekta samo ako je glavni prekidač u opcijama integracije uključen i ako je funkcija aktivirana na samoj kartici (Zupčanik → Eksperimentalno).",
     list_columns: "Kolone liste uređaja (eksperimentalno)",
     h_list_columns: "Opcija „Automatski” prilagođava broj kolona širini ekrana; na uskim karticama prikaz ostaje u jednoj koloni.",
     cols_auto: "Automatski",
@@ -5942,6 +6253,7 @@ function buildEditorSchema(lang, instances, config) {
       bool("show_groups"),
       bool("show_bindings"),
       bool("show_network"),
+      bool("show_statistics"),
       bool("show_bridge"),
       {
         name: "default_tab",
@@ -5967,6 +6279,7 @@ function buildEditorSchema(lang, instances, config) {
         selector: { select: { mode: "dropdown", options: GROUP_BY_OPTIONS.map((o) => ({ value: o.value, label: tl(o.label) })) } },
       },
       bool("show_filters"),
+      { name: "list_columns", selector: { select: { mode: "dropdown", options: LIST_COLUMNS_VALUES.map((v) => ({ value: v, label: v === "auto" ? editorText(lang, "cols_auto") : v })) } } },
       section("sec_columns", "mdi:view-column", false, [
         bool("show_model"),
         bool("show_vendor"),
@@ -5980,13 +6293,6 @@ function buildEditorSchema(lang, instances, config) {
     ]),
     section("sec_edit", "mdi:pencil-lock", false, [bool("read_only"), bool("show_pairing")]),
     section("sec_network", "mdi:graph-outline", false, [bool("show_network_link"), { name: "network_url", selector: { text: {} } }]),
-    // Experimentell: der Schalter steht immer da; die Felder der Funktionen erscheinen erst, wenn er an ist
-    section("sec_experimental", "mdi:flask-outline", false, [
-      bool("show_experimental"),
-      ...(config?.show_experimental === true
-        ? [{ name: "list_columns", selector: { select: { mode: "dropdown", options: LIST_COLUMNS_VALUES.map((v) => ({ value: v, label: v === "auto" ? editorText(lang, "cols_auto") : v })) } } }]
-        : []),
-    ]),
     // "Farben" wird nativ von Zigbee2MqttManagerCardEditor._buildColorSection() gerendert.
   ];
 }
@@ -6129,14 +6435,12 @@ class Zigbee2MqttManagerCardEditor extends HTMLElement {
     // "Automatisch" ist im Dropdown ein Platzhalter und wird als leerer Wert gespeichert
     if (value.entry_id === AUTO_INSTANCE || value.entry_id === undefined || value.entry_id === null) value.entry_id = "";
     this._config = value;
-    if (this._form && (value.show_experimental === true) !== this._expShown) this._form.schema = this._schema();
     this._fire();
   }
 
   // Formulardaten: leere Instanz als "Automatisch" anzeigen, sobald das Dropdown aktiv ist
-  // Schema des Formulars; die Felder der experimentellen Funktionen hängen von show_experimental ab
+  // Schema des Formulars
   _schema() {
-    this._expShown = this._config?.show_experimental === true;
     return buildEditorSchema(this._elang, this._instances, this._config);
   }
 

@@ -49,7 +49,7 @@
     "step": {
       "init": {
         "title": "Zigbee2MQTT Manager – instellingen",
-        "description": "Geïnstalleerde versie: **{version}**\n\nBase-topic van deze instantie: **{base_topic}**\n\n{update_info}",
+        "description": "Geïnstalleerde versie: **{version}**\n\nBase-topic van deze instantie: **{base_topic}**\n\n{update_info}\n\nFeedback en wensen: {feedback_url}",
         "data": {
           "low_battery_threshold": "Drempel voor „batterij laag” (%)",
           "critical_battery_threshold": "Drempel voor „batterij kritiek” (%)",
@@ -62,8 +62,7 @@
           "problem_include_stale": "„Lang niets gehoord” telt als storing",
           "sidebar_panel": "Item in de zijbalk",
           "sidebar_title": "Naam in de zijbalk",
-          "network_url": "Adres van de netwerkkaart (optioneel)",
-          "experimental_enabled": "Experimentele functies tonen"
+          "network_url": "Adres van de netwerkkaart (optioneel)"
         },
         "data_description": {
           "critical_battery_threshold": "Moet kleiner dan of gelijk aan de drempel voor „batterij laag” zijn.",
@@ -76,8 +75,7 @@
           "problem_include_stale": "De sensor „Storing” gaat ook aan als een apparaat langer dan de ingestelde tijd stil is. Pas op bij apparaten die zelden zenden.",
           "sidebar_panel": "Toont de kaart als eigen pagina in de zijbalk (alleen voor beheerders), zodat er geen eigen dashboard nodig is.",
           "sidebar_title": "Naam van het item in de zijbalk (standaard: „Zigbee2MQTT Manager”). Handig als daar ook de Z2M-app met hetzelfde pictogram staat. Werkt direct.",
-          "network_url": "Waar de knop „Netwerk” naartoe leidt, bijvoorbeeld de netwerkkaart van je Zigbee2MQTT-interface (http://… of een pad zoals /hassio/ingress/…). Laat leeg om het adres uit de Z2M-configuratie of de Zigbee2MQTT-zijbalk-app te gebruiken.",
-          "experimental_enabled": "Schakelt niet-geteste functies vrij (numerieke waarden bewerken, apparatenlijst met meerdere kolommen). Standaard uit. Elke functie schakel je daarna apart in op de kaart onder Instellingen → Experimenteel; de kaart moet ook “Experimentele functies tonen” aan hebben."
+          "network_url": "Waar de knop „Netwerk” naartoe leidt, bijvoorbeeld de netwerkkaart van je Zigbee2MQTT-interface (http://… of een pad zoals /hassio/ingress/…). Laat leeg om het adres uit de Z2M-configuratie of de Zigbee2MQTT-zijbalk-app te gebruiken."
         }
       }
     },

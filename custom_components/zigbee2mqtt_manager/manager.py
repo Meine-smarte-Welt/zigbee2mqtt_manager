@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 09e196481a4b05d8b477888ef917ac614caaf7ee213bcdd822dae62741dde7a6
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 3b5ccf73c6a646c116461226368787d546a3adff99b3521296d0239e7276fcd2
 """Hält den Zustand der Zigbee2MQTT-Bridge und sendet Befehle per MQTT."""
 
 from __future__ import annotations
@@ -24,11 +24,11 @@ from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import (
+    CONF_EXPERIMENTAL,
+    CONF_EXPERIMENTAL_FEATURES,
     APP_UPDATE_CHECK_INTERVAL,
     CONF_BASE_TOPIC,
     CONF_CRITICAL_BATTERY,
-    CONF_EXPERIMENTAL,
-    CONF_EXPERIMENTAL_FEATURES,
     CONF_FIRE_EVENTS,
     CONF_LOW_BATTERY,
     CONF_NETWORK_URL,
@@ -1589,45 +1589,25 @@ class Z2MManager:
         self._nc_write_options(None, {nc_type: enabled})
 
     # ------------------------------------------------------------------
-    # Experimentelle Funktionen (ungeprüft, standardmäßig aus, siehe EXPERIMENTELL.md)
+    # Experimentelle Funktionen (noch nicht bestätigt, immer aktiv, siehe EXPERIMENTELL.md)
     # ------------------------------------------------------------------
     @property
     def experimental_enabled(self) -> bool:
-        """Hauptschalter (Optionen-Dialog). Aus = Backend still, Karte zeigt nichts davon."""
-        return self.entry.options.get(CONF_EXPERIMENTAL) is True
+        """Seit 1.6.0 immer an; gespeicherte Schalterwerte früherer Versionen werden ignoriert."""
+        return True
 
     def experimental_active(self, key: str) -> bool:
-        """True, wenn der Hauptschalter und der Schalter dieser Funktion eingeschaltet sind."""
-        if key not in EXPERIMENTAL_KEYS or not self.experimental_enabled:
-            return False
-        chosen = self.entry.options.get(CONF_EXPERIMENTAL_FEATURES)
-        return isinstance(chosen, dict) and chosen.get(key) is True
+        return key in EXPERIMENTAL_KEYS
 
     def _experimental_snapshot(self) -> dict[str, Any]:
-        """Für die Karte: Hauptschalter und (nur wenn an) die Funktionen mit Schalterstand."""
-        if not self.experimental_enabled:
-            return {"enabled": False, "features": []}
-        return {
-            "enabled": True,
-            "features": [
-                {**f, "enabled": self.experimental_active(f["key"])}
-                for f in EXPERIMENTAL_FEATURES
-            ],
-        }
+        return {"enabled": True, "features": [{**f, "enabled": True} for f in EXPERIMENTAL_FEATURES]}
 
     async def async_experimental_set_feature(self, feature: Any, enabled: Any) -> None:
+        """Bleibt für ältere Karten im Browser-Cache erhalten, ändert aber nichts mehr."""
         if feature not in EXPERIMENTAL_KEYS:
             raise ValueError(f"Unbekannte experimentelle Funktion: {feature}")
         if not isinstance(enabled, bool):
             raise ValueError("Ungültiger Wert für die experimentelle Funktion")
-        if not self.experimental_enabled:
-            raise ValueError("Experimentelle Funktionen sind nicht aktiviert")
-        options = dict(self.entry.options)
-        current = options.get(CONF_EXPERIMENTAL_FEATURES)
-        merged = dict(current) if isinstance(current, dict) else {}
-        merged[feature] = enabled
-        options[CONF_EXPERIMENTAL_FEATURES] = merged
-        self.hass.config_entries.async_update_entry(self.entry, options=options)
 
     # ------------------------------------------------------------------
     # Details auf Anforderung (Optionen-Schema, Entitäten)

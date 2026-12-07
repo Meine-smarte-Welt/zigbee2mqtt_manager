@@ -12,6 +12,7 @@ Beheer Zigbee2MQTT zonder Home Assistant te verlaten: apparaten, batterijen, fir
 ## Inhoud
 
 - [Functies](#functies)
+- [Nieuw in 1.6.0](#nieuw-in-160)
 - [Nieuw in 1.5.1](#nieuw-in-151)
 - [Nieuw in 1.5.0](#nieuw-in-150)
 - [Nieuw in 1.4.0](#nieuw-in-140)
@@ -72,6 +73,14 @@ Verdere punten:
 - **Zoom:** `zoom` schaalt de hele kaart.
 - **Talen:** Duits, Engels, Nederlands, Frans en Spaans (volgens de taal van Home Assistant).
 - **Diagnose-download** met geanonimiseerde namen en IEEE-adressen.
+
+## Nieuw in 1.6.0
+
+- **Experimentele functies zijn altijd zichtbaar en actief.** De hoofdschakelaar, `show_experimental` en de schakelaars per functie vervallen; opgeslagen waarden worden genegeerd. Dit vervangt de beschrijving onder “Nieuw in 1.4.0”.
+- **Label “Experimenteel”** met vinkje (werkt) en kruis (probleem); alle experimentele functies staan onder **Instellingen** en in [EXPERIMENTELL.md](EXPERIMENTELL.md) (Duits).
+- Het tabblad **Bridge** heet nu **Instellingen**, met feedback, wensen, categorieën en “Meine smarte Welt”.
+- **Statistieken** is een gewoon tabblad (`show_statistics`). Brede kaarten tonen meerdere kolommen (`list_columns: 1` zet dit uit).
+- **Getalwaarden instellen** vraagt nu eerst om bevestiging.
 
 ## Nieuw in 1.5.1
 
@@ -363,6 +372,7 @@ Alle schrijfacties (hernoemen, opties, functies omzetten, verwijderen, firmware,
 
 | Versie | Wijzigingen |
 |---|---|
+| **1.6.0** | Experimentele functies altijd zichtbaar, vinkje en kruis voor feedback, tabblad “Instellingen”, `show_statistics`, bevestiging bij getalwaarden. |
 | **1.5.1** | Opgelost: statistiek toont **Onbekend** en een hint over beschikbaarheid in plaats van alleen "0 online, 0 offline"; **Foto maken** opent op Android de cameraweergave; **Functies (Expose)** zonder tweede schuifbalk en met leesbaar label bij getalvelden. |
 | **1.5.0** | Opgelost: **netwerkkaart** volgt de gemelde ouders (issue #31). Getallen met **schuifregelaar en directe invoer**, ook negatief (issue #26). Nieuw (experimenteel): tab **Statistiek**, **eigen apparaatafbeeldingen** (upload of camera). Nieuw: pictogram **`zmm:logo`**. Overgenomen: Servisch in de kaart (PR #29), Roemeense README (PR #30). |
 | **1.4.0** | Nieuw (experimenteel, standaard uit): **getalwaarden** van schrijfbare functies instellen in de pop-up (issue #26) en **apparatenlijst in meerdere kolommen** (issue #24); hoofdschakelaar, kaartsleutel `show_experimental` en schakelaar per functie (zie `EXPERIMENTELL.md`). Nieuw: taal **Italiaans** (PR #25, Salvatore Scalzi), **Servisch** in het Notification Center (PR #28, Brano). |
@@ -382,19 +392,27 @@ Elk `.py`-, `.js`- en `.yaml`-bestand heeft op de eerste regel een SHA-256-hash 
 
 | Bestand | SHA-256 |
 |---|---|
-| `custom_components/zigbee2mqtt_manager/manifest.json` | `e391b66993328473e0d5be2f2e55e1a9acbc9d64790852f4e4099f7fe14577a7` |
-| `custom_components/zigbee2mqtt_manager/strings.json` | `aeccde74558be3f9956f75012d6b641a2dcfc767820ec94238484738431c6771` |
+| `custom_components/zigbee2mqtt_manager/manifest.json` | `b3ad9eb0c917d1710af913b707336ad31d2026904c460ef755178d04fb5d8fd0` |
+| `custom_components/zigbee2mqtt_manager/strings.json` | `8e2b01d215a0f00f2e7d2a5465b4e05287bcb7d25047a709dd378bbbc130d895` |
 | `custom_components/zigbee2mqtt_manager/icons.json` | `7edb380606df1bfbae5954235fcab84bed87d0b0d5a1c40834653dbd1a7c3d7e` |
-| `custom_components/zigbee2mqtt_manager/translations/de.json` | `aeccde74558be3f9956f75012d6b641a2dcfc767820ec94238484738431c6771` |
-| `custom_components/zigbee2mqtt_manager/translations/en.json` | `156ed4810d8669cf7902636b448d67324f0bb62c5fc126e4d8fa31abf7c8447c` |
-| `custom_components/zigbee2mqtt_manager/translations/nl.json` | `9e43b07849b258ef69c4b3f82c2d4998c1c95ef4c85932d1621cfefcf8a21762` |
-| `custom_components/zigbee2mqtt_manager/translations/fr.json` | `71149bccf71eb7dc0f76c7e5c5f8b481fff648788df480919e54378d29d758f0` |
-| `custom_components/zigbee2mqtt_manager/translations/es.json` | `b9de6d40aa8a6d9c905843f26e332055584c14dde4e98b27cb8caa8bf2898166` |
-| `custom_components/zigbee2mqtt_manager/translations/sr.json` | `53a6c405a41276e4215524df283f8c296290c67563c5748c1989f058432f007a` |
-| `custom_components/zigbee2mqtt_manager/translations/ro.json` | `d01f64e5b3e368d0fe8a684cf22279159d851a58ef72d484da487bd045dc6582` |
-| `custom_components/zigbee2mqtt_manager/translations/it.json` | `8983ec8962217c1985769261a9c3e64cb2842b005c9045613e44c918cbe5ec38` |
-| `custom_components/zigbee2mqtt_manager/translations/sr-Latn.json` | `6d156b4dee22f211910aad8e591bfe62952337d5e4b2e470a79617db234a31e7` |
+| `custom_components/zigbee2mqtt_manager/translations/de.json` | `8e2b01d215a0f00f2e7d2a5465b4e05287bcb7d25047a709dd378bbbc130d895` |
+| `custom_components/zigbee2mqtt_manager/translations/en.json` | `6b0ea4a19cb342cfcf85a2e7c2d2f7740b5a279615bf22b03a16822fb4df55f1` |
+| `custom_components/zigbee2mqtt_manager/translations/nl.json` | `b95b3a6de01432d8489034233acb31d2f2f9ece4177e26ad74d3f58853eaec43` |
+| `custom_components/zigbee2mqtt_manager/translations/fr.json` | `647237d11b75e524dce617b90f9e364d45f9bf0ac0c709d8d80e8994b03bd06b` |
+| `custom_components/zigbee2mqtt_manager/translations/es.json` | `721a83e69d1ebf8024bc36246552b7b03faf039b384993cc0b46bc1840b934a0` |
+| `custom_components/zigbee2mqtt_manager/translations/sr.json` | `6dee411c70c2dabc5f7a2d4bd82a8720c1a7fc92cae8a5ef3930b3d5aebaa390` |
+| `custom_components/zigbee2mqtt_manager/translations/ro.json` | `8a5ad3a3041edf8e9e15a64b09d0f618313369edf567dd03f64167f009fa768c` |
+| `custom_components/zigbee2mqtt_manager/translations/it.json` | `a046d5564256689bba98b0b7faffbf013834a3e6c3fed9d94107c403f359f3d1` |
+| `custom_components/zigbee2mqtt_manager/translations/sr-Latn.json` | `66161f887d877b9b0d10853cab4d8a1c47767069789a1d597dbb8d42a430b55d` |
 | `hacs.json` | `8939982e245783f7a41fb7f76e3da661b7250b5cec9385085ab68f19cea5cfda` |
+
+## Privacy en feedback
+
+Zonder klik wordt niets verzonden. Het vinkje toont eerst wat er wordt verzonden (project, versie, functie, Home Assistant-versie) en stuurt dit naar https://feedback.meinesmartewelt.de/. Het venster voor problemen, feedback en wensen laadt de pagina op feedback.meinesmartewelt.de pas na een klik; die gegevens staan in het adres. Persoonlijke hulp: [mijn tickets](https://meinesmartewelt.de/meine-tickets).
+
+## Meine smarte Welt
+
+Volgen steunt mijn werk: [YouTube](https://www.youtube.com/@meinesmartewelt) · [Facebook](https://www.facebook.com/meinesmartewelt) · [Instagram](https://www.instagram.com/meinesmartewelt) · [TikTok](https://www.tiktok.com/@meinesmartewelt) · [GitHub](https://github.com/meine-smarte-welt) · [Blog](https://meinesmartewelt.de)
 
 ## Licentie
 
