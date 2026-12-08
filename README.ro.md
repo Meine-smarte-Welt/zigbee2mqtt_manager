@@ -20,6 +20,7 @@ Administrează Zigbee2MQTT fără să părăsești Home Assistant: dispozitive, 
 ## Cuprins
 
 - [Funcții](#funcții)
+- [Noutăți în 1.6.1](#noutăți-în-161)
 - [Noutăți în 1.6.0](#noutăți-în-160)
 - [Noutăți în 1.5.1](#noutăți-în-151)
 - [Noutăți în 1.5.0](#noutăți-în-150)
@@ -56,6 +57,11 @@ Alte funcții:
 - **Zoom:** `zoom` scalează întregul card.
 - **Limbi:** germană, engleză, olandeză, franceză, spaniolă, italiană, sârbă și **română** (conform limbii Home Assistant).
 - **Descărcare diagnostic** cu nume și adrese IEEE anonimizate.
+
+## Noutăți în 1.6.1
+
+- **Cinci funcții sunt acum verificate:** setarea valorilor numerice, imagini proprii, listă pe mai multe coloane, statistici, arborele rețelei. **Rămân experimentale:** ascunderea categoriilor, Notification Center, broker MQTT extern.
+- **Ascunderea etichetei după feedback (issue #32):** la funcțiile experimentale, eticheta dispare după feedbackul tău, per utilizator Home Assistant și versiune. Rămân listate la **Setări**.
 
 ## Noutăți în 1.6.0
 
@@ -147,6 +153,7 @@ Lista completă a opțiunilor, serviciile, evenimentele pentru automatizări, se
 
 | Versiune | Modificări |
 |---|---|
+| **1.6.1** | Cinci funcții verificate, trei încă experimentale; eticheta dispare după feedback (issue #32). |
 | **1.6.0** | Funcții experimentale mereu vizibile, bifă și cruce, fila „Setări”, confirmare pentru valori numerice. |
 | **1.5.1** | Corectat: statistici cu **Necunoscut** și indiciu despre disponibilitate; **Fotografiere** deschide camera pe Android; **Funcții (Expose)** fără a doua bară de derulare. |
 | **1.5.0** | Corectat: harta rețelei urmează părinții raportați (#31). Valori numerice cu cursor și introducere directă, inclusiv negative (#26). Nou (experimental): **Statistici**, **imagini ale dispozitivelor** (încărcare sau cameră). Nou: pictograma `zmm:logo`. Preluate: sârbă în card (#29), README în română (#30). |

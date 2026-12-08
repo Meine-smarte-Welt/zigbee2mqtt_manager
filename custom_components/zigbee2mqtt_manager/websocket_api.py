@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): de3ce106328656df06dd32ad3411831dc2e5bacc9897382b2b93abf052fefc5c
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): f64efa9f198f6a889442bfd375fd29348ca82decd6185460999b3eead18ea0c8
 """WebSocket-API zwischen Lovelace-Karte und Integration."""
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from homeassistant.components import websocket_api
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant, callback
 
-from .const import DOMAIN, EXPERIMENTAL_KEYS, WS_ACTION, WS_IMAGES, WS_SUBSCRIBE
+from .const import DOMAIN, LEGACY_FEATURE_KEYS, WS_ACTION, WS_IMAGES, WS_SUBSCRIBE
 from .manager import Z2MManager
 from .nc_catalog import NC_TYPE_IDS
 
@@ -157,7 +157,7 @@ async def ws_details(
         vol.Optional("value"): vol.Any(str, bool, int, float, dict),
         vol.Optional("enabled"): bool,
         vol.Optional("nc_type"): vol.In(NC_TYPE_IDS),
-        vol.Optional("feature"): vol.In(EXPERIMENTAL_KEYS),
+        vol.Optional("feature"): vol.In(LEGACY_FEATURE_KEYS),
         vol.Optional("image"): str,
         vol.Optional("thumb"): str,
     }

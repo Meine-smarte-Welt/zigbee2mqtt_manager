@@ -1,4 +1,4 @@
-// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 10839aba766c24c881b46a2ce779393a8d863ea37c3adbc8494e64a10d12e5b1
+// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): b52b690f3f038a822e6a623794a8ed22a6670799bc1618b68558ff5d4106daaa
 /**
  * zigbee2mqtt-manager-card
  * -------------------------
@@ -50,7 +50,7 @@
  * Kartentyp: custom:zigbee2mqtt-manager-card
  */
 
-const CARD_VERSION = "1.6.0";
+const CARD_VERSION = "1.6.1";
 
 // Logo als Symbol "zmm:logo": eigener Symbolsatz für Home Assistant (nutzbar in jedem ha-icon,
 // Symbolauswahl, Dashboards, Skripten). Der Satz "mdi:" selbst ist fest in Home Assistant eingebaut
@@ -354,17 +354,14 @@ function withDefaults(config) {
 }
 
 // Experimentelle Funktionen (noch nicht bestätigt): immer sichtbar und aktiv, mit Badge. Schlüsselgleich mit
-// EXPERIMENTAL_FEATURES in const.py. Beschreibung: EXPERIMENTELL.md.
+// EXPERIMENTAL_FEATURES in const.py. Eintrag: { key, since, icon, gruppe }.
 const EXPERIMENTAL = [
-  { key: "expose_numeric_edit", since: "1.4.0", icon: "mdi:numeric", gruppe: "devices" },
-  { key: "device_images", since: "1.5.0", icon: "mdi:image-plus-outline", gruppe: "devices" },
-  { key: "list_columns", since: "1.4.0", icon: "mdi:view-column-outline", gruppe: "views" },
-  { key: "statistics_tab", since: "1.5.0", icon: "mdi:chart-box-outline", gruppe: "views" },
-  { key: "network_parents", since: "1.5.0", icon: "mdi:graph-outline", gruppe: "views" },
   { key: "category_toggles", since: "1.6.0", icon: "mdi:eye-outline", gruppe: "views" },
   { key: "notification_center", since: "1.1.1", icon: "mdi:bell-ring-outline", gruppe: "background" },
   { key: "external_broker", since: "1.3.0", icon: "mdi:server-network", gruppe: "background" },
 ];
+// Gemerkte Rückmeldungen je Home-Assistant-Benutzer (alle Geräte), gültig für eine Version (Issue #32)
+const FEEDBACK_KEY = "zigbee2mqtt_manager_feedback";
 const HIDDEN_TABS_KEY = "zigbee2mqtt_manager_hidden_tabs";
 const LIST_COLUMNS_VALUES = ["auto", "1", "2", "3", "4"];
 
@@ -485,9 +482,18 @@ function mswFenster(huelle, info, art) {
   const t = mswText(info.hass), adresse = mswAdresse(info, art);
   const dialog = mswEl('dialog', {class: 'msw-dialog msw-fenster', 'aria-label': t[art + 'Titel']});
   const zu = () => { dialog.close(); dialog.remove(); };
+  // Die Seite im Fenster meldet das Absenden nicht: beim Schließen nachfragen, damit Abbrechen nichts ausblendet.
+  const schliessen = () => {
+    if (art !== 'fehler' || !info.gesendetMelden || !info.funktion) return zu();
+    const w = info.nachfrage;
+    dialog.replaceChildren(mswEl('p', {}, w.frage), mswEl('div', {class: 'msw-reihe'},
+      mswEl('button', {type: 'button', class: 'haupt', onclick: () => { zu(); info.gesendetMelden(info.funktion); }}, w.ja),
+      mswEl('button', {type: 'button', onclick: zu}, w.nein)));
+  };
+  dialog.addEventListener('cancel', e => { if (art === 'fehler' && info.funktion) { e.preventDefault(); e.stopImmediatePropagation(); schliessen(); } });
   dialog.append(
     mswEl('div', {class: 'msw-kopf'}, mswEl('span', {}, t[art + 'Titel']),
-      mswEl('div', {class: 'msw-reihe', style: 'margin:0'}, mswEl('button', {type: 'button', onclick: zu}, t.schliessen))),
+      mswEl('div', {class: 'msw-reihe', style: 'margin:0'}, mswEl('button', {type: 'button', onclick: schliessen}, t.schliessen))),
     mswEl('iframe', {src: adresse, title: t[art + 'Titel'], referrerpolicy: 'no-referrer',
       sandbox: 'allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox'}),
     mswEl('div', {class: 'msw-reihe'}, mswLink(adresse, t.formular), mswLink(MSW_TICKETS, t.hilfe)));
@@ -508,6 +514,7 @@ function mswBestaetigen(huelle, info) {
       const r = await fetch(MSW_ZIEL, {method: 'POST', headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({...daten, text: ''}), credentials: 'omit', referrerPolicy: 'no-referrer'});
       if (!r.ok) throw new Error(String(r.status));
+      info.gesendetMelden?.(info.funktion);
       meldung.textContent = t.danke; senden.remove(); setTimeout(zu, 1500);
     } catch (e) {
       senden.disabled = false;
@@ -564,7 +571,8 @@ function mswExperimentell(info) {
   for (const [name, liste] of gruppen) {
     if (name) bereich.append(mswEl('h4', {}, name));
     for (const f of liste) bereich.append(mswEl('div', {class: 'msw-zeile'},
-      mswEl('span', {}, wort(f.label) || f.key, f.since ? mswEl('small', {}, ' ' + f.since) : null),
+      mswEl('span', {}, wort(f.label) || f.key, f.since ? mswEl('small', {}, ' ' + f.since) : null,
+        f.vermerk ? mswEl('small', {}, ' · ' + f.vermerk) : null),
       mswMarke({...info, art: 'experimentell', funktion: f.key})));
   }
   bereich.addEventListener('click', e => e.stopPropagation());
@@ -619,6 +627,10 @@ const I18N = {
     st_avg_link: "Ø Signal der Verbindungen",
     st_depth: "Router nach Ebene",
     st_depth_n: "Ebene {n}",
+    fb_given: "Rückmeldung gegeben",
+    fb_sent_question: "Hast du die Meldung abgeschickt?",
+    fb_sent_yes: "Ja, abgeschickt",
+    fb_sent_no: "Nein",
     st_busiest: "Meiste Endgeräte je Router",
     st_no_network: "Die Netzwerkkarte wurde noch nicht gelesen. Im Reiter „Netzwerk“ einlesen.",
     st_fw_none: "Ohne OTA-Unterstützung",
@@ -785,7 +797,7 @@ const I18N = {
     exp_f_list_columns_desc: "Zeigt die Geräteliste auf breiten Bildschirmen in mehreren Spalten. Die Anzahl stellst du im Karteneditor ein (Automatisch oder 1 bis 4); im Seitenleisten-Eintrag gilt Automatisch.",
     ex_num_set: "Setzen",
     ex_num_invalid: "Ungültiger Wert",
-    exposes_hint_numeric: "Zahlenwerte (experimentell) änderst du direkt: Wert eingeben, „Setzen“ drücken oder Enter. Der Wert wirkt sofort am Gerät.",
+    exposes_hint_numeric: "Zahlenwerte änderst du direkt: Wert eingeben, „Setzen“ drücken oder Enter. Der Wert wirkt sofort am Gerät.",
   },
   en: {
     st_mains: "Mains powered",
@@ -812,6 +824,10 @@ const I18N = {
     st_avg_link: "Avg. link signal",
     st_depth: "Routers by level",
     st_depth_n: "Level {n}",
+    fb_given: "Feedback given",
+    fb_sent_question: "Did you submit the report?",
+    fb_sent_yes: "Yes, submitted",
+    fb_sent_no: "No",
     st_busiest: "Most end devices per router",
     st_no_network: "The network map has not been read yet. Read it in the “Network” tab.",
     st_fw_none: "No OTA support",
@@ -970,7 +986,7 @@ const I18N = {
     exp_f_list_columns_desc: "Shows the device list in several columns on wide screens. Set the number in the card editor (Automatic or 1 to 4); the sidebar entry uses Automatic.",
     ex_num_set: "Set",
     ex_num_invalid: "Invalid value",
-    exposes_hint_numeric: "Numeric values (experimental) can be changed directly: enter a value and press “Set” or Enter. The value takes effect on the device immediately.",
+    exposes_hint_numeric: "Numeric values can be changed directly: enter a value and press “Set” or Enter. The value takes effect on the device immediately.",
   },
   nl: {
     st_mains: "Netvoeding",
@@ -997,6 +1013,10 @@ const I18N = {
     st_avg_link: "Gem. signaal van de verbindingen",
     st_depth: "Routers per niveau",
     st_depth_n: "Niveau {n}",
+    fb_given: "Feedback gegeven",
+    fb_sent_question: "Heb je de melding verstuurd?",
+    fb_sent_yes: "Ja, verstuurd",
+    fb_sent_no: "Nee",
     st_busiest: "Meeste eindapparaten per router",
     st_no_network: "De netwerkkaart is nog niet gelezen. Lees hem in op het tabblad “Netwerk”.",
     st_fw_none: "Zonder OTA-ondersteuning",
@@ -1162,7 +1182,7 @@ const I18N = {
     exp_f_list_columns_desc: "Toont de apparatenlijst op brede schermen in meerdere kolommen. Het aantal stel je in de kaarteditor in (Automatisch of 1 tot 4); de zijbalkpagina gebruikt Automatisch.",
     ex_num_set: "Instellen",
     ex_num_invalid: "Ongeldige waarde",
-    exposes_hint_numeric: "Numerieke waarden (experimenteel) wijzig je direct: voer een waarde in en druk op “Instellen” of Enter. De waarde werkt meteen op het apparaat.",
+    exposes_hint_numeric: "Numerieke waarden wijzig je direct: voer een waarde in en druk op “Instellen” of Enter. De waarde werkt meteen op het apparaat.",
   },
   fr: {
     st_mains: "Alimentation secteur",
@@ -1189,6 +1209,10 @@ const I18N = {
     st_avg_link: "Signal moyen des liaisons",
     st_depth: "Routeurs par niveau",
     st_depth_n: "Niveau {n}",
+    fb_given: "Retour envoyé",
+    fb_sent_question: "As-tu envoyé le signalement ?",
+    fb_sent_yes: "Oui, envoyé",
+    fb_sent_no: "Non",
     st_busiest: "Le plus de terminaux par routeur",
     st_no_network: "La carte du réseau n'a pas encore été lue. Lis-la dans l'onglet « Réseau ».",
     st_fw_none: "Sans prise en charge OTA",
@@ -1354,7 +1378,7 @@ const I18N = {
     exp_f_list_columns_desc: "Affiche la liste d'appareils sur plusieurs colonnes sur les grands écrans. Le nombre se règle dans l'éditeur de la carte (Automatique ou 1 à 4) ; l'entrée de la barre latérale utilise Automatique.",
     ex_num_set: "Appliquer",
     ex_num_invalid: "Valeur non valide",
-    exposes_hint_numeric: "Les valeurs numériques (expérimental) se modifient directement : saisir une valeur puis « Appliquer » ou Entrée. La valeur agit immédiatement sur l'appareil.",
+    exposes_hint_numeric: "Les valeurs numériques se modifient directement : saisir une valeur puis « Appliquer » ou Entrée. La valeur agit immédiatement sur l'appareil.",
   },
   es: {
     st_mains: "Red eléctrica",
@@ -1381,6 +1405,10 @@ const I18N = {
     st_avg_link: "Señal media de los enlaces",
     st_depth: "Routers por nivel",
     st_depth_n: "Nivel {n}",
+    fb_given: "Comentario enviado",
+    fb_sent_question: "¿Has enviado el informe?",
+    fb_sent_yes: "Sí, enviado",
+    fb_sent_no: "No",
     st_busiest: "Más dispositivos finales por router",
     st_no_network: "El mapa de red aún no se ha leído. Léelo en la pestaña «Red».",
     st_fw_none: "Sin compatibilidad con OTA",
@@ -1546,7 +1574,7 @@ const I18N = {
     exp_f_list_columns_desc: "Muestra la lista de dispositivos en varias columnas en pantallas anchas. El número se ajusta en el editor de la tarjeta (Automático o de 1 a 4); la entrada de la barra lateral usa Automático.",
     ex_num_set: "Aplicar",
     ex_num_invalid: "Valor no válido",
-    exposes_hint_numeric: "Los valores numéricos (experimental) se cambian directamente: introduce un valor y pulsa «Aplicar» o Intro. El valor actúa al instante en el dispositivo.",
+    exposes_hint_numeric: "Los valores numéricos se cambian directamente: introduce un valor y pulsa «Aplicar» o Intro. El valor actúa al instante en el dispositivo.",
   },
   // Română
   ro: {
@@ -1574,6 +1602,10 @@ const I18N = {
     st_avg_link: "Semnal mediu al legăturilor",
     st_depth: "Routere pe nivel",
     st_depth_n: "Nivel {n}",
+    fb_given: "Feedback trimis",
+    fb_sent_question: "Ai trimis raportul?",
+    fb_sent_yes: "Da, trimis",
+    fb_sent_no: "Nu",
     st_busiest: "Cele mai multe dispozitive finale per router",
     st_no_network: "Harta rețelei nu a fost citită încă. Citește-o în fila „Rețea”.",
     st_fw_none: "Fără suport OTA",
@@ -1740,7 +1772,7 @@ const I18N = {
     exp_f_list_columns_desc: "Afișează lista de dispozitive pe mai multe coloane pe ecrane late. Numărul se setează în editorul cardului (Automat sau 1–4); intrarea din bara laterală folosește Automat.",
     ex_num_set: "Setează",
     ex_num_invalid: "Valoare nevalidă",
-    exposes_hint_numeric: "Valorile numerice (experimental) se modifică direct: introdu o valoare și apasă „Setează” sau Enter. Valoarea are efect imediat pe dispozitiv.",
+    exposes_hint_numeric: "Valorile numerice se modifică direct: introdu o valoare și apasă „Setează” sau Enter. Valoarea are efect imediat pe dispozitiv.",
   },
   it: {
     st_mains: "Alimentazione di rete",
@@ -1767,6 +1799,10 @@ const I18N = {
     st_avg_link: "Segnale medio dei collegamenti",
     st_depth: "Router per livello",
     st_depth_n: "Livello {n}",
+    fb_given: "Riscontro inviato",
+    fb_sent_question: "Hai inviato la segnalazione?",
+    fb_sent_yes: "Sì, inviata",
+    fb_sent_no: "No",
     st_busiest: "Più dispositivi finali per router",
     st_no_network: "La mappa di rete non è ancora stata letta. Leggila nella scheda «Rete».",
     st_fw_none: "Senza supporto OTA",
@@ -1925,7 +1961,7 @@ const I18N = {
     exp_f_list_columns_desc: "Mostra l'elenco dei dispositivi su più colonne sugli schermi larghi. Il numero si imposta nell'editor della scheda (Automatico o da 1 a 4); la voce nella barra laterale usa Automatico.",
     ex_num_set: "Imposta",
     ex_num_invalid: "Valore non valido",
-    exposes_hint_numeric: "I valori numerici (sperimentale) si modificano direttamente: inserisci un valore e premi «Imposta» o Invio. Il valore agisce subito sul dispositivo.",
+    exposes_hint_numeric: "I valori numerici si modificano direttamente: inserisci un valore e premi «Imposta» o Invio. Il valore agisce subito sul dispositivo.",
   },
   // Српски (ћирилица)
   sr: {
@@ -1953,6 +1989,10 @@ const I18N = {
     st_avg_link: "Просечан сигнал веза",
     st_depth: "Рутери по нивоу",
     st_depth_n: "Ниво {n}",
+    fb_given: "Повратна информација послата",
+    fb_sent_question: "Да ли сте послали пријаву?",
+    fb_sent_yes: "Да, послата",
+    fb_sent_no: "Не",
     st_busiest: "Највише крајњих уређаја по рутеру",
     st_no_network: "Мрежна мапа још није прочитана. Прочитај је у картици „Мрежа”.",
     st_fw_none: "Без OTA подршке",
@@ -2119,7 +2159,7 @@ const I18N = {
     exp_f_list_columns_desc: "Приказује листу уређаја у више колона на широким екранима. Број колона можете подесити у едитору картице (Аутоматски или од 1 до 4); у бочној траци се примењује опција Аутоматски.",
     ex_num_set: "Постави",
     ex_num_invalid: "Неважећа вредност",
-    exposes_hint_numeric: "Нумеричке вредности (експериментално) можете мењати директно: унесите вредност, притисните „Постави” или Enter. Вредност одмах делује на уређају.",
+    exposes_hint_numeric: "Нумеричке вредности можете мењати директно: унесите вредност, притисните „Постави” или Enter. Вредност одмах делује на уређају.",
   },
   // Srpski (latinica)
   "sr-Latn": {
@@ -2147,6 +2187,10 @@ const I18N = {
     st_avg_link: "Prosečan signal veza",
     st_depth: "Ruteri po nivou",
     st_depth_n: "Nivo {n}",
+    fb_given: "Povratna informacija poslata",
+    fb_sent_question: "Da li ste poslali prijavu?",
+    fb_sent_yes: "Da, poslata",
+    fb_sent_no: "Ne",
     st_busiest: "Najviše krajnjih uređaja po ruteru",
     st_no_network: "Mrežna mapa još nije pročitana. Pročitaj je u kartici „Mreža”.",
     st_fw_none: "Bez OTA podrške",
@@ -2313,7 +2357,7 @@ const I18N = {
     exp_f_list_columns_desc: "Prikazuje listu uređaja u više kolona na širokim ekranima. Broj kolona možete podesiti u editoru kartice (Automatski ili od 1 do 4); u bočnoj traci se primenjuje opcija Automatski.",
     ex_num_set: "Postavi",
     ex_num_invalid: "Nevažeća vrednost",
-    exposes_hint_numeric: "Numeričke vrednosti (eksperimentalno) možete menjati direktno: unesite vrednost, pritisnite „Postavi” ili Enter. Vrednost odmah deluje na uređaju.",
+    exposes_hint_numeric: "Numeričke vrednosti možete menjati direktno: unesite vrednost, pritisnite „Postavi” ili Enter. Vrednost odmah deluje na uređaju.",
   },
 };
 
@@ -2864,6 +2908,7 @@ class Zigbee2MqttManagerCard extends HTMLElement {
     this._hass = hass;
     if (first) {
       this._subscribe();
+      this._loadFeedback();
       this._lastSig = null;
       this._render();
     }
@@ -3190,19 +3235,58 @@ class Zigbee2MqttManagerCard extends HTMLElement {
 
   // Platzhalter füllen: Badge mit Haken/Kreuz und der Rückmeldebereich der Einstellungen
   _decorate(root) {
-    const base = { projekt: "zigbee2mqtt_manager", version: CARD_VERSION, hass: this._hass };
+    const base = {
+      projekt: "zigbee2mqtt_manager", version: CARD_VERSION, hass: this._hass,
+      gesendetMelden: (key) => this._saveFeedback(key),
+      nachfrage: { frage: this._t("fb_sent_question"), ja: this._t("fb_sent_yes"), nein: this._t("fb_sent_no") },
+    };
     root.querySelectorAll("[data-msw]").forEach((el) => {
       if (!el.firstChild) el.append(mswMarke({ ...base, art: "experimentell", funktion: el.dataset.msw }));
     });
     root.querySelectorAll("[data-msw-settings]").forEach((el) => {
       if (el.firstChild) return;
-      const funktionen = EXPERIMENTAL.map((f) => ({ key: f.key, since: f.since, label: this._t(`exp_f_${f.key}`), gruppe: this._t(`exp_g_${f.gruppe}`) }));
+      const funktionen = EXPERIMENTAL.map((f) => ({
+        key: f.key, since: f.since, label: this._t(`exp_f_${f.key}`), gruppe: this._t(`exp_g_${f.gruppe}`),
+        vermerk: this._feedbackGiven(f.key) ? this._t("fb_given") : "",
+      }));
       el.append(mswEinstellungen({ ...base, funktionen }));
     });
   }
 
+  // Badge an der Bedienstelle: nur für experimentelle Funktionen ohne Rückmeldung zu dieser Version
   _expLine(key) {
+    if (!EXPERIMENTAL.some((f) => f.key === key) || this._feedbackGiven(key)) return "";
     return `<div class="settings-line exp-line"><small>${esc(this._t(`exp_f_${key}`))}</small><span data-msw="${esc(key)}"></span></div>`;
+  }
+
+  _feedbackGiven(key) {
+    return (this._feedback || []).includes(key);
+  }
+
+  async _loadFeedback() {
+    if (!EXPERIMENTAL.length || !this._hass?.callWS) return;
+    try {
+      const res = await this._hass.callWS({ type: "frontend/get_user_data", key: FEEDBACK_KEY });
+      const value = res?.value;
+      if (value?.version !== CARD_VERSION || !Array.isArray(value.keys)) return;
+      this._feedback = value.keys;
+      this._lastSig = null;
+      this._render();
+    } catch (_e) {
+      /* ohne Benutzerdaten bleibt das Badge sichtbar */
+    }
+  }
+
+  async _saveFeedback(key) {
+    if (!key || this._feedbackGiven(key)) return;
+    this._feedback = [...(this._feedback || []), key];
+    try {
+      await this._hass.callWS({ type: "frontend/set_user_data", key: FEEDBACK_KEY, value: { version: CARD_VERSION, keys: this._feedback } });
+    } catch (_e) {
+      /* dann gilt der Merker nur bis zum Neuladen */
+    }
+    // kurz warten, damit der Dank im Fenster sichtbar bleibt
+    setTimeout(() => { this._lastSig = null; this._render(); }, 1700);
   }
 
   _renderCategories() {
@@ -4697,9 +4781,9 @@ class Zigbee2MqttManagerCard extends HTMLElement {
   }
 
   // ----------------------------------------------------------------- Experimentell (seit 1.4.0)
-  // True, wenn die Funktion sichtbar und wirksam ist: Kartenschlüssel UND Hauptschalter UND Schalter der Funktion.
-  _expActive(key) {
-    return EXPERIMENTAL.some((f) => f.key === key);
+  // Geprüfte wie experimentelle Funktionen sind immer aktiv.
+  _expActive(_key) {
+    return true;
   }
 
   // CSS-Klassen der Zeilenliste (Spalten nach list_columns)
@@ -5891,7 +5975,7 @@ const EDITOR_I18N = {
     c_color_live_banner: "Banner-Hintergrund (Pairing, Firmware-Auftrag)", cat_icon: "Symbol Kategorie '{t}'",
     cat_note: "Standard: folgt der Tab-Farbe (aktiv/inaktiv) – hier unabhängig vom Tab-Status fest einstellbar. Färbt auch die Zeilen-Symbole der Kategorie.",
     // Experimentell (seit 1.4.0)
-    list_columns: "Spalten der Geräteliste (experimentell)",
+    list_columns: "Spalten der Geräteliste",
     h_list_columns: "Automatisch richtet die Spalten nach der Breite; auf schmalen Karten bleibt es eine Spalte.",
     cols_auto: "Automatisch",
   },
@@ -5929,7 +6013,7 @@ const EDITOR_I18N = {
     c_color_live_banner: "Banner background (pairing, firmware job)", cat_icon: "Icon of category '{t}'",
     cat_note: "Default: follows the tab color (active/inactive) – can be fixed here regardless of the tab state. Also colors the row icons of the category.",
     // Experimentell (seit 1.4.0)
-    list_columns: "Device list columns (experimental)",
+    list_columns: "Device list columns",
     h_list_columns: "Automatic adapts the columns to the width; narrow cards keep a single column.",
     cols_auto: "Automatic",
   },
@@ -5967,7 +6051,7 @@ const EDITOR_I18N = {
     c_color_live_banner: "Bannerachtergrond (pairing, firmwareopdracht)", cat_icon: "Pictogram categorie '{t}'",
     cat_note: "Standaard: volgt de tabkleur (actief/inactief) – hier los van de tabstatus in te stellen. Kleurt ook de regelpictogrammen van de categorie.",
     // Experimentell (seit 1.4.0)
-    list_columns: "Kolommen van de apparatenlijst (experimenteel)",
+    list_columns: "Kolommen van de apparatenlijst",
     h_list_columns: "Automatisch past de kolommen aan de breedte aan; op smalle kaarten blijft het één kolom.",
     cols_auto: "Automatisch",
   },
@@ -6005,7 +6089,7 @@ const EDITOR_I18N = {
     c_color_live_banner: "Fond de la bannière (appairage, tâche de firmware)", cat_icon: "Icône de la catégorie « {t} »",
     cat_note: "Par défaut : suit la couleur de l'onglet (actif/inactif) – réglable ici indépendamment de l'état de l'onglet. Colore aussi les icônes de ligne de la catégorie.",
     // Experimentell (seit 1.4.0)
-    list_columns: "Colonnes de la liste d'appareils (expérimental)",
+    list_columns: "Colonnes de la liste d'appareils",
     h_list_columns: "Automatique adapte les colonnes à la largeur ; sur les cartes étroites, il reste une seule colonne.",
     cols_auto: "Automatique",
   },
@@ -6043,7 +6127,7 @@ const EDITOR_I18N = {
     c_color_live_banner: "Fondo del banner (emparejamiento, tarea de firmware)", cat_icon: "Icono de la categoría '{t}'",
     cat_note: "Predeterminado: sigue el color de la pestaña (activa/inactiva); aquí se puede fijar independientemente del estado. También colorea los iconos de fila de la categoría.",
     // Experimentell (seit 1.4.0)
-    list_columns: "Columnas de la lista de dispositivos (experimental)",
+    list_columns: "Columnas de la lista de dispositivos",
     h_list_columns: "Automático adapta las columnas al ancho; en tarjetas estrechas queda una sola columna.",
     cols_auto: "Automático",
   },
@@ -6081,7 +6165,7 @@ const EDITOR_I18N = {
     c_color_live_banner: "Fundalul bannerului (asociere, sarcină firmware)", cat_icon: "Pictograma categoriei „{t}”",
     cat_note: "Implicit: urmează culoarea filei (activă/inactivă) – aici se poate fixa independent de starea filei. Colorează și pictogramele de rând ale categoriei.",
     // Experimentell (seit 1.4.0)
-    list_columns: "Coloanele listei de dispozitive (experimental)",
+    list_columns: "Coloanele listei de dispozitive",
     h_list_columns: "Automat adaptează coloanele la lățime; pe carduri înguste rămâne o singură coloană.",
     cols_auto: "Automat",
   },
@@ -6119,7 +6203,7 @@ const EDITOR_I18N = {
     c_color_live_banner: "Sfondo del banner (abbinamento, operazione firmware)", cat_icon: "Icona della categoria “{t}”",
     cat_note: "Predefinito: segue il colore della categoria (attiva/inattiva) – qui si può fissare indipendentemente dal suo stato. Colora anche le icone delle righe della categoria.",
     // Experimentell (seit 1.4.0)
-    list_columns: "Colonne dell'elenco dispositivi (sperimentale)",
+    list_columns: "Colonne dell'elenco dispositivi",
     h_list_columns: "Automatico adatta le colonne alla larghezza; sulle schede strette resta una sola colonna.",
     cols_auto: "Automatico",
   },
@@ -6157,7 +6241,7 @@ const EDITOR_I18N = {
     c_color_live_banner: "Позадина банера уживо (упаривање, задатак фирмвера)", cat_icon: "Иконица категорије „{t}”",
     cat_note: "Подразумевано: прати боју језичка (активан/неактиван) – овде се може трајно поставити независно од статуса језичка. Такође боји и иконице редова те категорије.",
     // Experimentell (seit 1.4.0)
-    list_columns: "Колоне листе уређаја (експериментално)",
+    list_columns: "Колоне листе уређаја",
     h_list_columns: "Опција „Аутоматски” прилагођава број колона ширини екрана; на уским картицама приказ остаје у једној колони.",
     cols_auto: "Аутоматски",
   },
@@ -6195,7 +6279,7 @@ const EDITOR_I18N = {
     c_color_live_banner: "Pozadina banera uživo (uparivanje, zadatak firmvera)", cat_icon: "Ikonica kategorije „{t}”",
     cat_note: "Podrazumevano: prati boju jezička (aktivan/neaktivan) – ovde se može trajno postaviti nezavisno od statusa jezička. Takođe boji i ikonice redova te kategorije.",
     // Experimentell (seit 1.4.0)
-    list_columns: "Kolone liste uređaja (eksperimentalno)",
+    list_columns: "Kolone liste uređaja",
     h_list_columns: "Opcija „Automatski” prilagođava broj kolona širini ekrana; na uskim karticama prikaz ostaje u jednoj koloni.",
     cols_auto: "Automatski",
   },  

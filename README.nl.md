@@ -12,6 +12,7 @@ Beheer Zigbee2MQTT zonder Home Assistant te verlaten: apparaten, batterijen, fir
 ## Inhoud
 
 - [Functies](#functies)
+- [Nieuw in 1.6.1](#nieuw-in-161)
 - [Nieuw in 1.6.0](#nieuw-in-160)
 - [Nieuw in 1.5.1](#nieuw-in-151)
 - [Nieuw in 1.5.0](#nieuw-in-150)
@@ -73,6 +74,11 @@ Verdere punten:
 - **Zoom:** `zoom` schaalt de hele kaart.
 - **Talen:** Duits, Engels, Nederlands, Frans en Spaans (volgens de taal van Home Assistant).
 - **Diagnose-download** met geanonimiseerde namen en IEEE-adressen.
+
+## Nieuw in 1.6.1
+
+- **Vijf functies zijn nu gecontroleerd:** getalwaarden instellen, eigen afbeeldingen, lijst in meerdere kolommen, statistieken, netwerkboom. **Nog experimenteel:** categorieën verbergen, Notification Center, externe MQTT-broker.
+- **Label verbergen na feedback (issue #32):** bij experimentele functies verdwijnt de badge na je feedback, per Home Assistant-gebruiker en versie. Onder **Instellingen** blijven ze in de lijst staan.
 
 ## Nieuw in 1.6.0
 
@@ -372,6 +378,7 @@ Alle schrijfacties (hernoemen, opties, functies omzetten, verwijderen, firmware,
 
 | Versie | Wijzigingen |
 |---|---|
+| **1.6.1** | Vijf functies gecontroleerd, drie nog experimenteel; badge verdwijnt na feedback (issue #32). |
 | **1.6.0** | Experimentele functies altijd zichtbaar, vinkje en kruis voor feedback, tabblad “Instellingen”, `show_statistics`, bevestiging bij getalwaarden. |
 | **1.5.1** | Opgelost: statistiek toont **Onbekend** en een hint over beschikbaarheid in plaats van alleen "0 online, 0 offline"; **Foto maken** opent op Android de cameraweergave; **Functies (Expose)** zonder tweede schuifbalk en met leesbaar label bij getalvelden. |
 | **1.5.0** | Opgelost: **netwerkkaart** volgt de gemelde ouders (issue #31). Getallen met **schuifregelaar en directe invoer**, ook negatief (issue #26). Nieuw (experimenteel): tab **Statistiek**, **eigen apparaatafbeeldingen** (upload of camera). Nieuw: pictogram **`zmm:logo`**. Overgenomen: Servisch in de kaart (PR #29), Roemeense README (PR #30). |
@@ -392,7 +399,7 @@ Elk `.py`-, `.js`- en `.yaml`-bestand heeft op de eerste regel een SHA-256-hash 
 
 | Bestand | SHA-256 |
 |---|---|
-| `custom_components/zigbee2mqtt_manager/manifest.json` | `b3ad9eb0c917d1710af913b707336ad31d2026904c460ef755178d04fb5d8fd0` |
+| `custom_components/zigbee2mqtt_manager/manifest.json` | `bc12e7e7905e6000381016e939ef3063c45d84bb71b4d7cc741fb54d1a25601f` |
 | `custom_components/zigbee2mqtt_manager/strings.json` | `8e2b01d215a0f00f2e7d2a5465b4e05287bcb7d25047a709dd378bbbc130d895` |
 | `custom_components/zigbee2mqtt_manager/icons.json` | `7edb380606df1bfbae5954235fcab84bed87d0b0d5a1c40834653dbd1a7c3d7e` |
 | `custom_components/zigbee2mqtt_manager/translations/de.json` | `8e2b01d215a0f00f2e7d2a5465b4e05287bcb7d25047a709dd378bbbc130d895` |

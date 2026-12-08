@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 3b5ccf73c6a646c116461226368787d546a3adff99b3521296d0239e7276fcd2
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 1643330a786908cdc8e80a435d531b5e1f243901b0372e9884e5ce7849fa5487
 """Hält den Zustand der Zigbee2MQTT-Bridge und sendet Befehle per MQTT."""
 
 from __future__ import annotations
@@ -56,10 +56,10 @@ from .const import (
     EVENT_UPDATE_AVAILABLE,
     EXPECTED_GONE_SECONDS,
     EXPERIMENTAL_FEATURES,
-    EXPERIMENTAL_KEYS,
     FEATURE_DEVICE_IMAGES,
     FEATURE_NUMERIC_EDIT,
     FEATURE_STATISTICS,
+    LEGACY_FEATURE_KEYS,
     FLUSH_DELAY,
     GITHUB_RELEASES_URL,
     Z2M_GITHUB_RELEASES_URL,
@@ -1597,14 +1597,15 @@ class Z2MManager:
         return True
 
     def experimental_active(self, key: str) -> bool:
-        return key in EXPERIMENTAL_KEYS
+        """Geprüfte wie experimentelle Funktionen sind immer aktiv."""
+        return True
 
     def _experimental_snapshot(self) -> dict[str, Any]:
         return {"enabled": True, "features": [{**f, "enabled": True} for f in EXPERIMENTAL_FEATURES]}
 
     async def async_experimental_set_feature(self, feature: Any, enabled: Any) -> None:
         """Bleibt für ältere Karten im Browser-Cache erhalten, ändert aber nichts mehr."""
-        if feature not in EXPERIMENTAL_KEYS:
+        if feature not in LEGACY_FEATURE_KEYS:
             raise ValueError(f"Unbekannte experimentelle Funktion: {feature}")
         if not isinstance(enabled, bool):
             raise ValueError("Ungültiger Wert für die experimentelle Funktion")

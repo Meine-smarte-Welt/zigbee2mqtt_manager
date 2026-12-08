@@ -16,6 +16,7 @@ Zigbee2MQTT verwalten, ohne Home Assistant zu verlassen: Geräte, Batterien, Fir
 ## Inhalt
 
 - [Funktionsumfang](#funktionsumfang)
+- [Neu in 1.6.1](#neu-in-161)
 - [Neu in 1.6.0](#neu-in-160)
 - [Neu in 1.5.1](#neu-in-151)
 - [Neu in 1.5.0](#neu-in-150)
@@ -77,6 +78,11 @@ Weitere Punkte:
 - **Zoom:** `zoom` skaliert die ganze Karte.
 - **Sprachen:** Deutsch, Englisch, Niederländisch, Französisch und Spanisch (nach Home-Assistant-Sprache).
 - **Diagnose-Download** mit anonymisierten Namen und IEEE-Adressen.
+
+## Neu in 1.6.1
+
+- **Fünf Funktionen sind jetzt geprüft:** Zahlenwerte setzen, eigene Gerätebilder, mehrspaltige Geräteliste, Statistik, Netzwerkbaum (Rückmeldungen „funktioniert“ aus der Karte). **Experimentell bleiben:** Kategorien ausblenden, Notification Center, externer MQTT-Broker.
+- **Hinweis nach Rückmeldung ausblenden (Issue #32):** Bei experimentellen Funktionen verschwindet das Badge nach deiner Rückmeldung, je Home-Assistant-Benutzer und Version. Unter **Einstellungen** bleiben sie aufgelistet. Der Merker liegt in den Benutzerdaten von Home Assistant.
 
 ## Neu in 1.6.0
 
@@ -376,6 +382,7 @@ Alle schreibenden Aktionen (Umbenennen, Optionen, Schalten von Funktionen, Entfe
 
 | Version | Änderungen |
 |---|---|
+| **1.6.1** | Fünf Funktionen geprüft, drei weiter experimentell; Badge verschwindet nach Rückmeldung (Issue #32). |
 | **1.6.0** | Experimentelle Funktionen immer sichtbar, Haken und Kreuz zur Rückmeldung, Reiter „Einstellungen“, `show_statistics`, Bestätigung beim Setzen von Zahlenwerten. |
 | **1.5.1** | Behoben: Statistik zeigt **Unbekannt** und einen Hinweis zur Verfügbarkeit statt nur „0 Online, 0 Offline“; **Foto aufnehmen** öffnet auf Android die Kameraansicht; **Funktionen (Expose)** ohne zweiten Scrollbalken und mit lesbarer Beschriftung bei Zahlenfeldern. |
 | **1.5.0** | Behoben: **Netzwerkkarte** folgt den gemeldeten Eltern-Knoten (Issue #31). Zahlenwerte mit **Regler und Direkteingabe**, auch negativ (Issue #26). Neu (experimentell): **Statistik**-Reiter, **eigene Gerätebilder** (Upload oder Kamera). Neu: Symbol **`zmm:logo`**. Übernommen: Serbisch in der Karte (PR #29), rumänische README (PR #30). |
@@ -396,7 +403,7 @@ Jede `.py`-, `.js`- und `.yaml`-Datei trägt in der ersten Zeile einen SHA-256-H
 
 | Datei | SHA-256 |
 |---|---|
-| `custom_components/zigbee2mqtt_manager/manifest.json` | `b3ad9eb0c917d1710af913b707336ad31d2026904c460ef755178d04fb5d8fd0` |
+| `custom_components/zigbee2mqtt_manager/manifest.json` | `bc12e7e7905e6000381016e939ef3063c45d84bb71b4d7cc741fb54d1a25601f` |
 | `custom_components/zigbee2mqtt_manager/strings.json` | `8e2b01d215a0f00f2e7d2a5465b4e05287bcb7d25047a709dd378bbbc130d895` |
 | `custom_components/zigbee2mqtt_manager/icons.json` | `7edb380606df1bfbae5954235fcab84bed87d0b0d5a1c40834653dbd1a7c3d7e` |
 | `custom_components/zigbee2mqtt_manager/translations/de.json` | `8e2b01d215a0f00f2e7d2a5465b4e05287bcb7d25047a709dd378bbbc130d895` |

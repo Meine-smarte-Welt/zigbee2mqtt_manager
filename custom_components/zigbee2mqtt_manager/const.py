@@ -1,10 +1,10 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 11789973a48c2d371f6442e5cf9e5c39a556ca37b838d183e9921d0a59e7ba87
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 63a94bb8139a0c88d9340fa6847f1131ed041284af56a9131fe7c237008b296a
 """Konstanten für Zigbee2MQTT Manager."""
 
 from datetime import timedelta
 
 DOMAIN = "zigbee2mqtt_manager"
-VERSION = "1.6.0"
+VERSION = "1.6.1"
 
 CONF_BASE_TOPIC = "base_topic"
 CONF_LOW_BATTERY = "low_battery_threshold"
@@ -132,14 +132,15 @@ FEATURE_NUMERIC_EDIT = "expose_numeric_edit"
 FEATURE_LIST_COLUMNS = "list_columns"
 FEATURE_DEVICE_IMAGES = "device_images"
 FEATURE_STATISTICS = "statistics_tab"
+# Seit 1.6.1 sind fünf Funktionen geprüft; diese drei bleiben experimentell.
 EXPERIMENTAL_FEATURES: tuple[dict[str, str], ...] = (
-    {"key": FEATURE_NUMERIC_EDIT, "since": "1.4.0", "icon": "mdi:numeric"},
-    {"key": FEATURE_DEVICE_IMAGES, "since": "1.5.0", "icon": "mdi:image-plus-outline"},
-    {"key": FEATURE_LIST_COLUMNS, "since": "1.4.0", "icon": "mdi:view-column-outline"},
-    {"key": FEATURE_STATISTICS, "since": "1.5.0", "icon": "mdi:chart-box-outline"},
-    {"key": "network_parents", "since": "1.5.0", "icon": "mdi:graph-outline"},
     {"key": "category_toggles", "since": "1.6.0", "icon": "mdi:eye-outline"},
     {"key": "notification_center", "since": "1.1.1", "icon": "mdi:bell-ring-outline"},
     {"key": "external_broker", "since": "1.3.0", "icon": "mdi:server-network"},
 )
 EXPERIMENTAL_KEYS: tuple[str, ...] = tuple(f["key"] for f in EXPERIMENTAL_FEATURES)
+# Früher experimentelle Schlüssel: die wirkungslose Aktion experimental_set_feature nimmt sie weiter an.
+LEGACY_FEATURE_KEYS: tuple[str, ...] = (
+    "expose_numeric_edit", "device_images", "list_columns", "statistics_tab",
+    "network_parents", "category_toggles", "notification_center", "external_broker",
+)

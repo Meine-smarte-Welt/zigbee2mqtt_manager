@@ -11,6 +11,11 @@ Gestisci Zigbee2MQTT senza lasciare Home Assistant: dispositivi, batterie, aggio
 
 [![Apri il repository in Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Meine-smarte-Welt&repository=zigbee2mqtt_manager&category=integration)
 
+## Novità della 1.6.1
+
+- **Cinque funzioni sono ora verificate:** impostazione di valori numerici, immagini personali, elenco a più colonne, statistiche, albero di rete. **Restano sperimentali:** nascondere le categorie, Notification Center, broker MQTT esterno.
+- **Nascondere l'etichetta dopo il riscontro (issue #32):** per le funzioni sperimentali il badge sparisce dopo il tuo riscontro, per utente di Home Assistant e versione. Restano elencate nelle **Impostazioni**.
+
 ## Novità della 1.6.0
 
 - **Le funzioni sperimentali sono sempre visibili e attive**; gli interruttori precedenti non esistono più.
@@ -56,6 +61,7 @@ Gestisci Zigbee2MQTT senza lasciare Home Assistant: dispositivi, batterie, aggio
 
 | Versione | Modifiche |
 |---|---|
+| **1.6.1** | Cinque funzioni verificate, tre ancora sperimentali; il badge sparisce dopo il riscontro (issue #32). |
 | **1.6.0** | Funzioni sperimentali sempre visibili, spunta e croce, scheda «Impostazioni», conferma per i valori numerici. |
 | **1.5.1** | Corretto: statistiche con **Sconosciuto** e indicazione sulla disponibilità; **Scattare una foto** apre la fotocamera su Android; **Funzioni (Expose)** senza seconda barra di scorrimento. |
 | **1.5.0** | Corretto: mappa di rete con i genitori segnalati (#31). Valori numerici con cursore e immissione diretta, anche negativi (#26). Nuovo (sperimentale): **Statistiche**, **immagini dei dispositivi** (caricamento o fotocamera). Nuovo: icona `zmm:logo`. Ripresi: serbo nella scheda (#29), README rumeno (#30). |

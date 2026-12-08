@@ -12,6 +12,7 @@ Manage Zigbee2MQTT without leaving Home Assistant: devices, batteries, firmware 
 ## Contents
 
 - [Features](#features)
+- [New in 1.6.1](#new-in-161)
 - [New in 1.6.0](#new-in-160)
 - [New in 1.5.1](#new-in-151)
 - [New in 1.5.0](#new-in-150)
@@ -73,6 +74,11 @@ Further points:
 - **Zoom:** `zoom` scales the whole card.
 - **Languages:** German, English, Dutch, French and Spanish (following the Home Assistant language).
 - **Diagnostics download** with anonymized names and IEEE addresses.
+
+## New in 1.6.1
+
+- **Five features are now verified:** setting numeric values, custom device pictures, multi-column device list, statistics, network tree (“works” feedback from the card). **Still experimental:** hiding categories, Notification Center, external MQTT broker.
+- **Hide the label after feedback (issue #32):** For experimental features the badge disappears once you have given feedback, per Home Assistant user and version. They stay listed under **Settings**. The marker is stored in Home Assistant user data.
 
 ## New in 1.6.0
 
@@ -372,6 +378,7 @@ All write actions (rename, options, toggling features, remove, firmware, groups,
 
 | Version | Changes |
 |---|---|
+| **1.6.1** | Five features verified, three still experimental; badge hides after feedback (issue #32). |
 | **1.6.0** | Experimental features always visible, tick and cross for feedback, “Settings” tab, `show_statistics`, confirmation when setting numbers. |
 | **1.5.1** | Fixed: statistics show **Unknown** and an availability hint instead of only "0 online, 0 offline"; **Take photo** opens the camera view on Android; **Functions (Expose)** without a second scrollbar and with a readable label for number fields. |
 | **1.5.0** | Fixed: **network map** follows the reported parents (issue #31). Numbers with **slider and direct entry**, also negative (issue #26). New (experimental): **Statistics** tab, **custom device pictures** (upload or camera). New: icon **`zmm:logo`**. Merged: Serbian in the card (PR #29), Romanian README (PR #30). |
@@ -392,7 +399,7 @@ Every `.py`, `.js` and `.yaml` file carries a SHA-256 hash of its content from l
 
 | File | SHA-256 |
 |---|---|
-| `custom_components/zigbee2mqtt_manager/manifest.json` | `b3ad9eb0c917d1710af913b707336ad31d2026904c460ef755178d04fb5d8fd0` |
+| `custom_components/zigbee2mqtt_manager/manifest.json` | `bc12e7e7905e6000381016e939ef3063c45d84bb71b4d7cc741fb54d1a25601f` |
 | `custom_components/zigbee2mqtt_manager/strings.json` | `8e2b01d215a0f00f2e7d2a5465b4e05287bcb7d25047a709dd378bbbc130d895` |
 | `custom_components/zigbee2mqtt_manager/icons.json` | `7edb380606df1bfbae5954235fcab84bed87d0b0d5a1c40834653dbd1a7c3d7e` |
 | `custom_components/zigbee2mqtt_manager/translations/de.json` | `8e2b01d215a0f00f2e7d2a5465b4e05287bcb7d25047a709dd378bbbc130d895` |
