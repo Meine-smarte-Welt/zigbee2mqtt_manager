@@ -1,6 +1,13 @@
 | [🇩🇪<br>**Deutsch**](README.md) | [🇬🇧<br>**English**](README.en.md) | [🇳🇱<br>**Nederlands**](README.nl.md) | [🇫🇷<br>**Français**](README.fr.md) | [🇪🇸<br>**Español**](README.es.md) | [🇮🇹<br>**Italiano**](README.it.md) | [🇷🇸<br>**Српски**](README.sr.md) | 🇷🇴<br>**Română** |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 
+[![Abonează-te pe YouTube](https://img.shields.io/badge/YouTube-Aboneaz%C4%83--te-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Urm%C4%83re%C8%99te-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Urm%C4%83re%C8%99te-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Urm%C4%83re%C8%99te-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Cite%C8%99te-3b6642)](https://meinesmartewelt.de)
+[![Susține](https://img.shields.io/badge/Sus%C8%9Bine-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
+
 ![Zigbee2MQTT Manager – banner](docs/images/zigbee2mqtt_manager.webp)
 
 # Zigbee2MQTT Manager pentru Home Assistant
@@ -20,6 +27,7 @@ Administrează Zigbee2MQTT fără să părăsești Home Assistant: dispozitive, 
 ## Cuprins
 
 - [Funcții](#funcții)
+- [Noutăți în 1.6.2](#noutăți-în-162)
 - [Noutăți în 1.6.1](#noutăți-în-161)
 - [Noutăți în 1.6.0](#noutăți-în-160)
 - [Noutăți în 1.5.1](#noutăți-în-151)
@@ -57,6 +65,12 @@ Alte funcții:
 - **Zoom:** `zoom` scalează întregul card.
 - **Limbi:** germană, engleză, olandeză, franceză, spaniolă, italiană, sârbă și **română** (conform limbii Home Assistant).
 - **Descărcare diagnostic** cu nume și adrese IEEE anonimizate.
+
+## Noutăți în 1.6.2
+
+- **Toate funcțiile sunt acum verificate:** ascunderea categoriilor, Notification Center și broker MQTT extern (feedback „funcționează” din card). Insignele, bifa și crucea dispar, funcțiile rămân.
+- **Lista pe mai multe coloane se poate opri (dorință din feedback):** La **Setări → Categorii** alegi acum **coloanele listei de dispozitive** (Ca în editor, Automat, 1–4). „1” oprește coloanele. Se aplică acestui browser și intrării din bara laterală.
+- **Meine smarte Welt:** În **Setări** există și „Susține” (Linktree); linkul YouTube deschide direct abonarea. Toate funcțiile rămân utilizabile fără abonament sau donație.
 
 ## Noutăți în 1.6.1
 
@@ -153,6 +167,7 @@ Lista completă a opțiunilor, serviciile, evenimentele pentru automatizări, se
 
 | Versiune | Modificări |
 |---|---|
+| **1.6.2** | Toate funcțiile verificate; coloanele listei se aleg în „Setări”, și în bara laterală (dorință din feedback). |
 | **1.6.1** | Cinci funcții verificate, trei încă experimentale; eticheta dispare după feedback (issue #32). |
 | **1.6.0** | Funcții experimentale mereu vizibile, bifă și cruce, fila „Setări”, confirmare pentru valori numerice. |
 | **1.5.1** | Corectat: statistici cu **Necunoscut** și indiciu despre disponibilitate; **Fotografiere** deschide camera pe Android; **Funcții (Expose)** fără a doua bară de derulare. |
@@ -168,7 +183,7 @@ Fără clic nu se trimite nimic. Bifa arată întâi datele (proiect, versiune, 
 
 ## Meine smarte Welt
 
-Urmărirea îmi susține munca: [YouTube](https://www.youtube.com/@meinesmartewelt) · [Facebook](https://www.facebook.com/meinesmartewelt) · [Instagram](https://www.instagram.com/meinesmartewelt) · [TikTok](https://www.tiktok.com/@meinesmartewelt) · [GitHub](https://github.com/meine-smarte-welt) · [Blog](https://meinesmartewelt.de)
+Urmărirea îmi susține munca: [YouTube](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1) · [Facebook](https://www.facebook.com/meinesmartewelt) · [Instagram](https://www.instagram.com/meinesmartewelt) · [TikTok](https://www.tiktok.com/@meinesmartewelt) · [GitHub](https://github.com/meine-smarte-welt) · [Blog](https://meinesmartewelt.de)
 
 ## Licență
 

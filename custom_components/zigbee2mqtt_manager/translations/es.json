@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Zigbee2MQTT Manager",
-        "description": "Conecta el gestor con tu instancia de Zigbee2MQTT, por defecto mediante la integración MQTT de Home Assistant. Opcional: otro broker MQTT (campos abajo).",
+        "description": "Conecta el gestor con tu instancia de Zigbee2MQTT, por defecto mediante la integración MQTT de Home Assistant. Opcional: otro broker MQTT (campos abajo).\n\n¿Te gusta la integración? [Suscribirse en YouTube]({youtube_url}) · [Apoyar]({support_url}) – todas las funciones siguen disponibles sin ello.",
         "data": {
           "base_topic": "Base topic",
           "low_battery_threshold": "Umbral de «batería baja» (%)",
@@ -15,7 +15,7 @@
         },
         "data_description": {
           "base_topic": "Corresponde a `mqtt.base_topic` en la configuración de Zigbee2MQTT (por defecto: zigbee2mqtt).",
-          "broker_host": "Déjalo vacío si Zigbee2MQTT usa el broker MQTT de Home Assistant. Si no, indica la dirección del broker, p. ej. de una segunda ubicación por VPN. Experimental, poco probado."
+          "broker_host": "Déjalo vacío si Zigbee2MQTT usa el broker MQTT de Home Assistant. Si no, indica la dirección del broker, p. ej. de una segunda ubicación por VPN."
         }
       },
       "reconfigure": {
@@ -30,7 +30,7 @@
         },
         "data_description": {
           "base_topic": "Debe coincidir con `mqtt.base_topic` en Zigbee2MQTT.",
-          "broker_host": "Déjalo vacío si Zigbee2MQTT usa el broker MQTT de Home Assistant. Si no, indica la dirección del broker, p. ej. de una segunda ubicación por VPN. Experimental, poco probado."
+          "broker_host": "Déjalo vacío si Zigbee2MQTT usa el broker MQTT de Home Assistant. Si no, indica la dirección del broker, p. ej. de una segunda ubicación por VPN."
         }
       }
     },
@@ -49,7 +49,7 @@
     "step": {
       "init": {
         "title": "Zigbee2MQTT Manager – ajustes",
-        "description": "Versión instalada: **{version}**\n\nBase topic de esta instancia: **{base_topic}**\n\n{update_info}\n\nOpiniones y deseos: {feedback_url}",
+        "description": "Versión instalada: **{version}**\n\nBase topic de esta instancia: **{base_topic}**\n\n{update_info}\n\nOpiniones y deseos: {feedback_url}\n\n¿Te gusta la integración? [Suscribirse en YouTube]({youtube_url}) · [Apoyar]({support_url}) – todas las funciones siguen disponibles sin ello.",
         "data": {
           "low_battery_threshold": "Umbral de «batería baja» (%)",
           "critical_battery_threshold": "Umbral de «batería crítica» (%)",

@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Zigbee2MQTT Manager",
-        "description": "Collega il manager alla tua istanza di Zigbee2MQTT, per impostazione predefinita tramite l'integrazione MQTT di Home Assistant. Facoltativo: un altro broker MQTT (campi qui sotto).",
+        "description": "Collega il manager alla tua istanza di Zigbee2MQTT, per impostazione predefinita tramite l'integrazione MQTT di Home Assistant. Facoltativo: un altro broker MQTT (campi qui sotto).\n\nTi piace l'integrazione? [Iscriviti su YouTube]({youtube_url}) · [Sostieni]({support_url}) – tutte le funzioni restano utilizzabili anche senza.",
         "data": {
           "base_topic": "Topic di base",
           "low_battery_threshold": "Soglia per “batteria scarica” (%)",
@@ -15,7 +15,7 @@
         },
         "data_description": {
           "base_topic": "Corrisponde a `mqtt.base_topic` nella configurazione di Zigbee2MQTT (predefinito: zigbee2mqtt).",
-          "broker_host": "Lascia vuoto se Zigbee2MQTT usa il broker MQTT di Home Assistant. Altrimenti inserisci l'indirizzo del broker, ad es. di una seconda sede raggiunta tramite VPN. Sperimentale, testato solo in parte."
+          "broker_host": "Lascia vuoto se Zigbee2MQTT usa il broker MQTT di Home Assistant. Altrimenti inserisci l'indirizzo del broker, ad es. di una seconda sede raggiunta tramite VPN."
         }
       },
       "reconfigure": {
@@ -30,7 +30,7 @@
         },
         "data_description": {
           "base_topic": "Deve corrispondere a `mqtt.base_topic` in Zigbee2MQTT.",
-          "broker_host": "Lascia vuoto se Zigbee2MQTT usa il broker MQTT di Home Assistant. Altrimenti inserisci l'indirizzo del broker, ad es. di una seconda sede raggiunta tramite VPN. Sperimentale, testato solo in parte."
+          "broker_host": "Lascia vuoto se Zigbee2MQTT usa il broker MQTT di Home Assistant. Altrimenti inserisci l'indirizzo del broker, ad es. di una seconda sede raggiunta tramite VPN."
         }
       }
     },
@@ -49,7 +49,7 @@
     "step": {
       "init": {
         "title": "Zigbee2MQTT Manager – impostazioni",
-        "description": "Versione installata: **{version}**\n\nTopic di base di questa istanza: **{base_topic}**\n\n{update_info}\n\nRiscontri e desideri: {feedback_url}",
+        "description": "Versione installata: **{version}**\n\nTopic di base di questa istanza: **{base_topic}**\n\n{update_info}\n\nRiscontri e desideri: {feedback_url}\n\nTi piace l'integrazione? [Iscriviti su YouTube]({youtube_url}) · [Sostieni]({support_url}) – tutte le funzioni restano utilizzabili anche senza.",
         "data": {
           "low_battery_threshold": "Soglia per “batteria scarica” (%)",
           "critical_battery_threshold": "Soglia per “batteria critica” (%)",

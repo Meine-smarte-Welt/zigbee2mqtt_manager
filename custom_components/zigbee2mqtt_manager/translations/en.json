@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Zigbee2MQTT Manager",
-        "description": "Connects the manager to your Zigbee2MQTT instance, by default through Home Assistant's MQTT integration. Optional: a different MQTT broker (fields below).",
+        "description": "Connects the manager to your Zigbee2MQTT instance, by default through Home Assistant's MQTT integration. Optional: a different MQTT broker (fields below).\n\nLike the integration? [Subscribe on YouTube]({youtube_url}) · [Support]({support_url}) – every feature works without it.",
         "data": {
           "base_topic": "Base topic",
           "low_battery_threshold": "Threshold for “low battery” (%)",
@@ -15,7 +15,7 @@
         },
         "data_description": {
           "base_topic": "Matches `mqtt.base_topic` in the Zigbee2MQTT configuration (default: zigbee2mqtt).",
-          "broker_host": "Leave empty if Zigbee2MQTT uses the MQTT broker of Home Assistant. Otherwise enter the broker's address, e.g. a second site reached over VPN. Experimental, only lightly tested."
+          "broker_host": "Leave empty if Zigbee2MQTT uses the MQTT broker of Home Assistant. Otherwise enter the broker's address, e.g. a second site reached over VPN."
         }
       },
       "reconfigure": {
@@ -30,7 +30,7 @@
         },
         "data_description": {
           "base_topic": "Must match `mqtt.base_topic` in Zigbee2MQTT.",
-          "broker_host": "Leave empty if Zigbee2MQTT uses the MQTT broker of Home Assistant. Otherwise enter the broker's address, e.g. a second site reached over VPN. Experimental, only lightly tested."
+          "broker_host": "Leave empty if Zigbee2MQTT uses the MQTT broker of Home Assistant. Otherwise enter the broker's address, e.g. a second site reached over VPN."
         }
       }
     },
@@ -49,7 +49,7 @@
     "step": {
       "init": {
         "title": "Zigbee2MQTT Manager – settings",
-        "description": "Installed version: **{version}**\n\nBase topic of this instance: **{base_topic}**\n\n{update_info}\n\nFeedback and wishes: {feedback_url}",
+        "description": "Installed version: **{version}**\n\nBase topic of this instance: **{base_topic}**\n\n{update_info}\n\nFeedback and wishes: {feedback_url}\n\nLike the integration? [Subscribe on YouTube]({youtube_url}) · [Support]({support_url}) – every feature works without it.",
         "data": {
           "low_battery_threshold": "Threshold for “low battery” (%)",
           "critical_battery_threshold": "Threshold for “critical battery” (%)",

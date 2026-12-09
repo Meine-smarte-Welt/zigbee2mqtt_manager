@@ -1,6 +1,13 @@
 | [🇩🇪<br>**Deutsch**](README.md) | [🇬🇧<br>**English**](README.en.md) | [🇳🇱<br>**Nederlands**](README.nl.md) | [🇫🇷<br>**Français**](README.fr.md) | 🇪🇸<br>**Español** | [🇮🇹<br>**Italiano**](README.it.md) | [🇷🇸<br>**Српски**](README.sr.md) | [🇷🇴<br>**Română**](README.ro.md) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 
+[![Suscribirse en YouTube](https://img.shields.io/badge/YouTube-Suscribirse-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Seguir-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Seguir-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Seguir-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Leer-3b6642)](https://meinesmartewelt.de)
+[![Apoyar](https://img.shields.io/badge/Apoyar-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
+
 ![Zigbee2MQTT Manager – banner](docs/images/zigbee2mqtt_manager.webp)
 
 # Zigbee2MQTT Manager para Home Assistant
@@ -12,6 +19,7 @@ Gestiona Zigbee2MQTT sin salir de Home Assistant: dispositivos, baterías, actua
 ## Contenido
 
 - [Funciones](#funciones)
+- [Novedades de la 1.6.2](#novedades-de-la-162)
 - [Novedades de la 1.6.1](#novedades-de-la-161)
 - [Novedades de la 1.6.0](#novedades-de-la-160)
 - [Novedades de la 1.5.1](#novedades-de-la-151)
@@ -74,6 +82,12 @@ Otros puntos:
 - **Zoom:** `zoom` escala toda la tarjeta.
 - **Idiomas:** alemán, inglés, neerlandés, francés y español (según el idioma de Home Assistant).
 - **Descarga de diagnóstico** con nombres y direcciones IEEE anonimizados.
+
+## Novedades de la 1.6.2
+
+- **Todas las funciones ya están verificadas:** ocultar categorías, Notification Center y broker MQTT externo (comentarios «funciona» desde la tarjeta). Desaparecen insignias, marca y cruz; las funciones se mantienen.
+- **Lista en varias columnas desactivable (deseo de los comentarios):** En **Ajustes → Categorías** eliges ahora las **columnas de la lista de dispositivos** (Como en el editor, Automático, 1 a 4). «1» desactiva las columnas. Se aplica a este navegador y también a la entrada de la barra lateral.
+- **Meine smarte Welt:** En **Ajustes** hay también «Apoyar» (Linktree); el enlace de YouTube abre directamente la suscripción. Todas las funciones siguen disponibles sin suscripción ni donación.
 
 ## Novedades de la 1.6.1
 
@@ -378,6 +392,7 @@ Todas las acciones de escritura (renombrar, opciones, conmutar funciones, elimin
 
 | Versión | Cambios |
 |---|---|
+| **1.6.2** | Todas las funciones verificadas; columnas de la lista seleccionables en «Ajustes», también en la barra lateral (deseo de los comentarios). |
 | **1.6.1** | Cinco funciones verificadas, tres aún experimentales; la etiqueta se oculta tras opinar (issue #32). |
 | **1.6.0** | Funciones experimentales siempre visibles, marca y cruz para opinar, pestaña «Ajustes», `show_statistics`, confirmación de valores numéricos. |
 | **1.5.1** | Corregido: las estadísticas muestran **Desconocido** y una indicación sobre la disponibilidad en lugar de solo «0 en línea, 0 sin conexión»; **Hacer foto** abre la vista de cámara en Android; **Funciones (Expose)** sin segunda barra de desplazamiento y con etiqueta legible en los campos numéricos. |
@@ -399,18 +414,18 @@ Cada archivo `.py`, `.js` y `.yaml` lleva en la primera línea un hash SHA-256 d
 
 | Archivo | SHA-256 |
 |---|---|
-| `custom_components/zigbee2mqtt_manager/manifest.json` | `bc12e7e7905e6000381016e939ef3063c45d84bb71b4d7cc741fb54d1a25601f` |
-| `custom_components/zigbee2mqtt_manager/strings.json` | `8e2b01d215a0f00f2e7d2a5465b4e05287bcb7d25047a709dd378bbbc130d895` |
+| `custom_components/zigbee2mqtt_manager/manifest.json` | `37881992bdad5573649f51e7d0922056653f2cff380818527a2a2969117fd5e6` |
+| `custom_components/zigbee2mqtt_manager/strings.json` | `54e0e39e27ea1339e1b6c548aa1a1c819e85b07b655fc0730468cf0aa0ba197e` |
 | `custom_components/zigbee2mqtt_manager/icons.json` | `7edb380606df1bfbae5954235fcab84bed87d0b0d5a1c40834653dbd1a7c3d7e` |
-| `custom_components/zigbee2mqtt_manager/translations/de.json` | `8e2b01d215a0f00f2e7d2a5465b4e05287bcb7d25047a709dd378bbbc130d895` |
-| `custom_components/zigbee2mqtt_manager/translations/en.json` | `6b0ea4a19cb342cfcf85a2e7c2d2f7740b5a279615bf22b03a16822fb4df55f1` |
-| `custom_components/zigbee2mqtt_manager/translations/nl.json` | `b95b3a6de01432d8489034233acb31d2f2f9ece4177e26ad74d3f58853eaec43` |
-| `custom_components/zigbee2mqtt_manager/translations/fr.json` | `647237d11b75e524dce617b90f9e364d45f9bf0ac0c709d8d80e8994b03bd06b` |
-| `custom_components/zigbee2mqtt_manager/translations/es.json` | `721a83e69d1ebf8024bc36246552b7b03faf039b384993cc0b46bc1840b934a0` |
-| `custom_components/zigbee2mqtt_manager/translations/sr.json` | `6dee411c70c2dabc5f7a2d4bd82a8720c1a7fc92cae8a5ef3930b3d5aebaa390` |
-| `custom_components/zigbee2mqtt_manager/translations/ro.json` | `8a5ad3a3041edf8e9e15a64b09d0f618313369edf567dd03f64167f009fa768c` |
-| `custom_components/zigbee2mqtt_manager/translations/it.json` | `a046d5564256689bba98b0b7faffbf013834a3e6c3fed9d94107c403f359f3d1` |
-| `custom_components/zigbee2mqtt_manager/translations/sr-Latn.json` | `66161f887d877b9b0d10853cab4d8a1c47767069789a1d597dbb8d42a430b55d` |
+| `custom_components/zigbee2mqtt_manager/translations/de.json` | `54e0e39e27ea1339e1b6c548aa1a1c819e85b07b655fc0730468cf0aa0ba197e` |
+| `custom_components/zigbee2mqtt_manager/translations/en.json` | `908406c27dc634be8e5032a2723f20d93a70e4e146dcc475b64a8af7686ebb0b` |
+| `custom_components/zigbee2mqtt_manager/translations/nl.json` | `8958ed4c0344c295b0111c963e945b869ff1fef07ce25b22b1b7406a4ed4fb99` |
+| `custom_components/zigbee2mqtt_manager/translations/fr.json` | `00d6d115422f47705000ecb7a1609c9f9508f1a7f89ce64cb63efc58918a5021` |
+| `custom_components/zigbee2mqtt_manager/translations/es.json` | `b0e716331073eda4032896aceb95883ae4befb72a345c6ef37d90020a539331f` |
+| `custom_components/zigbee2mqtt_manager/translations/sr.json` | `4ba3af6b2f2a2c18a58d37ea7fee88703891126248817eec9c58e897395ad742` |
+| `custom_components/zigbee2mqtt_manager/translations/ro.json` | `8106600448920acafa23c33d076049eae53cd647bab315d419742732d237f75d` |
+| `custom_components/zigbee2mqtt_manager/translations/it.json` | `1689fed6bd9d127f01e7e147dc76086592379d2f0bac4adcba1ffb4d301f1612` |
+| `custom_components/zigbee2mqtt_manager/translations/sr-Latn.json` | `5cc912f410e10eee2c32c669f642038e9444c744cdf6ee6707dffda4e2f73694` |
 | `hacs.json` | `8939982e245783f7a41fb7f76e3da661b7250b5cec9385085ab68f19cea5cfda` |
 
 ## Privacidad y opiniones
@@ -419,7 +434,7 @@ Sin un clic no se envía nada. La marca muestra antes lo que se transmite (proye
 
 ## Meine smarte Welt
 
-Seguirme apoya mi trabajo: [YouTube](https://www.youtube.com/@meinesmartewelt) · [Facebook](https://www.facebook.com/meinesmartewelt) · [Instagram](https://www.instagram.com/meinesmartewelt) · [TikTok](https://www.tiktok.com/@meinesmartewelt) · [GitHub](https://github.com/meine-smarte-welt) · [Blog](https://meinesmartewelt.de)
+Seguirme apoya mi trabajo: [YouTube](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1) · [Facebook](https://www.facebook.com/meinesmartewelt) · [Instagram](https://www.instagram.com/meinesmartewelt) · [TikTok](https://www.tiktok.com/@meinesmartewelt) · [GitHub](https://github.com/meine-smarte-welt) · [Blog](https://meinesmartewelt.de)
 
 ## Licencia
 

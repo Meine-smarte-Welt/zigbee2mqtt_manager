@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Zigbee2MQTT Manager",
-        "description": "Повезује менаџер са вашом Zigbee2MQTT инстанцом, подразумевано преко MQTT интеграције Home Assistant-а. Опционо: други MQTT брокер (поља испод).",
+        "description": "Повезује менаџер са вашом Zigbee2MQTT инстанцом, подразумевано преко MQTT интеграције Home Assistant-а. Опционо: други MQTT брокер (поља испод).\n\nСвиђа вам се интеграција? [Претплатите се на YouTube]({youtube_url}) · [Подржите]({support_url}) – све функције раде и без тога.",
         "data": {
           "base_topic": "Основна тема base_topic",
           "low_battery_threshold": "Праг за низак ниво батерије (%)",
@@ -15,7 +15,7 @@
         },
         "data_description": {
           "base_topic": "Мора да се поклапа са mqtt.base_topic у Zigbee2MQTT конфигурацији (подразумевано: zigbee2mqtt).",
-          "broker_host": "Оставите празно ако Zigbee2MQTT користи MQTT брокер Home Assistant-а. Иначе унесите адресу брокера, нпр. друге локације преко VPN-а. Експериментално, ограничено тестирано."
+          "broker_host": "Оставите празно ако Zigbee2MQTT користи MQTT брокер Home Assistant-а. Иначе унесите адресу брокера, нпр. друге локације преко VPN-а."
         }
       },
       "reconfigure": {
@@ -30,7 +30,7 @@
         },
         "data_description": {
           "base_topic": "Мора да se поклапа са mqtt.base_topic у Zigbee2MQTT.",
-          "broker_host": "Оставите празно ако Zigbee2MQTT користи MQTT брокер Home Assistant-а. Иначе унесите адресу брокера, нпр. друге локације преко VPN-а. Експериментално, ограничено тестирано."
+          "broker_host": "Оставите празно ако Zigbee2MQTT користи MQTT брокер Home Assistant-а. Иначе унесите адресу брокера, нпр. друге локације преко VPN-а."
         }
       }
     },
@@ -49,7 +49,7 @@
     "step": {
       "init": {
         "title": "Zigbee2MQTT Manager – подешавања",
-        "description": "Инсталирана верзија: **{version}**\n\nОсновна тема (base topic) ове инстанце: **{base_topic}**\n\n{update_info}\n\nУтисци и жеље: {feedback_url}",
+        "description": "Инсталирана верзија: **{version}**\n\nОсновна тема (base topic) ове инстанце: **{base_topic}**\n\n{update_info}\n\nУтисци и жеље: {feedback_url}\n\nСвиђа вам се интеграција? [Претплатите се на YouTube]({youtube_url}) · [Подржите]({support_url}) – све функције раде и без тога.",
         "data": {
           "low_battery_threshold": "Праг за низак ниво батерије (%)",
           "critical_battery_threshold": "Праг за критичан ниво батерије (%)",

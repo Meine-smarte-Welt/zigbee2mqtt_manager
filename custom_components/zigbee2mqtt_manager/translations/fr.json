@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Zigbee2MQTT Manager",
-        "description": "Connecte le gestionnaire à ton instance Zigbee2MQTT, par défaut via l'intégration MQTT de Home Assistant. En option : un autre courtier MQTT (champs ci-dessous).",
+        "description": "Connecte le gestionnaire à ton instance Zigbee2MQTT, par défaut via l'intégration MQTT de Home Assistant. En option : un autre courtier MQTT (champs ci-dessous).\n\nL'intégration te plaît ? [S'abonner sur YouTube]({youtube_url}) · [Soutenir]({support_url}) – toutes les fonctions restent utilisables sans.",
         "data": {
           "base_topic": "Base topic",
           "low_battery_threshold": "Seuil « batterie faible » (%)",
@@ -15,7 +15,7 @@
         },
         "data_description": {
           "base_topic": "Correspond à `mqtt.base_topic` dans la configuration de Zigbee2MQTT (par défaut : zigbee2mqtt).",
-          "broker_host": "Laisse vide si Zigbee2MQTT utilise le courtier MQTT de Home Assistant. Sinon, indique l'adresse du courtier, p. ex. d'un second site via VPN. Expérimental, peu testé."
+          "broker_host": "Laisse vide si Zigbee2MQTT utilise le courtier MQTT de Home Assistant. Sinon, indique l'adresse du courtier, p. ex. d'un second site via VPN."
         }
       },
       "reconfigure": {
@@ -30,7 +30,7 @@
         },
         "data_description": {
           "base_topic": "Doit correspondre à `mqtt.base_topic` dans Zigbee2MQTT.",
-          "broker_host": "Laisse vide si Zigbee2MQTT utilise le courtier MQTT de Home Assistant. Sinon, indique l'adresse du courtier, p. ex. d'un second site via VPN. Expérimental, peu testé."
+          "broker_host": "Laisse vide si Zigbee2MQTT utilise le courtier MQTT de Home Assistant. Sinon, indique l'adresse du courtier, p. ex. d'un second site via VPN."
         }
       }
     },
@@ -49,7 +49,7 @@
     "step": {
       "init": {
         "title": "Zigbee2MQTT Manager – paramètres",
-        "description": "Version installée : **{version}**\n\nBase topic de cette instance : **{base_topic}**\n\n{update_info}\n\nRetours et souhaits: {feedback_url}",
+        "description": "Version installée : **{version}**\n\nBase topic de cette instance : **{base_topic}**\n\n{update_info}\n\nRetours et souhaits: {feedback_url}\n\nL'intégration te plaît ? [S'abonner sur YouTube]({youtube_url}) · [Soutenir]({support_url}) – toutes les fonctions restent utilisables sans.",
         "data": {
           "low_battery_threshold": "Seuil « batterie faible » (%)",
           "critical_battery_threshold": "Seuil « batterie critique » (%)",

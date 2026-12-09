@@ -1,6 +1,13 @@
 | [🇩🇪<br>**Deutsch**](README.md) | [🇬🇧<br>**English**](README.en.md) | [🇳🇱<br>**Nederlands**](README.nl.md) | [🇫🇷<br>**Français**](README.fr.md) | [🇪🇸<br>**Español**](README.es.md) | [🇮🇹<br>**Italiano**](README.it.md) | 🇷🇸<br>**Српски** | [🇷🇴<br>**Română**](README.ro.md) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 
+[![Претплатите се на YouTube](https://img.shields.io/badge/YouTube-%D0%9F%D1%80%D0%B5%D1%82%D0%BF%D0%BB%D0%B0%D1%82%D0%B8%D1%82%D0%B5_%D1%81%D0%B5-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-%D0%9F%D1%80%D0%B0%D1%82%D0%B8%D1%82%D0%B5-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-%D0%9F%D1%80%D0%B0%D1%82%D0%B8%D1%82%D0%B5-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-%D0%9F%D1%80%D0%B0%D1%82%D0%B8%D1%82%D0%B5-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-%D0%A7%D0%B8%D1%82%D0%B0%D1%98%D1%82%D0%B5-3b6642)](https://meinesmartewelt.de)
+[![Подржите](https://img.shields.io/badge/%D0%9F%D0%BE%D0%B4%D1%80%D0%B6%D0%B8%D1%82%D0%B5-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
+
 ![Zigbee2MQTT Manager – банер](docs/images/zigbee2mqtt_manager.webp)
 
 # Zigbee2MQTT Manager за Home Assistant
@@ -12,6 +19,12 @@
 Zigbee2MQTT Manager омогућава управљање Zigbee2MQTT-ом директно у Home Assistant-у: уређаји, батерије, ажурирања фирмвера, групе, повезивања (bindings) и мост (bridge) у једној картици на контролној табли – као HACS интеграција.
 
 ![Листа уређаја у картици](docs/images/zigbee2mqtt_manager_karte.webp)
+
+## Шта је ново у 1.6.2
+
+- **Све функције су сада проверене:** скривање категорија, Notification Center и спољни MQTT брокер (повратне информације „ради” из картице). Ознаке, квачица и крстић нестају, функције остају.
+- **Листа у више колона може да се искључи (жеља из повратних информација):** У **Подешавања → Категорије** сада бирате **колоне листе уређаја** (Као у едитору, Аутоматски, 1 до 4). „1” искључује колоне. Важи за овај прегледач и за унос у бочној траци.
+- **Meine smarte Welt:** У **Подешавања** сада постоји и „Подржите” (Linktree); YouTube веза директно отвара претплату. Све функције раде и без претплате или донације.
 
 ## Шта је ново у 1.6.1
 
@@ -98,6 +111,7 @@ Zigbee2MQTT Manager омогућава управљање Zigbee2MQTT-ом ди�
 
 | Верзија | Измене |
 |---|---|
+| **1.6.2** | Све функције проверене; колоне листе бирају се у „Подешавања”, и у бочној траци (жеља из повратних информација). |
 | **1.6.1** | Пет функција проверено, три и даље експерименталне; ознака нестаје после повратне информације (issue #32). |
 | **1.6.0** | Експерименталне функције увек видљиве, квачица и крстић, картица „Подешавања”, потврда за бројчане вредности. |
 | **1.5.1** | Исправљено: статистика са **Непознато** и упутством о доступности; **Снимање фотографије** отвара камеру на Андроиду; **Функције (Expose)** без другог клизача за скроловање. |
@@ -115,7 +129,7 @@ Zigbee2MQTT Manager омогућава управљање Zigbee2MQTT-ом ди�
 
 ## Meine smarte Welt
 
-Праћење подржава мој рад: [YouTube](https://www.youtube.com/@meinesmartewelt) · [Facebook](https://www.facebook.com/meinesmartewelt) · [Instagram](https://www.instagram.com/meinesmartewelt) · [TikTok](https://www.tiktok.com/@meinesmartewelt) · [GitHub](https://github.com/meine-smarte-welt) · [Blog](https://meinesmartewelt.de)
+Праћење подржава мој рад: [YouTube](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1) · [Facebook](https://www.facebook.com/meinesmartewelt) · [Instagram](https://www.instagram.com/meinesmartewelt) · [TikTok](https://www.tiktok.com/@meinesmartewelt) · [GitHub](https://github.com/meine-smarte-welt) · [Blog](https://meinesmartewelt.de)
 
 ## Лиценца
 

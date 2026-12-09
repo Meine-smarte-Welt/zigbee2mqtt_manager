@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Zigbee2MQTT Manager",
-        "description": "Verbindet den Manager mit deiner Zigbee2MQTT-Instanz, standardmäßig über die MQTT-Integration von Home Assistant. Optional: ein anderer MQTT-Broker (Felder unten).",
+        "description": "Verbindet den Manager mit deiner Zigbee2MQTT-Instanz, standardmäßig über die MQTT-Integration von Home Assistant. Optional: ein anderer MQTT-Broker (Felder unten).\n\nGefällt dir die Integration? [YouTube abonnieren]({youtube_url}) · [Unterstützen]({support_url}) – alle Funktionen bleiben auch ohne nutzbar.",
         "data": {
           "base_topic": "Base-Topic",
           "low_battery_threshold": "Schwelle für „Batterie niedrig“ (%)",
@@ -15,7 +15,7 @@
         },
         "data_description": {
           "base_topic": "Entspricht `mqtt.base_topic` in der Zigbee2MQTT-Konfiguration (Standard: zigbee2mqtt).",
-          "broker_host": "Leer lassen, wenn Zigbee2MQTT am MQTT-Broker von Home Assistant hängt. Sonst die Adresse des Brokers, z. B. eines zweiten Standorts im VPN. Experimentell, nur eingeschränkt getestet."
+          "broker_host": "Leer lassen, wenn Zigbee2MQTT am MQTT-Broker von Home Assistant hängt. Sonst die Adresse des Brokers, z. B. eines zweiten Standorts im VPN."
         }
       },
       "reconfigure": {
@@ -30,7 +30,7 @@
         },
         "data_description": {
           "base_topic": "Muss mit `mqtt.base_topic` in Zigbee2MQTT übereinstimmen.",
-          "broker_host": "Leer lassen, wenn Zigbee2MQTT am MQTT-Broker von Home Assistant hängt. Sonst die Adresse des Brokers, z. B. eines zweiten Standorts im VPN. Experimentell, nur eingeschränkt getestet."
+          "broker_host": "Leer lassen, wenn Zigbee2MQTT am MQTT-Broker von Home Assistant hängt. Sonst die Adresse des Brokers, z. B. eines zweiten Standorts im VPN."
         }
       }
     },
@@ -49,7 +49,7 @@
     "step": {
       "init": {
         "title": "Zigbee2MQTT Manager – Einstellungen",
-        "description": "Installierte Version: **{version}**\n\nBase-Topic dieser Instanz: **{base_topic}**\n\n{update_info}\n\nRückmeldung und Wünsche: {feedback_url}",
+        "description": "Installierte Version: **{version}**\n\nBase-Topic dieser Instanz: **{base_topic}**\n\n{update_info}\n\nRückmeldung und Wünsche: {feedback_url}\n\nGefällt dir die Integration? [YouTube abonnieren]({youtube_url}) · [Unterstützen]({support_url}) – alle Funktionen bleiben auch ohne nutzbar.",
         "data": {
           "low_battery_threshold": "Schwelle für „Batterie niedrig“ (%)",
           "critical_battery_threshold": "Schwelle für „Batterie kritisch“ (%)",

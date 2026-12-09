@@ -1,10 +1,10 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 63a94bb8139a0c88d9340fa6847f1131ed041284af56a9131fe7c237008b296a
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 40e93b384a07507aa315020d46bc816d50ab87772013c1fee5ac16e1fbeffa20
 """Konstanten für Zigbee2MQTT Manager."""
 
 from datetime import timedelta
 
 DOMAIN = "zigbee2mqtt_manager"
-VERSION = "1.6.1"
+VERSION = "1.6.2"
 
 CONF_BASE_TOPIC = "base_topic"
 CONF_LOW_BATTERY = "low_battery_threshold"
@@ -132,12 +132,8 @@ FEATURE_NUMERIC_EDIT = "expose_numeric_edit"
 FEATURE_LIST_COLUMNS = "list_columns"
 FEATURE_DEVICE_IMAGES = "device_images"
 FEATURE_STATISTICS = "statistics_tab"
-# Seit 1.6.1 sind fünf Funktionen geprüft; diese drei bleiben experimentell.
-EXPERIMENTAL_FEATURES: tuple[dict[str, str], ...] = (
-    {"key": "category_toggles", "since": "1.6.0", "icon": "mdi:eye-outline"},
-    {"key": "notification_center", "since": "1.1.1", "icon": "mdi:bell-ring-outline"},
-    {"key": "external_broker", "since": "1.3.0", "icon": "mdi:server-network"},
-)
+# Seit 1.6.2 sind alle Funktionen geprüft (Regel 0.12); neue Funktionen kommen wieder hier hinein.
+EXPERIMENTAL_FEATURES: tuple[dict[str, str], ...] = ()
 EXPERIMENTAL_KEYS: tuple[str, ...] = tuple(f["key"] for f in EXPERIMENTAL_FEATURES)
 # Früher experimentelle Schlüssel: die wirkungslose Aktion experimental_set_feature nimmt sie weiter an.
 LEGACY_FEATURE_KEYS: tuple[str, ...] = (

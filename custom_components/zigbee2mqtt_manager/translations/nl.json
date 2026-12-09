@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Zigbee2MQTT Manager",
-        "description": "Verbindt de manager met je Zigbee2MQTT-instantie, standaard via de MQTT-integratie van Home Assistant. Optioneel: een andere MQTT-broker (velden hieronder).",
+        "description": "Verbindt de manager met je Zigbee2MQTT-instantie, standaard via de MQTT-integratie van Home Assistant. Optioneel: een andere MQTT-broker (velden hieronder).\n\nVind je de integratie goed? [Abonneren op YouTube]({youtube_url}) · [Steunen]({support_url}) – alle functies werken ook zonder.",
         "data": {
           "base_topic": "Base-topic",
           "low_battery_threshold": "Drempel voor „batterij laag” (%)",
@@ -15,7 +15,7 @@
         },
         "data_description": {
           "base_topic": "Komt overeen met `mqtt.base_topic` in de Zigbee2MQTT-configuratie (standaard: zigbee2mqtt).",
-          "broker_host": "Laat leeg als Zigbee2MQTT de MQTT-broker van Home Assistant gebruikt. Vul anders het adres van de broker in, bijv. een tweede locatie via VPN. Experimenteel, beperkt getest."
+          "broker_host": "Laat leeg als Zigbee2MQTT de MQTT-broker van Home Assistant gebruikt. Vul anders het adres van de broker in, bijv. een tweede locatie via VPN."
         }
       },
       "reconfigure": {
@@ -30,7 +30,7 @@
         },
         "data_description": {
           "base_topic": "Moet overeenkomen met `mqtt.base_topic` in Zigbee2MQTT.",
-          "broker_host": "Laat leeg als Zigbee2MQTT de MQTT-broker van Home Assistant gebruikt. Vul anders het adres van de broker in, bijv. een tweede locatie via VPN. Experimenteel, beperkt getest."
+          "broker_host": "Laat leeg als Zigbee2MQTT de MQTT-broker van Home Assistant gebruikt. Vul anders het adres van de broker in, bijv. een tweede locatie via VPN."
         }
       }
     },
@@ -49,7 +49,7 @@
     "step": {
       "init": {
         "title": "Zigbee2MQTT Manager – instellingen",
-        "description": "Geïnstalleerde versie: **{version}**\n\nBase-topic van deze instantie: **{base_topic}**\n\n{update_info}\n\nFeedback en wensen: {feedback_url}",
+        "description": "Geïnstalleerde versie: **{version}**\n\nBase-topic van deze instantie: **{base_topic}**\n\n{update_info}\n\nFeedback en wensen: {feedback_url}\n\nVind je de integratie goed? [Abonneren op YouTube]({youtube_url}) · [Steunen]({support_url}) – alle functies werken ook zonder.",
         "data": {
           "low_battery_threshold": "Drempel voor „batterij laag” (%)",
           "critical_battery_threshold": "Drempel voor „batterij kritiek” (%)",

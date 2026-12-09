@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 3c3679afc1af5c841e10257b8cdb598c7352b44143544f12edcfd83670ee688c
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 32d2f6427cfe8336b0ff1c418c5a094944bdfcb81c3301880be8894524bd15d7
 """Config Flow für Zigbee2MQTT Manager."""
 
 from __future__ import annotations
@@ -65,6 +65,13 @@ from .notification_bridge import OPT_ENABLED as NC_OPT_ENABLED
 from .notification_bridge import OPT_TYPES as NC_OPT_TYPES
 
 
+
+
+# Abo- und Unterstützen-Hinweis im Einrichtungs- und Optionsdialog (Regel 0.13); URLs nicht in den Übersetzungen
+_SUPPORT_PLACEHOLDERS = {
+    "youtube_url": "https://www.youtube.com/@meinesmartewelt?sub_confirmation=1",
+    "support_url": "https://meinesmartewelt.de/linktree",
+}
 
 def _slider(minimum: int, maximum: int, unit: str) -> NumberSelector:
     """Schieberegler MIT Eingabefeld daneben (Zahl direkt tippen); der Wert kommt als Zahl zurück."""
@@ -220,6 +227,7 @@ class Z2MManagerConfigFlow(ConfigFlow, domain=DOMAIN):
                 }
             ),
             errors=errors,
+            description_placeholders=_SUPPORT_PLACEHOLDERS,
         )
 
     async def async_step_reconfigure(
@@ -347,6 +355,7 @@ class Z2MManagerOptionsFlow(OptionsFlow):
                 or self.config_entry.data.get(CONF_BASE_TOPIC, ""),
                 "update_info": update_info,
                 "feedback_url": "https://feedback.meinesmartewelt.de/",
+                **_SUPPORT_PLACEHOLDERS,
             },
             data_schema=vol.Schema(
                 {

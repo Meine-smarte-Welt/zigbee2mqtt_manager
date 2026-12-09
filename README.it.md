@@ -1,6 +1,13 @@
 | [🇩🇪<br>**Deutsch**](README.md) | [🇬🇧<br>**English**](README.en.md) | [🇳🇱<br>**Nederlands**](README.nl.md) | [🇫🇷<br>**Français**](README.fr.md) | [🇪🇸<br>**Español**](README.es.md) | 🇮🇹<br>**Italiano** | [🇷🇸<br>**Српски**](README.sr.md) | [🇷🇴<br>**Română**](README.ro.md) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 
+[![Iscriviti su YouTube](https://img.shields.io/badge/YouTube-Iscriviti-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Segui-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Segui-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Segui-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Leggi-3b6642)](https://meinesmartewelt.de)
+[![Sostieni](https://img.shields.io/badge/Sostieni-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
+
 ![Zigbee2MQTT Manager – Banner](docs/images/zigbee2mqtt_manager.webp)
 
 # Zigbee2MQTT Manager per Home Assistant
@@ -10,6 +17,12 @@
 Gestisci Zigbee2MQTT senza lasciare Home Assistant: dispositivi, batterie, aggiornamenti firmware, gruppi, binding e bridge in un'unica scheda della dashboard, come integrazione HACS.
 
 [![Apri il repository in Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Meine-smarte-Welt&repository=zigbee2mqtt_manager&category=integration)
+
+## Novità della 1.6.2
+
+- **Tutte le funzioni sono ora verificate:** nascondere le categorie, Notification Center e broker MQTT esterno (riscontri «funziona» dalla scheda). Badge, spunta e croce spariscono, le funzioni restano.
+- **Elenco su più colonne disattivabile (desiderio dai riscontri):** In **Impostazioni → Categorie** scegli ora le **colonne dell'elenco dispositivi** (Come nell'editor, Automatico, da 1 a 4). «1» disattiva le colonne. Vale per questo browser e anche nella voce della barra laterale.
+- **Meine smarte Welt:** In **Impostazioni** c'è anche «Sostieni» (Linktree); il link YouTube apre direttamente l'iscrizione. Tutte le funzioni restano utilizzabili senza iscrizione o donazione.
 
 ## Novità della 1.6.1
 
@@ -61,6 +74,7 @@ Gestisci Zigbee2MQTT senza lasciare Home Assistant: dispositivi, batterie, aggio
 
 | Versione | Modifiche |
 |---|---|
+| **1.6.2** | Tutte le funzioni verificate; colonne dell'elenco selezionabili in «Impostazioni», anche nella barra laterale (desiderio dai riscontri). |
 | **1.6.1** | Cinque funzioni verificate, tre ancora sperimentali; il badge sparisce dopo il riscontro (issue #32). |
 | **1.6.0** | Funzioni sperimentali sempre visibili, spunta e croce, scheda «Impostazioni», conferma per i valori numerici. |
 | **1.5.1** | Corretto: statistiche con **Sconosciuto** e indicazione sulla disponibilità; **Scattare una foto** apre la fotocamera su Android; **Funzioni (Expose)** senza seconda barra di scorrimento. |
@@ -73,7 +87,7 @@ Senza un clic non viene inviato nulla. La spunta mostra prima i dati (progetto, 
 
 ## Meine smarte Welt
 
-Seguirmi sostiene il mio lavoro: [YouTube](https://www.youtube.com/@meinesmartewelt) · [Facebook](https://www.facebook.com/meinesmartewelt) · [Instagram](https://www.instagram.com/meinesmartewelt) · [TikTok](https://www.tiktok.com/@meinesmartewelt) · [GitHub](https://github.com/meine-smarte-welt) · [Blog](https://meinesmartewelt.de)
+Seguirmi sostiene il mio lavoro: [YouTube](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1) · [Facebook](https://www.facebook.com/meinesmartewelt) · [Instagram](https://www.instagram.com/meinesmartewelt) · [TikTok](https://www.tiktok.com/@meinesmartewelt) · [GitHub](https://github.com/meine-smarte-welt) · [Blog](https://meinesmartewelt.de)
 
 ## Licenza
 

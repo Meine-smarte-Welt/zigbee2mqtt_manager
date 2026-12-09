@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Zigbee2MQTT Manager",
-        "description": "Conectează managerul la instanța ta Zigbee2MQTT, implicit prin integrarea MQTT din Home Assistant. Opțional: un alt broker MQTT (câmpurile de mai jos).",
+        "description": "Conectează managerul la instanța ta Zigbee2MQTT, implicit prin integrarea MQTT din Home Assistant. Opțional: un alt broker MQTT (câmpurile de mai jos).\n\nÎți place integrarea? [Abonează-te pe YouTube]({youtube_url}) · [Susține]({support_url}) – toate funcțiile rămân utilizabile și fără.",
         "data": {
           "base_topic": "Topic de bază",
           "low_battery_threshold": "Prag pentru „baterie slabă” (%)",
@@ -15,7 +15,7 @@
         },
         "data_description": {
           "base_topic": "Corespunde cu `mqtt.base_topic` din configurația Zigbee2MQTT (implicit: zigbee2mqtt).",
-          "broker_host": "Lasă gol dacă Zigbee2MQTT folosește brokerul MQTT al Home Assistant. Altfel introdu adresa brokerului, de ex. o a doua locație accesată prin VPN. Experimental, testat doar sumar."
+          "broker_host": "Lasă gol dacă Zigbee2MQTT folosește brokerul MQTT al Home Assistant. Altfel introdu adresa brokerului, de ex. o a doua locație accesată prin VPN."
         }
       },
       "reconfigure": {
@@ -30,7 +30,7 @@
         },
         "data_description": {
           "base_topic": "Trebuie să corespundă cu `mqtt.base_topic` din Zigbee2MQTT.",
-          "broker_host": "Lasă gol dacă Zigbee2MQTT folosește brokerul MQTT al Home Assistant. Altfel introdu adresa brokerului, de ex. o a doua locație accesată prin VPN. Experimental, testat doar sumar."
+          "broker_host": "Lasă gol dacă Zigbee2MQTT folosește brokerul MQTT al Home Assistant. Altfel introdu adresa brokerului, de ex. o a doua locație accesată prin VPN."
         }
       }
     },
@@ -49,7 +49,7 @@
     "step": {
       "init": {
         "title": "Zigbee2MQTT Manager – setări",
-        "description": "Versiune instalată: **{version}**\n\nTopicul de bază al acestei instanțe: **{base_topic}**\n\n{update_info}\n\nPăreri și dorințe: {feedback_url}",
+        "description": "Versiune instalată: **{version}**\n\nTopicul de bază al acestei instanțe: **{base_topic}**\n\n{update_info}\n\nPăreri și dorințe: {feedback_url}\n\nÎți place integrarea? [Abonează-te pe YouTube]({youtube_url}) · [Susține]({support_url}) – toate funcțiile rămân utilizabile și fără.",
         "data": {
           "low_battery_threshold": "Prag pentru „baterie slabă” (%)",
           "critical_battery_threshold": "Prag pentru „baterie critică” (%)",

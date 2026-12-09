@@ -1,4 +1,4 @@
-// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): b52b690f3f038a822e6a623794a8ed22a6670799bc1618b68558ff5d4106daaa
+// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 25c5e2f1d9cebbe55d614927cdca47649e6c3790b456a11a6e16857262758ee4
 /**
  * zigbee2mqtt-manager-card
  * -------------------------
@@ -50,7 +50,7 @@
  * Kartentyp: custom:zigbee2mqtt-manager-card
  */
 
-const CARD_VERSION = "1.6.1";
+const CARD_VERSION = "1.6.2";
 
 // Logo als Symbol "zmm:logo": eigener Symbolsatz für Home Assistant (nutzbar in jedem ha-icon,
 // Symbolauswahl, Dashboards, Skripten). Der Satz "mdi:" selbst ist fest in Home Assistant eingebaut
@@ -355,14 +355,13 @@ function withDefaults(config) {
 
 // Experimentelle Funktionen (noch nicht bestätigt): immer sichtbar und aktiv, mit Badge. Schlüsselgleich mit
 // EXPERIMENTAL_FEATURES in const.py. Eintrag: { key, since, icon, gruppe }.
-const EXPERIMENTAL = [
-  { key: "category_toggles", since: "1.6.0", icon: "mdi:eye-outline", gruppe: "views" },
-  { key: "notification_center", since: "1.1.1", icon: "mdi:bell-ring-outline", gruppe: "background" },
-  { key: "external_broker", since: "1.3.0", icon: "mdi:server-network", gruppe: "background" },
-];
+// Seit 1.6.2 sind alle Funktionen geprüft; die Liste ist leer, das Gerüst bleibt für neue Funktionen.
+const EXPERIMENTAL = [];
 // Gemerkte Rückmeldungen je Home-Assistant-Benutzer (alle Geräte), gültig für eine Version (Issue #32)
 const FEEDBACK_KEY = "zigbee2mqtt_manager_feedback";
 const HIDDEN_TABS_KEY = "zigbee2mqtt_manager_hidden_tabs";
+// Spalten der Geräteliste in diesem Browser (seit 1.6.2, Wunsch aus den Rückmeldungen); leer = wie im Karteneditor
+const LIST_COLS_KEY = "zigbee2mqtt_manager_list_columns";
 const LIST_COLUMNS_VALUES = ["auto", "1", "2", "3", "4"];
 
 function escapeHtml(value) {
@@ -377,10 +376,11 @@ const esc = escapeHtml;
 /* Rückmeldeknöpfe für die Karten von „Meine smarte Welt“ (Vorlage 14, Stand 4.6.0), ohne export in die Karte
    eingefügt. Gegenüber der Vorlage ergänzt: nur die Texte und die Auswahl der weiteren Projektsprachen. */
 const MSW_ZIEL = 'https://feedback.meinesmartewelt.de/';
+const MSW_UNTERSTUETZEN = 'https://meinesmartewelt.de/linktree'; // Regel 0.13
 const MSW_TICKETS = 'https://meinesmartewelt.de/meine-tickets';
 // Symbole aus Home Assistant (Material Design Icons). Für TikTok gibt es dort keines, deshalb die Note.
 const MSW_KANAELE = [
-  ['YouTube', 'mdi:youtube', 'https://www.youtube.com/@meinesmartewelt'],
+  ['YouTube', 'mdi:youtube', 'https://www.youtube.com/@meinesmartewelt?sub_confirmation=1'],
   ['Facebook', 'mdi:facebook', 'https://www.facebook.com/meinesmartewelt'],
   ['Instagram', 'mdi:instagram', 'https://www.instagram.com/meinesmartewelt'],
   ['TikTok', 'mdi:music-note', 'https://www.tiktok.com/@meinesmartewelt'],
@@ -392,28 +392,28 @@ const MSW_TEXTE = {
     gesendet: 'Das wird an meinesmartewelt.de gesendet:',
     senden: 'Senden', abbrechen: 'Abbrechen', schliessen: 'Schließen', danke: 'Danke, angekommen.',
     weg: 'Senden nicht möglich.', formular: 'Im Browser öffnen', rueck: 'Rückmeldung geben', wunsch: 'Wunsch vorschlagen',
-    hilfe: 'Individuelle Hilfe: meine Tickets', folgen: 'Folgen unterstützt meine Arbeit.',
+    hilfe: 'Individuelle Hilfe: meine Tickets', unterstuetzen: 'Unterstützen', folgen: 'Folgen unterstützt meine Arbeit.',
     liste: "Experimentelle Funktionen", bitte: "Mit der Maus über „Experimentell“ fahren (am Handy antippen): ✓ funktioniert, ✕ Fehler.", keine: "Aktuell gibt es keine experimentellen Funktionen."},
   en: {neu: 'New', experimentell: 'Experimental', ok: 'Works for me', fehler: 'Report a problem',
     okTitel: 'Report this feature as tested?', fehlerTitel: 'What happened?', wunschTitel: 'Your wish', meldungTitel: 'Your feedback',
     gesendet: 'This will be sent to meinesmartewelt.de:',
     senden: 'Send', abbrechen: 'Cancel', schliessen: 'Close', danke: 'Thank you, received.',
     weg: 'Could not send.', formular: 'Open in browser', rueck: 'Give feedback', wunsch: 'Request a feature',
-    hilfe: 'Individual help: my tickets', folgen: 'Following supports my work.',
+    hilfe: 'Individual help: my tickets', unterstuetzen: 'Support', folgen: 'Following supports my work.',
     liste: "Experimental features", bitte: "Hover over “Experimental” (tap on a phone): ✓ works, ✕ problem.", keine: "There are no experimental features at the moment."},
   nl: {neu: 'Nieuw', experimentell: 'Experimenteel', ok: 'Werkt bij mij', fehler: 'Probleem melden',
     okTitel: 'Functie als getest melden?', fehlerTitel: 'Probleem melden', wunschTitel: 'Jouw wens', meldungTitel: 'Jouw feedback',
     gesendet: 'Dit wordt naar meinesmartewelt.de gestuurd:',
     senden: 'Versturen', abbrechen: 'Annuleren', schliessen: 'Sluiten', danke: 'Bedankt, ontvangen.',
     weg: 'Versturen niet mogelijk.', formular: 'In browser openen', rueck: 'Feedback geven', wunsch: 'Wens voorstellen',
-    hilfe: 'Persoonlijke hulp: mijn tickets', folgen: 'Volgen steunt mijn werk.',
+    hilfe: 'Persoonlijke hulp: mijn tickets', unterstuetzen: 'Steunen', folgen: 'Volgen steunt mijn werk.',
     liste: "Experimentele functies", bitte: "Beweeg de muis over “Experimenteel” (tik op de telefoon): ✓ werkt, ✕ probleem.", keine: "Er zijn momenteel geen experimentele functies."},
-  "fr": {neu: "Nouveau", experimentell: "Expérimental", ok: "Fonctionne chez moi", fehler: "Signaler un problème", okTitel: "Signaler cette fonction comme testée ?", fehlerTitel: "Signaler un problème", wunschTitel: "Votre souhait", meldungTitel: "Votre retour", gesendet: "Ceci sera envoyé à meinesmartewelt.de :", senden: "Envoyer", abbrechen: "Annuler", schliessen: "Fermer", danke: "Merci, bien reçu.", weg: "Envoi impossible.", formular: "Ouvrir dans le navigateur", rueck: "Donner un retour", wunsch: "Proposer un souhait", hilfe: "Aide individuelle : mes tickets", folgen: "Vous abonner soutient mon travail.", liste: "Fonctions expérimentales", bitte: "Survolez « Expérimental » (touchez sur téléphone) : ✓ fonctionne, ✕ problème.", keine: "Il n'y a actuellement aucune fonction expérimentale."},
-  "es": {neu: "Nuevo", experimentell: "Experimental", ok: "A mí me funciona", fehler: "Informar de un problema", okTitel: "¿Informar de que esta función está probada?", fehlerTitel: "Informar de un problema", wunschTitel: "Tu deseo", meldungTitel: "Tu opinión", gesendet: "Esto se enviará a meinesmartewelt.de:", senden: "Enviar", abbrechen: "Cancelar", schliessen: "Cerrar", danke: "Gracias, recibido.", weg: "No se puede enviar.", formular: "Abrir en el navegador", rueck: "Dar opinión", wunsch: "Proponer un deseo", hilfe: "Ayuda individual: mis tickets", folgen: "Seguirme apoya mi trabajo.", liste: "Funciones experimentales", bitte: "Pasa el ratón por «Experimental» (en el móvil, tócalo): ✓ funciona, ✕ problema.", keine: "Ahora mismo no hay funciones experimentales."},
-  "ro": {neu: "Nou", experimentell: "Experimental", ok: "La mine funcționează", fehler: "Raportează o problemă", okTitel: "Raportezi această funcție ca testată?", fehlerTitel: "Raportează o problemă", wunschTitel: "Dorința ta", meldungTitel: "Părerea ta", gesendet: "Aceasta se trimite la meinesmartewelt.de:", senden: "Trimite", abbrechen: "Anulează", schliessen: "Închide", danke: "Mulțumesc, am primit.", weg: "Trimiterea nu este posibilă.", formular: "Deschide în browser", rueck: "Trimite o părere", wunsch: "Propune o dorință", hilfe: "Ajutor individual: tichetele mele", folgen: "Urmărirea îmi susține munca.", liste: "Funcții experimentale", bitte: "Treci cu mouse-ul peste „Experimental” (pe telefon atinge): ✓ funcționează, ✕ problemă.", keine: "Momentan nu există funcții experimentale."},
-  "it": {neu: "Nuovo", experimentell: "Sperimentale", ok: "Da me funziona", fehler: "Segnala un problema", okTitel: "Segnalare questa funzione come provata?", fehlerTitel: "Segnala un problema", wunschTitel: "Il tuo desiderio", meldungTitel: "Il tuo riscontro", gesendet: "Questo verrà inviato a meinesmartewelt.de:", senden: "Invia", abbrechen: "Annulla", schliessen: "Chiudi", danke: "Grazie, ricevuto.", weg: "Invio non possibile.", formular: "Apri nel browser", rueck: "Lascia un riscontro", wunsch: "Proponi un desiderio", hilfe: "Aiuto individuale: i miei ticket", folgen: "Seguirmi sostiene il mio lavoro.", liste: "Funzioni sperimentali", bitte: "Passa il mouse su «Sperimentale» (sul telefono tocca): ✓ funziona, ✕ problema.", keine: "Al momento non ci sono funzioni sperimentali."},
-  "sr": {neu: "Ново", experimentell: "Експериментално", ok: "Код мене ради", fehler: "Пријави проблем", okTitel: "Пријавити ову функцију као испробану?", fehlerTitel: "Пријави проблем", wunschTitel: "Ваша жеља", meldungTitel: "Ваш утисак", gesendet: "Ово се шаље на meinesmartewelt.de:", senden: "Пошаљи", abbrechen: "Откажи", schliessen: "Затвори", danke: "Хвала, стигло је.", weg: "Слање није могуће.", formular: "Отвори у прегледачу", rueck: "Пошаљи утисак", wunsch: "Предложи жељу", hilfe: "Појединачна помоћ: моји тикети", folgen: "Праћење подржава мој рад.", liste: "Експерименталне функције", bitte: "Пређите мишем преко „Експериментално” (на телефону додирните): ✓ ради, ✕ проблем.", keine: "Тренутно нема експерименталних функција."},
-  "sr-Latn": {neu: "Novo", experimentell: "Eksperimentalno", ok: "Kod mene radi", fehler: "Prijavi problem", okTitel: "Prijaviti ovu funkciju kao isprobanu?", fehlerTitel: "Prijavi problem", wunschTitel: "Vaša želja", meldungTitel: "Vaš utisak", gesendet: "Ovo se šalje na meinesmartewelt.de:", senden: "Pošalji", abbrechen: "Otkaži", schliessen: "Zatvori", danke: "Hvala, stiglo je.", weg: "Slanje nije moguće.", formular: "Otvori u pregledaču", rueck: "Pošalji utisak", wunsch: "Predloži želju", hilfe: "Pojedinačna pomoć: moji tiketi", folgen: "Praćenje podržava moj rad.", liste: "Eksperimentalne funkcije", bitte: "Pređite mišem preko „Eksperimentalno” (na telefonu dodirnite): ✓ radi, ✕ problem.", keine: "Trenutno nema eksperimentalnih funkcija."}};
+  "fr": {neu: "Nouveau", experimentell: "Expérimental", ok: "Fonctionne chez moi", fehler: "Signaler un problème", okTitel: "Signaler cette fonction comme testée ?", fehlerTitel: "Signaler un problème", wunschTitel: "Votre souhait", meldungTitel: "Votre retour", gesendet: "Ceci sera envoyé à meinesmartewelt.de :", senden: "Envoyer", abbrechen: "Annuler", schliessen: "Fermer", danke: "Merci, bien reçu.", weg: "Envoi impossible.", formular: "Ouvrir dans le navigateur", rueck: "Donner un retour", wunsch: "Proposer un souhait", hilfe: "Aide individuelle : mes tickets", unterstuetzen: 'Soutenir', folgen: "Vous abonner soutient mon travail.", liste: "Fonctions expérimentales", bitte: "Survolez « Expérimental » (touchez sur téléphone) : ✓ fonctionne, ✕ problème.", keine: "Il n'y a actuellement aucune fonction expérimentale."},
+  "es": {neu: "Nuevo", experimentell: "Experimental", ok: "A mí me funciona", fehler: "Informar de un problema", okTitel: "¿Informar de que esta función está probada?", fehlerTitel: "Informar de un problema", wunschTitel: "Tu deseo", meldungTitel: "Tu opinión", gesendet: "Esto se enviará a meinesmartewelt.de:", senden: "Enviar", abbrechen: "Cancelar", schliessen: "Cerrar", danke: "Gracias, recibido.", weg: "No se puede enviar.", formular: "Abrir en el navegador", rueck: "Dar opinión", wunsch: "Proponer un deseo", hilfe: "Ayuda individual: mis tickets", unterstuetzen: 'Apoyar', folgen: "Seguirme apoya mi trabajo.", liste: "Funciones experimentales", bitte: "Pasa el ratón por «Experimental» (en el móvil, tócalo): ✓ funciona, ✕ problema.", keine: "Ahora mismo no hay funciones experimentales."},
+  "ro": {neu: "Nou", experimentell: "Experimental", ok: "La mine funcționează", fehler: "Raportează o problemă", okTitel: "Raportezi această funcție ca testată?", fehlerTitel: "Raportează o problemă", wunschTitel: "Dorința ta", meldungTitel: "Părerea ta", gesendet: "Aceasta se trimite la meinesmartewelt.de:", senden: "Trimite", abbrechen: "Anulează", schliessen: "Închide", danke: "Mulțumesc, am primit.", weg: "Trimiterea nu este posibilă.", formular: "Deschide în browser", rueck: "Trimite o părere", wunsch: "Propune o dorință", hilfe: "Ajutor individual: tichetele mele", unterstuetzen: 'Susține', folgen: "Urmărirea îmi susține munca.", liste: "Funcții experimentale", bitte: "Treci cu mouse-ul peste „Experimental” (pe telefon atinge): ✓ funcționează, ✕ problemă.", keine: "Momentan nu există funcții experimentale."},
+  "it": {neu: "Nuovo", experimentell: "Sperimentale", ok: "Da me funziona", fehler: "Segnala un problema", okTitel: "Segnalare questa funzione come provata?", fehlerTitel: "Segnala un problema", wunschTitel: "Il tuo desiderio", meldungTitel: "Il tuo riscontro", gesendet: "Questo verrà inviato a meinesmartewelt.de:", senden: "Invia", abbrechen: "Annulla", schliessen: "Chiudi", danke: "Grazie, ricevuto.", weg: "Invio non possibile.", formular: "Apri nel browser", rueck: "Lascia un riscontro", wunsch: "Proponi un desiderio", hilfe: "Aiuto individuale: i miei ticket", unterstuetzen: 'Sostieni', folgen: "Seguirmi sostiene il mio lavoro.", liste: "Funzioni sperimentali", bitte: "Passa il mouse su «Sperimentale» (sul telefono tocca): ✓ funziona, ✕ problema.", keine: "Al momento non ci sono funzioni sperimentali."},
+  "sr": {neu: "Ново", experimentell: "Експериментално", ok: "Код мене ради", fehler: "Пријави проблем", okTitel: "Пријавити ову функцију као испробану?", fehlerTitel: "Пријави проблем", wunschTitel: "Ваша жеља", meldungTitel: "Ваш утисак", gesendet: "Ово се шаље на meinesmartewelt.de:", senden: "Пошаљи", abbrechen: "Откажи", schliessen: "Затвори", danke: "Хвала, стигло је.", weg: "Слање није могуће.", formular: "Отвори у прегледачу", rueck: "Пошаљи утисак", wunsch: "Предложи жељу", hilfe: "Појединачна помоћ: моји тикети", unterstuetzen: 'Подржите', folgen: "Праћење подржава мој рад.", liste: "Експерименталне функције", bitte: "Пређите мишем преко „Експериментално” (на телефону додирните): ✓ ради, ✕ проблем.", keine: "Тренутно нема експерименталних функција."},
+  "sr-Latn": {neu: "Novo", experimentell: "Eksperimentalno", ok: "Kod mene radi", fehler: "Prijavi problem", okTitel: "Prijaviti ovu funkciju kao isprobanu?", fehlerTitel: "Prijavi problem", wunschTitel: "Vaša želja", meldungTitel: "Vaš utisak", gesendet: "Ovo se šalje na meinesmartewelt.de:", senden: "Pošalji", abbrechen: "Otkaži", schliessen: "Zatvori", danke: "Hvala, stiglo je.", weg: "Slanje nije moguće.", formular: "Otvori u pregledaču", rueck: "Pošalji utisak", wunsch: "Predloži želju", hilfe: "Pojedinačna pomoć: moji tiketi", unterstuetzen: 'Podržite', folgen: "Praćenje podržava moj rad.", liste: "Eksperimentalne funkcije", bitte: "Pređite mišem preko „Eksperimentalno” (na telefonu dodirnite): ✓ radi, ✕ problem.", keine: "Trenutno nema eksperimentalnih funkcija."}};
 const mswText = hass => {
   const l = String(hass?.language || '');
   return MSW_TEXTE[/^sr[-_]latn/i.test(l) ? 'sr-Latn' : l.slice(0, 2)] || MSW_TEXTE.en;
@@ -585,7 +585,8 @@ function mswKanal(info) {
   const bereich = mswEl('details', {class: 'msw-welt', open: ''}, mswEl('summary', {}, 'Meine smarte Welt'),
     mswEl('p', {}, t.folgen),
     mswEl('div', {class: 'msw-reihe'}, ...MSW_KANAELE.map(([name, symbol, ziel]) => mswLink(ziel, mswSymbol(symbol), name))),
-    mswEl('div', {class: 'msw-reihe'}, mswLink(MSW_TICKETS, mswSymbol('mdi:lifebuoy'), t.hilfe)));
+    mswEl('div', {class: 'msw-reihe'}, mswLink(MSW_TICKETS, mswSymbol('mdi:lifebuoy'), t.hilfe),
+      mswLink(MSW_UNTERSTUETZEN, mswSymbol('mdi:heart-outline'), t.unterstuetzen || 'Support')));
   bereich.addEventListener('click', e => e.stopPropagation());
   return bereich;
 }
@@ -665,6 +666,7 @@ const I18N = {
     exp_g_background: "Hintergrund",
     cat_card_title: "Kategorien",
     cat_card_hint: "Gilt nur in diesem Browser. Dauerhaft für alle stellst du Kategorien und Darstellung im Karteneditor ein.",
+    cols_user: "Spalten der Geräteliste", cols_card: "Wie im Karteneditor", cols_one: "1 (mehrspaltig aus)", cols_auto: "Automatisch",
     chip_devices: "Geräte", chip_offline: "Offline", chip_low_battery: "Batterie niedrig", chip_updates: "Updates",
     search: "Name, Modell oder IEEE suchen", sort: "Sortierung",
     sort_name_asc: "Name A–Z", sort_name_desc: "Name Z–A", sort_battery_asc: "Batterie (niedrig zuerst)",
@@ -862,6 +864,7 @@ const I18N = {
     exp_g_background: "Background",
     cat_card_title: "Categories",
     cat_card_hint: "Applies to this browser only. Set categories and appearance for everyone in the card editor.",
+    cols_user: "Device list columns", cols_card: "As in the card editor", cols_one: "1 (multi-column off)", cols_auto: "Automatic",
     chip_devices: "Devices", chip_offline: "Offline", chip_low_battery: "Low battery", chip_updates: "Updates",
     search: "Search name, model or IEEE", sort: "Sort",
     sort_name_asc: "Name A–Z", sort_name_desc: "Name Z–A", sort_battery_asc: "Battery (lowest first)",
@@ -1051,6 +1054,7 @@ const I18N = {
     exp_g_background: "Achtergrond",
     cat_card_title: "Categorieën",
     cat_card_hint: "Geldt alleen in deze browser. Categorieën en weergave voor iedereen stel je in de kaarteditor in.",
+    cols_user: "Kolommen van de apparatenlijst", cols_card: "Zoals in de kaarteditor", cols_one: "1 (meerdere kolommen uit)", cols_auto: "Automatisch",
     chip_devices: "Apparaten", chip_offline: "Offline", chip_low_battery: "Batterij laag", chip_updates: "Updates",
     search: "Zoek op naam, model of IEEE", sort: "Sortering",
     sort_name_asc: "Naam A–Z", sort_name_desc: "Naam Z–A", sort_battery_asc: "Batterij (laagste eerst)",
@@ -1247,6 +1251,7 @@ const I18N = {
     exp_g_background: "Arrière-plan",
     cat_card_title: "Catégories",
     cat_card_hint: "Valable uniquement dans ce navigateur. Pour tous, réglez les catégories et l'affichage dans l'éditeur de la carte.",
+    cols_user: "Colonnes de la liste d'appareils", cols_card: "Comme dans l'éditeur de la carte", cols_one: "1 (multicolonne désactivé)", cols_auto: "Automatique",
     chip_devices: "Appareils", chip_offline: "Hors ligne", chip_low_battery: "Batterie faible", chip_updates: "Mises à jour",
     search: "Rechercher un nom, un modèle ou une adresse IEEE", sort: "Tri",
     sort_name_asc: "Nom A–Z", sort_name_desc: "Nom Z–A", sort_battery_asc: "Batterie (la plus faible d'abord)",
@@ -1443,6 +1448,7 @@ const I18N = {
     exp_g_background: "Segundo plano",
     cat_card_title: "Categorías",
     cat_card_hint: "Solo se aplica en este navegador. Para todos, ajusta categorías y apariencia en el editor de la tarjeta.",
+    cols_user: "Columnas de la lista de dispositivos", cols_card: "Como en el editor de la tarjeta", cols_one: "1 (varias columnas desactivado)", cols_auto: "Automático",
     chip_devices: "Dispositivos", chip_offline: "Sin conexión", chip_low_battery: "Batería baja", chip_updates: "Actualizaciones",
     search: "Buscar nombre, modelo o dirección IEEE", sort: "Orden",
     sort_name_asc: "Nombre A–Z", sort_name_desc: "Nombre Z–A", sort_battery_asc: "Batería (la más baja primero)",
@@ -1642,6 +1648,7 @@ const I18N = {
     exp_g_background: "Fundal",
     cat_card_title: "Categorii",
     cat_card_hint: "Se aplică doar în acest browser. Pentru toți, setează categoriile și aspectul în editorul cardului.",
+    cols_user: "Coloanele listei de dispozitive", cols_card: "Ca în editorul cardului", cols_one: "1 (mai multe coloane oprit)", cols_auto: "Automat",
     chip_devices: "Dispozitive", chip_offline: "Offline", chip_low_battery: "Baterie slabă", chip_updates: "Actualizări",
     search: "Caută după nume, model sau IEEE", sort: "Sortare",
     sort_name_asc: "Nume A–Z", sort_name_desc: "Nume Z–A", sort_battery_asc: "Baterie (cea mai slabă întâi)",
@@ -1837,6 +1844,7 @@ const I18N = {
     exp_g_background: "In background",
     cat_card_title: "Categorie",
     cat_card_hint: "Vale solo in questo browser. Per tutti, imposta categorie e aspetto nell'editor della scheda.",
+    cols_user: "Colonne dell'elenco dispositivi", cols_card: "Come nell'editor della scheda", cols_one: "1 (più colonne disattivato)", cols_auto: "Automatico",
     chip_devices: "Dispositivi", chip_offline: "Offline", chip_low_battery: "Batteria scarica", chip_updates: "Aggiornamenti",
     search: "Cerca nome, modello o IEEE", sort: "Ordina",
     sort_name_asc: "Nome A–Z", sort_name_desc: "Nome Z–A", sort_battery_asc: "Batteria (prima la più bassa)",
@@ -2027,6 +2035,7 @@ const I18N = {
     exp_g_background: "У позадини",
     cat_card_title: "Категорије",
     cat_card_hint: "Важи само у овом прегледачу. За све, категорије и изглед подесите у едитору картице.",
+    cols_user: "Колоне листе уређаја", cols_card: "Као у едитору картице", cols_one: "1 (више колона искључено)", cols_auto: "Аутоматски",
     chip_devices: "Уређаји", chip_offline: "Ван мреже", chip_low_battery: "Слаба батерија", chip_updates: "Ажурирања",
     search: "Претражи по називу, моделу или IEEE адреси", sort: "Сортирање",
     sort_name_asc: "Назив А–Ш", sort_name_desc: "Назив Ш–А", sort_battery_asc: "Батерија (прво најнижа)",
@@ -2225,6 +2234,7 @@ const I18N = {
     exp_g_background: "U pozadini",
     cat_card_title: "Kategorije",
     cat_card_hint: "Važi samo u ovom pregledaču. Za sve, kategorije i izgled podesite u editoru kartice.",
+    cols_user: "Kolone liste uređaja", cols_card: "Kao u editoru kartice", cols_one: "1 (više kolona isključeno)", cols_auto: "Automatski",
     chip_devices: "Uređaji", chip_offline: "Van mreže", chip_low_battery: "Slaba baterija", chip_updates: "Ažuriranja",
     search: "Pretraži po nazivu, modelu ili IEEE adresi", sort: "Sortiranje",
     sort_name_asc: "Naziv A–Ž", sort_name_desc: "Naziv Ž–A", sort_battery_asc: "Baterija (prvo najniža)",
@@ -3209,6 +3219,31 @@ class Zigbee2MqttManagerCard extends HTMLElement {
     return tabs.length ? tabs : ["devices"];
   }
 
+  // Spaltenwahl dieses Browsers ("" = wie im Karteneditor). Gilt auch für den Seitenleisten-Eintrag.
+  _userCols() {
+    if (this._cols === undefined) {
+      try {
+        const v = window.localStorage.getItem(LIST_COLS_KEY) || "";
+        this._cols = LIST_COLUMNS_VALUES.includes(v) ? v : "";
+      } catch (_e) {
+        this._cols = "";
+      }
+    }
+    return this._cols;
+  }
+
+  _setUserCols(value) {
+    this._cols = LIST_COLUMNS_VALUES.includes(value) ? value : "";
+    try {
+      if (this._cols) window.localStorage.setItem(LIST_COLS_KEY, this._cols);
+      else window.localStorage.removeItem(LIST_COLS_KEY);
+    } catch (_e) {
+      /* ohne localStorage gilt die Wahl nur bis zum Neuladen */
+    }
+    this._lastSig = null;
+    this._render();
+  }
+
   _hiddenTabs() {
     if (!this._hidden) {
       try {
@@ -3300,7 +3335,11 @@ class Zigbee2MqttManagerCard extends HTMLElement {
         return `<div class="settings-line"><span>${esc(label)}</span><button class="sw ${on ? "on" : ""}" role="switch" aria-checked="${on}" aria-label="${esc(label)}" data-act="cat_toggle" data-cat="${tab}"><span class="knob"></span></button></div>`;
       })
       .join("");
-    return this._accordion("bridge:categories", "mdi:eye-outline", this._t("cat_card_title"), `${this._expLine("category_toggles")}${rows}<div class="hint">${esc(this._t("cat_card_hint"))}</div>`);
+    const own = this._userCols();
+    const colOpts = [["", this._t("cols_card")], ...LIST_COLUMNS_VALUES.map((v) => [v, v === "auto" ? this._t("cols_auto") : v === "1" ? this._t("cols_one") : v])]
+      .map(([v, l]) => `<option value="${v}"${v === own ? " selected" : ""}>${esc(l)}</option>`).join("");
+    const cols = `<div class="settings-line"><span>${esc(this._t("cols_user"))}</span><select data-change="list_cols" data-fk="list_cols" aria-label="${esc(this._t("cols_user"))}">${colOpts}</select></div>`;
+    return this._accordion("bridge:categories", "mdi:eye-outline", this._t("cat_card_title"), `${this._expLine("category_toggles")}${rows}${cols}<div class="hint">${esc(this._t("cat_card_hint"))}</div>`);
   }
 
   get _readOnly() {
@@ -4789,7 +4828,8 @@ class Zigbee2MqttManagerCard extends HTMLElement {
   // CSS-Klassen der Zeilenliste (Spalten nach list_columns)
   _rowsClass() {
     if (!this._expActive("list_columns")) return "rows";
-    const c = LIST_COLUMNS_VALUES.includes(String(this._config.list_columns)) ? String(this._config.list_columns) : "auto";
+    const own = this._userCols();
+    const c = own || (LIST_COLUMNS_VALUES.includes(String(this._config.list_columns)) ? String(this._config.list_columns) : "auto");
     return c === "1" ? "rows" : `rows cols cols-${c}`;
   }
 
@@ -5173,6 +5213,8 @@ class Zigbee2MqttManagerCard extends HTMLElement {
       else delete this._flt[t.dataset.flt];
       this._expanded = false;
       this._refresh();
+    } else if (t.dataset.change === "list_cols") {
+      this._setUserCols(t.value);
     } else if (t.dataset.change === "instance") {
       this._switchInstance(t.value);
     } else if (t.dataset.change === "bridge_option" && t.value) {
